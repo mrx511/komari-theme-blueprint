@@ -29,6 +29,7 @@ export interface VisualFixtureOptions {
   pingTaskOrdering?: boolean
   fullPingLoss?: boolean
   offlinePingGap?: boolean
+  statusReportGap?: boolean
   generalCardKeys?: string[]
 }
 
@@ -256,6 +257,7 @@ async function handleRpc(route: Route, clientFixtures = clients, options: Visual
     ? [pingTasks[2]!, pingTasks[0]!, pingTasks[1]!]
     : pingTasks
   const offlineAt = Date.parse(FIXED_NOW) - 30 * 60_000
+  const statusHistory = buildRecords(uuid).filter((_, index) => !options.statusReportGap || uuid !== uuidFor(0) || index < 18 || index > 32)
   const pingRecords = pingTasks.flatMap(task => Array.from({ length: 48 }, (_, index) => ({
     task_id: task.id,
     client: uuid,
@@ -284,18 +286,18 @@ async function handleRpc(route: Route, clientFixtures = clients, options: Visual
         : statuses
       break
     case 'common:getNodeRecentStatus':
-      result = { count: 48, records: buildRecords(uuid) }
+      result = { count: statusHistory.length, records: statusHistory }
       break
     case 'common:getRecords':
       result = payload.params?.type === 'ping'
         ? { count: 48, records: pingRecords, tasks: pingTasks }
-        : { count: 48, records: buildRecords(uuid) }
+        : { count: statusHistory.length, records: statusHistory }
       break
     case 'public:getClientRecentRecords':
       result = buildRecords(uuid)
       break
     case 'public:getRecordsByUUID':
-      result = { count: 48, records: buildRecords(uuid), load_type: 'all', has_gpu_data: false }
+      result = { count: statusHistory.length, records: statusHistory, load_type: 'all', has_gpu_data: false }
       break
     case 'public:getPingRecords':
       result = { count: 48, records: pingRecords, tasks: pingTasks }

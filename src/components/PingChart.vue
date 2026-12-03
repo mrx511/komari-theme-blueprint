@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MetricSeries, PingMetricTaskStats, PingRecord, PingTaskInfo } from '@/utils/rpc'
+import type { MetricSeries, PingMetricTaskStats, PingRecord, PingTaskInfo, StatusRecord } from '@/utils/rpc'
 import { Icon } from '@iconify/vue'
 import dayjs from 'dayjs'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch, watchEffect } from 'vue'
@@ -10,13 +10,13 @@ import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { PING_RECORD_MAX_COUNT } from '@/constants/load'
-import { loadPingRecordsWithTasks } from '@/services/history.service'
+import { LOAD_RECORD_MAX_COUNT, PING_RECORD_MAX_COUNT } from '@/constants/load'
+import { loadNodeLoadRecords, loadPingRecordsWithTasks } from '@/services/history.service'
 import { loadPingMetricStats, loadPublicPingTasks, queryMetrics } from '@/services/metrics.service'
 import { useAppStore } from '@/stores/app'
 import { ACCESSIBLE_LINE_TYPES, getChartSeriesPalette } from '@/utils/chartPalette'
 import { isPingMetric, normalizeMetricSeriesList, orderPingTasksByBackend, PING_LATENCY_METRIC, pingTaskId, pingTaskName } from '@/utils/metricSeries'
-import { cutPeakValues, interpolateNullsLinear } from '@/utils/recordHelper'
+import { cutPeakValues } from '@/utils/recordHelper'
 import '@/utils/echarts' // 共享 ECharts 配置
 
 const props = defineProps<{
@@ -148,6 +148,8 @@ watch(availableViews, (views) => {
 
 // ==================== 数据状态 ====================
 const remoteData = shallowRef<PingRecord[]>([])
+const statusRecords = shallowRef<StatusRecord[]>([])
+const statusHistoryLoaded = ref(false)
 const tasks = shallowRef<PingTaskInfo[]>([])
 const loading = ref(false)
 const error = ref<string | null>(null)
@@ -358,7 +360,12 @@ async function fetchRecords() {
           Math.max(range.hours, Math.ceil(dayjs().diff(range.start, 'hour', true))),
         )
       : selectedHours.value
-    const result = metricPayload ?? await loadPingRecordsWithTasks(legacyHours, PING_RECORD_MAX_COUNT, requestedUuid)
+    const [result, reportHistory] = await Promise.all([
+      metricPayload ?? loadPingRecordsWithTasks(legacyHours, PING_RECORD_MAX_COUNT, requestedUuid),
+      loadNodeLoadRecords(requestedUuid, legacyHours, LOAD_RECORD_MAX_COUNT)
+        .then(records => ({ loaded: true, records }))
+        .catch(() => ({ loaded: false, records: [] as StatusRecord[] })),
+    ])
     if (sequence !== fetchRecordsSequence || requestedUuid !== props.uuid)
       return
 
@@ -366,6 +373,8 @@ async function fetchRecords() {
     records.sort((a, b) => dayjs(a.time).valueOf() - dayjs(b.time).valueOf())
 
     remoteData.value = records
+    statusRecords.value = reportHistory.records
+    statusHistoryLoaded.value = reportHistory.loaded
     tasks.value = result.tasks
 
     if (tasks.value.length > 0 && selectedTaskIds.value.length === 0) {
@@ -379,6 +388,8 @@ async function fetchRecords() {
     error.value = err instanceof Error ? err.message : '获取数据失败'
     legacyCustomRangeFallback.value = false
     remoteData.value = []
+    statusRecords.value = []
+    statusHistoryLoaded.value = false
     tasks.value = []
   }
   finally {
@@ -432,7 +443,7 @@ const mergedData = computed(() => {
     }
 
     const group = grouped.get(useTs)!
-    group[rec.task_id] = rec.value < 0 ? null : rec.value
+    group[rec.task_id] = rec.value <= 0 ? null : rec.value
   }
 
   const merged = Array.from(grouped.values()).sort(
@@ -480,16 +491,69 @@ const chartData = computed(() => {
     data = cutPeakValues(data, selectedKeys)
   }
 
-  if (selectedKeys.length > 0 && data.length > 0) {
-    data = interpolateNullsLinear(data, selectedKeys, {
-      maxGapMultiplier: 6,
-      minCapMs: 2 * 60_000,
-      maxCapMs: 30 * 60_000,
-    })
-  }
-
   return data
 })
+
+// 状态记录由探针上报；相邻记录长时间缺失只能说明上报中断，不能据此断定精确断线时间。
+const reportWindow = computed(() => {
+  const range = appliedCustomRange.value
+  const end = isCustomRange.value && range ? range.end.valueOf() : Date.now()
+  const start = isCustomRange.value && range ? range.start.valueOf() : end - selectedHours.value * 3600_000
+  return { start, end }
+})
+
+const reportTimestamps = computed(() => {
+  const { start, end } = reportWindow.value
+  return [...new Set(statusRecords.value
+    .map(record => dayjs(record.time).valueOf())
+    .filter(time => Number.isFinite(time) && time >= start && time <= end))].sort((a, b) => a - b)
+})
+
+const reportCoverage = computed(() => {
+  const { start, end } = reportWindow.value
+  const first = reportTimestamps.value[0]
+  const last = reportTimestamps.value.at(-1)
+  if (first === undefined || last === undefined || end <= start)
+    return null
+  return {
+    left: `${((first - start) / (end - start) * 100).toFixed(2)}%`,
+    width: `${((last - first) / (end - start) * 100).toFixed(2)}%`,
+  }
+})
+
+const reportInterruptions = computed(() => {
+  const { start, end } = reportWindow.value
+  const timestamps = reportTimestamps.value
+  if (timestamps.length < 2)
+    return []
+
+  const intervals = timestamps.slice(1).map((time, index) => time - timestamps[index]!).filter(gap => gap > 0).sort((a, b) => a - b)
+  const typicalInterval = intervals[Math.floor(intervals.length / 4)] ?? 60_000
+  const threshold = Math.max(3 * 60_000, Math.min(15 * 60_000, typicalInterval * 4))
+  const interruptions: Array<{ start: number, end: number, left: string, width: string }> = []
+
+  for (let index = 1; index < timestamps.length; index++) {
+    const previous = timestamps[index - 1]!
+    const current = timestamps[index]!
+    if (current - previous <= threshold)
+      continue
+    const gapStart = previous + typicalInterval
+    const gapEnd = current - typicalInterval
+    if (gapEnd <= gapStart)
+      continue
+    interruptions.push({
+      start: gapStart,
+      end: gapEnd,
+      left: `${((gapStart - start) / (end - start) * 100).toFixed(2)}%`,
+      width: `${((gapEnd - gapStart) / (end - start) * 100).toFixed(2)}%`,
+    })
+  }
+  return interruptions
+})
+
+function formatReportTime(time: number): string {
+  return dayjs(time).format('M/D HH:mm')
+}
 
 // ==================== 工具函数 ====================
 
@@ -726,6 +790,8 @@ watch(selectedView, () => {
 
 watch(() => props.uuid, () => {
   remoteData.value = []
+  statusRecords.value = []
+  statusHistoryLoaded.value = false
   tasks.value = []
   selectedTaskIds.value = []
   activeTaskTooltipId.value = null
@@ -952,6 +1018,47 @@ onBeforeUnmount(() => {
               </Tooltip>
             </div>
           </TooltipProvider>
+        </div>
+
+        <!-- 探针状态记录与 Ping 探测是两条数据链路，单独标出上报中断。 -->
+        <div data-report-timeline class="rounded-xl border border-border bg-card px-4 py-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold">探针上报时间轴</span>
+            <span class="text-muted-foreground">{{ reportInterruptions.length ? `发现 ${reportInterruptions.length} 段上报中断` : '上报记录检查' }}</span>
+          </div>
+          <template v-if="statusHistoryLoaded && statusRecords.length >= 2">
+            <div class="relative mt-3 h-2 overflow-hidden rounded-full bg-muted-foreground/15" aria-hidden="true">
+              <span
+                v-if="reportCoverage"
+                class="absolute inset-y-0 bg-[var(--status-ok)]/45"
+                :style="reportCoverage"
+              />
+              <span
+                v-for="gap in reportInterruptions"
+                :key="gap.start"
+                class="absolute inset-y-0 bg-destructive"
+                :style="{ left: gap.left, width: gap.width }"
+              />
+            </div>
+            <div class="mt-1 flex justify-between text-[10px] text-muted-foreground">
+              <span>{{ formatReportTime(reportWindow.start) }}</span>
+              <span>{{ formatReportTime(reportWindow.end) }}</span>
+            </div>
+            <div v-if="reportInterruptions.length" class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-destructive">
+              <span v-for="gap in reportInterruptions.slice(-6)" :key="gap.start" data-report-gap>
+                {{ formatReportTime(gap.start) }}—{{ formatReportTime(gap.end) }}（约 {{ Math.max(1, Math.round((gap.end - gap.start) / 60_000)) }} 分钟）
+              </span>
+            </div>
+            <div v-else class="mt-2 text-muted-foreground">
+              已覆盖的状态记录中未发现持续上报空档。
+            </div>
+            <div class="mt-1 text-[10px] text-muted-foreground">
+              红色表示探针未持续上报，灰色为历史未覆盖；起止时间按相邻记录推算，不能单独证明机器断线。
+            </div>
+          </template>
+          <div v-else class="mt-2 text-muted-foreground">
+            探针状态历史不足，无法核对该时段的掉线时间。
+          </div>
         </div>
 
         <!-- 图表 -->

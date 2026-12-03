@@ -437,3 +437,16 @@ test('offline node shows when Ping sampling stopped', async ({ page }) => {
   await expect(latencyBars.last()).toHaveClass(/bg-destructive/)
   await expect(latencyBars.last()).toHaveAttribute('title', /节点离线，未收到探测记录/)
 })
+
+test('historical probe reporting gap is visible even while Ping continues', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await installKomariFixture(page, { statusReportGap: true })
+  await openStablePage(page)
+
+  const card = page.getByRole('button', { name: '查看节点 主控-洛杉矶 详情' })
+  await card.locator('[data-node-ping-task-id]').first().click()
+  const timeline = page.locator('[data-report-timeline]')
+  await expect(timeline).toContainText('探针上报时间轴')
+  await expect(timeline.locator('[data-report-gap]')).toHaveCount(1)
+  await expect(timeline).toContainText('不能单独证明机器断线')
+})
