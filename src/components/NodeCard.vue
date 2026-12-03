@@ -74,6 +74,7 @@ const nodeCardMetricBoxClass = computed(() => isMiniNodeCard.value
 const formatBytes = (bytes: number) => formatBytesWithConfig(bytes, appStore.byteDecimals)
 const formatBytesPerSecond = (bytes: number) => formatBytesPerSecondWithConfig(bytes, appStore.byteDecimals)
 const offlineTime = computed(() => formatDateTime(props.node.time))
+const lastReportLabel = computed(() => offlineTime.value === '-' ? '最后上报时间未知' : `最后上报 ${offlineTime.value}`)
 
 const cpuStatus = computed(() => getStatus(props.node.cpu ?? 0))
 const memPercentage = computed(() => getMemoryPercentage(props.node))
@@ -88,7 +89,11 @@ const diskStatus = computed(() => getStatus(diskPercentage.value))
 
 const {
   taskLatencyItems,
-} = useNodePingDisplay(() => props.node.uuid, { enabled: () => props.pingEnabled })
+} = useNodePingDisplay(() => props.node.uuid, {
+  enabled: () => props.pingEnabled,
+  online: () => props.node.online,
+  lastReportAt: () => props.node.time,
+})
 
 const trafficUsedPercentage = computed(() => getTrafficUsedPercentage(props.node))
 const trafficUsed = computed(() => getTrafficUsed(props.node))
@@ -476,14 +481,17 @@ function hasRegion(region: string | null | undefined): boolean {
         </div>
 
         <!-- 每项 Ping 任务左右并列显示延迟与丢包 -->
-        <div v-if="taskLatencyItems.length" class="flex flex-col gap-1.5 rounded-lg bg-slate-500/5 p-2" :class="!props.node.online ? 'opacity-50' : ''">
+        <div v-if="taskLatencyItems.length" class="flex flex-col gap-1.5 rounded-lg bg-slate-500/5 p-2">
+          <span v-if="!props.node.online" class="text-[10px] font-medium text-destructive" :title="lastReportLabel">
+            离线 · {{ lastReportLabel }}
+          </span>
           <button
             v-for="task in taskLatencyItems"
             :key="task.taskId"
             type="button"
             :data-node-ping-task-id="task.taskId"
             class="group/ping-task flex min-w-0 flex-col gap-1 text-left border-b border-border/40 pb-1.5 last:border-b-0 last:pb-0"
-            :title="`${task.name}：最近延迟 ${task.display}，近1小时丢包 ${task.lossDisplay}；监测记录约每分钟更新`"
+            :title="`${task.name}：最近延迟 ${task.display}，近1小时丢包 ${task.lossDisplay}；监测记录约每分钟更新${!props.node.online ? `；${lastReportLabel}` : ''}`"
             :aria-label="`${props.node.name} ${task.name}最近延迟 ${task.display}，近1小时丢包 ${task.lossDisplay}`"
             @click.stop="emit('pingClick')"
           >
@@ -492,7 +500,7 @@ function hasRegion(region: string | null | undefined): boolean {
               <span class="flex min-w-0 flex-col gap-1 rounded-md bg-slate-500/5 p-1.5">
                 <span class="flex min-w-0 items-center justify-between gap-1 text-[10px] leading-none">
                   <span class="text-muted-foreground">最近延迟</span>
-                  <span class="truncate tabular-nums font-semibold" :class="task.status === 'loss' ? 'text-destructive' : task.status === 'no-data' ? 'text-muted-foreground' : 'text-success'">{{ task.display }}</span>
+                  <span class="truncate tabular-nums font-semibold" :class="task.status === 'loss' || task.status === 'offline' ? 'text-destructive' : task.status === 'no-data' ? 'text-muted-foreground' : 'text-success'">{{ task.display }}</span>
                 </span>
                 <span data-node-ping-metric="latency" class="grid h-2 min-w-0 w-full gap-[1px]" :style="{ gridTemplateColumns: `repeat(${task.latencyBars.length}, minmax(0, 1fr))` }">
                   <span v-for="bar in task.latencyBars" :key="bar.key" class="h-full min-w-0 rounded-[1px]" :class="bar.className" :title="bar.tooltip" />
@@ -525,13 +533,13 @@ function hasRegion(region: string | null | undefined): boolean {
         <!-- 离线遮罩 -->
         <div
           v-if="!props.node.online"
-          class="absolute inset-0 flex flex-col items-center justify-center z-10 rounded-xl bg-white/20 dark:bg-black/20 backdrop-blur-[2px]"
+          class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center z-10 rounded-xl bg-white/10 dark:bg-black/10 backdrop-blur-[0.5px]"
         >
           <div class="text-sm font-semibold text-destructive">
             离线
           </div>
           <div class="text-[11px] text-muted-foreground mt-1">
-            {{ offlineTime }}
+            {{ lastReportLabel }}
           </div>
         </div>
       </div>

@@ -18,6 +18,8 @@ export interface NodePingBar {
 
 interface UseNodePingDisplayOptions {
   enabled?: MaybeRefOrGetter<boolean>
+  online?: MaybeRefOrGetter<boolean>
+  lastReportAt?: MaybeRefOrGetter<string | undefined>
   loadingDisplayText?: string
   emptyDisplayText?: string
   loadingPanelTooltipText?: Partial<Record<NodePingMetric, string>>
@@ -26,6 +28,7 @@ interface UseNodePingDisplayOptions {
 
 const EMPTY_PING_BAR_COUNT = 20
 const TASK_PING_BAR_COUNT = 20
+const TASK_PING_WINDOW_MS = 60 * 60_000
 const pingTaskCatalog = shallowRef<PingTaskInfo[]>([])
 let pingTaskCatalogLoadedAt = 0
 let pingTaskCatalogPromise: Promise<void> | null = null
@@ -74,23 +77,39 @@ function getLossToneClass(loss: number): string {
   return 'bg-signal-5 ping-signal-pattern-4'
 }
 
-function buildTaskBars(history: NodePingTaskLatency['history'], metric: NodePingMetric, taskFullLoss = false): NodePingBar[] {
+function buildTaskBars(history: NodePingTaskLatency['history'], metric: NodePingMetric, now: number, offlineSince: number | null): NodePingBar[] {
+  const windowStart = now - TASK_PING_WINDOW_MS
+  const bucketDuration = TASK_PING_WINDOW_MS / TASK_PING_BAR_COUNT
+  const buckets: NodePingTaskLatency['history'][] = []
+  for (let index = 0; index < TASK_PING_BAR_COUNT; index++)
+    buckets.push([])
+
+  for (const point of history) {
+    const timestamp = new Date(point.time).getTime()
+    if (!Number.isFinite(timestamp) || timestamp < windowStart || timestamp > now)
+      continue
+    const index = Math.min(TASK_PING_BAR_COUNT - 1, Math.floor((timestamp - windowStart) / bucketDuration))
+    buckets[index]?.push(point)
+  }
+
   return Array.from({ length: TASK_PING_BAR_COUNT }, (_, index) => {
-    const offset = Math.max(0, TASK_PING_BAR_COUNT - history.length)
-    const bucketIndex = index - offset
-    const start = bucketIndex < 0 ? 0 : Math.floor(bucketIndex * history.length / Math.min(history.length, TASK_PING_BAR_COUNT))
-    const end = bucketIndex < 0 ? 0 : Math.floor((bucketIndex + 1) * history.length / Math.min(history.length, TASK_PING_BAR_COUNT))
-    const points = history.slice(start, end)
+    const bucketStart = windowStart + index * bucketDuration
+    const bucketEnd = bucketStart + bucketDuration
+    const interval = `${formatDateTime(new Date(bucketStart), 'HH:mm')}–${formatDateTime(new Date(bucketEnd), 'HH:mm')}`
+    const points = buckets[index] ?? []
     const latest = points.at(-1)
     const valid = points.flatMap(point => point[metric] === null ? [] : [point[metric]!])
     const value = valid.length ? valid.reduce((sum, current) => sum + current, 0) / valid.length : null
+    const offlineGap = !points.length && offlineSince !== null && bucketEnd > offlineSince
     const fullLoss = metric === 'latency' && points.length > 0
-      && (taskFullLoss || points.every(point => point.loss !== null && point.loss >= 100 - 1e-6))
+      && points.every(point => point.loss !== null && point.loss >= 100 - 1e-6)
 
     return {
       key: `task-${metric}-${index}`,
-      className: !points.length ? 'bg-muted-foreground/10' : fullLoss ? getLossToneClass(100) : value === null ? 'bg-muted-foreground/15' : metric === 'latency' ? getLatencyToneClass(value) : getLossToneClass(value),
-      tooltip: !latest ? '无采样数据' : `${formatDateTime(latest.time, 'HH:mm:ss')}\n${fullLoss ? '全部丢包，未取得有效延迟' : value === null ? '无采样数据' : metric === 'latency' ? `${Math.round(value)} ms` : `丢包 ${value.toFixed(1)}%`}`,
+      className: !points.length ? offlineGap ? 'bg-destructive/55' : 'bg-muted-foreground/10' : fullLoss ? getLossToneClass(100) : value === null ? 'bg-muted-foreground/15' : metric === 'latency' ? getLatencyToneClass(value) : getLossToneClass(value),
+      tooltip: !latest
+        ? `${interval}\n${offlineGap ? '节点离线，未收到探测记录' : '无采样数据'}`
+        : `${interval}\n采样 ${formatDateTime(latest.time, 'HH:mm:ss')}\n${fullLoss ? '全部丢包，未取得有效延迟' : value === null ? '无采样数据' : metric === 'latency' ? `${Math.round(value)} ms` : `丢包 ${value.toFixed(1)}%`}`,
     }
   })
 }
@@ -131,6 +150,11 @@ export function useNodePingDisplay(
     if (!pingStatsEnabled.value)
       return []
 
+    const now = Date.now()
+    const offline = toValue(options.online) === false
+    const lastReport = toValue(options.lastReportAt)
+    const lastReportTime = lastReport ? new Date(lastReport).getTime() : Number.NaN
+    const offlineSince = offline && Number.isFinite(lastReportTime) ? lastReportTime : null
     const nodeUuid = toValue(uuid)
     const measured = new Map(pingStats.taskLatencies.value.map(task => [task.taskId, task]))
     const configured = pingTaskCatalog.value.filter(task =>
@@ -144,38 +168,31 @@ export function useNodePingDisplay(
     return ordered.map(task => ({
       taskId: task.taskId,
       name: task.name,
-      status: task.status ?? 'no-data',
-      display: task.status === 'loss' ? '丢包' : task.latency === null || task.latency === undefined ? '无数据' : `${Math.round(task.latency)} ms`,
-      lossDisplay: task.loss === null || task.loss === undefined ? '—' : `${task.loss.toFixed(1)}%`,
-      latencyBars: buildTaskBars(task.history ?? [], 'latency', task.status === 'loss' && task.loss !== null && task.loss !== undefined && task.loss >= 100 - 1e-6),
-      lossBars: buildTaskBars(task.history ?? [], 'loss'),
+      status: offline ? 'offline' : task.status ?? 'no-data',
+      display: offline ? '离线' : task.status === 'loss' ? '丢包' : task.latency === null || task.latency === undefined ? '无数据' : `${Math.round(task.latency)} ms`,
+      lossDisplay: offline ? '—' : task.loss === null || task.loss === undefined ? '—' : `${task.loss.toFixed(1)}%`,
+      latencyBars: buildTaskBars(task.history ?? [], 'latency', now, offlineSince),
+      lossBars: buildTaskBars(task.history ?? [], 'loss', now, offlineSince),
     }))
   })
 
-  const taskLatencyTooltip = computed(() => taskLatencyItems.value.map(task => `${task.name}：最近延迟 ${task.display}，近1小时丢包 ${task.lossDisplay}`).join('\n'))
+  const taskLatencyTooltip = computed(() => {
+    const offlineNote = toValue(options.online) === false
+      ? `节点离线，最后上报 ${formatDateTime(toValue(options.lastReportAt))}\n`
+      : ''
+    return offlineNote + taskLatencyItems.value.map(task => `${task.name}：最近延迟 ${task.display}，近1小时丢包 ${task.lossDisplay}`).join('\n')
+  })
 
   function buildPingBars(metric: NodePingMetric): NodePingBar[] {
     const points = pingStats.history.value
-    if (!points.length)
+    const offline = toValue(options.online) === false
+    if (!points.length && !offline)
       return []
 
-    return points.map((point, index) => {
-      const value = point[metric]
-
-      return {
-        key: `${point.time}-${index}`,
-        className: value === null
-          ? 'bg-muted-foreground/15'
-          : metric === 'latency'
-            ? getLatencyToneClass(value)
-            : getLossToneClass(value),
-        tooltip: value === null
-          ? `${formatDateTime(point.time, 'HH:mm:ss')}\n无采样数据`
-          : metric === 'latency'
-            ? `${formatDateTime(point.time, 'HH:mm:ss')}\n${Math.round(value)} ms`
-            : `${formatDateTime(point.time, 'HH:mm:ss')}\n${value.toFixed(1)}%`,
-      }
-    })
+    const lastReport = toValue(options.lastReportAt)
+    const lastReportTime = lastReport ? new Date(lastReport).getTime() : Number.NaN
+    const offlineSince = offline && Number.isFinite(lastReportTime) ? lastReportTime : null
+    return buildTaskBars(points, metric, Date.now(), offlineSince)
   }
 
   function buildEmptyPingBars(metric: NodePingMetric): NodePingBar[] {

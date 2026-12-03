@@ -4,6 +4,7 @@ import { useNodePingDisplay } from '@/composables/useNodePingDisplay'
 const props = defineProps<{
   uuid: string
   online: boolean
+  lastReportAt?: string
   enabled: boolean
 }>()
 
@@ -15,7 +16,11 @@ const {
   latencyRenderBars,
   lossRenderBars,
   taskLatencyTooltip,
-} = useNodePingDisplay(() => props.uuid, { enabled: () => props.enabled })
+} = useNodePingDisplay(() => props.uuid, {
+  enabled: () => props.enabled,
+  online: () => props.online,
+  lastReportAt: () => props.lastReportAt,
+})
 </script>
 
 <template>

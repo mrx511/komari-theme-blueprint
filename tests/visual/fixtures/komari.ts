@@ -28,6 +28,7 @@ export interface VisualFixtureOptions {
   missingCpuMetricHistory?: boolean
   pingTaskOrdering?: boolean
   fullPingLoss?: boolean
+  offlinePingGap?: boolean
   generalCardKeys?: string[]
 }
 
@@ -254,12 +255,13 @@ async function handleRpc(route: Route, clientFixtures = clients, options: Visual
   const metricPingTasks = options.pingTaskOrdering
     ? [pingTasks[2]!, pingTasks[0]!, pingTasks[1]!]
     : pingTasks
+  const offlineAt = Date.parse(FIXED_NOW) - 30 * 60_000
   const pingRecords = pingTasks.flatMap(task => Array.from({ length: 48 }, (_, index) => ({
     task_id: task.id,
     client: uuid,
     time: new Date(Date.parse(FIXED_NOW) - (47 - index) * 75_000).toISOString(),
     value: index % 17 === 0 ? -1 : 76 + index + task.id,
-  })))
+  }))).filter(record => !options.offlinePingGap || uuid !== uuidFor(0) || Date.parse(record.time) <= offlineAt)
   let result: unknown
 
   switch (payload.method) {
@@ -270,7 +272,16 @@ async function handleRpc(route: Route, clientFixtures = clients, options: Visual
       result = clientFixtures
       break
     case 'common:getNodesLatestStatus':
-      result = statuses
+      result = options.offlinePingGap
+        ? {
+            ...statuses,
+            [uuidFor(0)]: {
+              ...statuses[uuidFor(0)],
+              online: false,
+              time: new Date(offlineAt).toISOString(),
+            },
+          }
+        : statuses
       break
     case 'common:getNodeRecentStatus':
       result = { count: 48, records: buildRecords(uuid) }
