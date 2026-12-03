@@ -529,7 +529,7 @@ const reportInterruptions = computed(() => {
 
   const intervals = timestamps.slice(1).map((time, index) => time - timestamps[index]!).filter(gap => gap > 0).sort((a, b) => a - b)
   const typicalInterval = intervals[Math.floor(intervals.length / 4)] ?? 60_000
-  const threshold = Math.max(3 * 60_000, Math.min(15 * 60_000, typicalInterval * 4))
+  const threshold = Math.max(3 * 60_000, typicalInterval * 1.8)
   const interruptions: Array<{ start: number, end: number, left: string, width: string }> = []
 
   for (let index = 1; index < timestamps.length; index++) {
@@ -537,8 +537,8 @@ const reportInterruptions = computed(() => {
     const current = timestamps[index]!
     if (current - previous <= threshold)
       continue
-    const gapStart = previous + typicalInterval
-    const gapEnd = current - typicalInterval
+    const gapStart = previous
+    const gapEnd = current
     if (gapEnd <= gapStart)
       continue
     interruptions.push({
@@ -549,6 +549,28 @@ const reportInterruptions = computed(() => {
     })
   }
   return interruptions
+})
+
+const reportHover = ref<{ time: number } | null>(null)
+function updateReportHover(event: PointerEvent) {
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  const percent = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width))
+  const { start, end } = reportWindow.value
+  reportHover.value = { time: start + percent * (end - start) }
+}
+const reportHoverText = computed(() => {
+  const hover = reportHover.value
+  if (!hover)
+    return ''
+  const time = dayjs(hover.time).format('YYYY-MM-DD HH:mm:ss')
+  const gap = reportInterruptions.value.find(item => hover.time >= item.start && hover.time <= item.end)
+  if (gap)
+    return `${time} · 可能中断范围 ${formatReportTime(gap.start)}—${formatReportTime(gap.end)}`
+  const times = reportTimestamps.value
+  if (!times.length || hover.time < times[0]! || hover.time > times.at(-1)!)
+    return `${time} · 历史未覆盖`
+  const nearest = times.reduce((best, value) => Math.abs(value - hover.time) < Math.abs(best - hover.time) ? value : best)
+  return `${time} · 附近记录 ${dayjs(nearest).format('HH:mm:ss')}`
 })
 
 function formatReportTime(time: number): string {
@@ -1027,7 +1049,13 @@ onBeforeUnmount(() => {
             <span class="text-muted-foreground">{{ reportInterruptions.length ? `发现 ${reportInterruptions.length} 段上报中断` : '上报记录检查' }}</span>
           </div>
           <template v-if="statusHistoryLoaded && statusRecords.length >= 2">
-            <div class="relative mt-3 h-2 overflow-hidden rounded-full bg-muted-foreground/15" aria-hidden="true">
+            <div
+              class="relative mt-3 h-5 cursor-crosshair overflow-hidden rounded bg-muted-foreground/15"
+              :title="reportHoverText || '移动鼠标或点按查看时间'"
+              @pointermove="updateReportHover"
+              @pointerdown="updateReportHover"
+              @pointerleave="reportHover = null"
+            >
               <span
                 v-if="reportCoverage"
                 class="absolute inset-y-0 bg-[var(--status-ok)]/45"
@@ -1039,6 +1067,9 @@ onBeforeUnmount(() => {
                 class="absolute inset-y-0 bg-destructive"
                 :style="{ left: gap.left, width: gap.width }"
               />
+            </div>
+            <div v-if="reportHover" class="mt-2 text-xs tabular-nums" role="status">
+              {{ reportHoverText }}
             </div>
             <div class="mt-1 flex justify-between text-[10px] text-muted-foreground">
               <span>{{ formatReportTime(reportWindow.start) }}</span>
@@ -1053,7 +1084,7 @@ onBeforeUnmount(() => {
               已覆盖的状态记录中未发现持续上报空档。
             </div>
             <div class="mt-1 text-[10px] text-muted-foreground">
-              红色表示探针未持续上报，灰色为历史未覆盖；起止时间按相邻记录推算，不能单独证明机器断线。
+              红色为最后记录至恢复记录之间的可能中断范围，灰色为历史未覆盖；聚合采样无法确定精确掉线时刻。移动鼠标或点按时间轴查看时间。
             </div>
           </template>
           <div v-else class="mt-2 text-muted-foreground">

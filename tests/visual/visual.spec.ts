@@ -448,5 +448,5 @@ test('historical probe reporting gap is visible even while Ping continues', asyn
   const timeline = page.locator('[data-report-timeline]')
   await expect(timeline).toContainText('探针上报时间轴')
   await expect(timeline.locator('[data-report-gap]')).toHaveCount(1)
-  await expect(timeline).toContainText('不能单独证明机器断线')
+  await expect(timeline).toContainText('聚合采样无法确定精确掉线时刻')
 })
