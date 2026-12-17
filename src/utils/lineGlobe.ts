@@ -142,6 +142,7 @@ export function projectNode(
 
 export interface GlobeLabelRow {
   side: 'left' | 'right'
+  id: string
   name: string
   anchorX: number
   textY: number
@@ -158,20 +159,20 @@ export interface GlobeLabelRow {
  * 行高随每侧数量自适应压缩（密集时自动减小间距，避免出界/交叉）。
  */
 export function layoutLabels(
-  items: Array<{ name: string, point: GlobePoint, side: 'left' | 'right' }>,
+  items: Array<{ id: string, name: string, point: GlobePoint, side: 'left' | 'right' }>,
   cx: number,
   cy: number,
   radius: number,
 ): GlobeLabelRow[] {
-  const left: Array<{ name: string, point: GlobePoint, side: 'left' | 'right' }> = []
-  const right: Array<{ name: string, point: GlobePoint, side: 'left' | 'right' }> = []
+  const left: Array<{ id: string, name: string, point: GlobePoint, side: 'left' | 'right' }> = []
+  const right: Array<{ id: string, name: string, point: GlobePoint, side: 'left' | 'right' }> = []
   for (const item of items)
     (item.side === 'left' ? left : right).push(item)
   const pack = (rows: typeof left, alignLeft: boolean): GlobeLabelRow[] => {
     if (!rows.length)
       return []
-    // 动态行高：可用高（球高）除以侧标签数，压缩区间 [16, 24]
-    const rowHeight = Math.min(24, Math.max(16, (radius * 2) / rows.length))
+    // 动态行高：芯片高 22，行距至少 24 才不贴脸；侧标签少时放宽到 30
+    const rowHeight = Math.min(30, Math.max(24, (radius * 2) / rows.length))
     return rows
       .sort((a, b) => a.point.y - b.point.y)
       .map((item, index) => {
@@ -180,6 +181,7 @@ export function layoutLabels(
         const bendX = alignLeft ? cx - radius - 18 : cx + radius + 18
         return {
           side: item.side,
+          id: item.id,
           name: item.name,
           anchorX,
           textY: y,

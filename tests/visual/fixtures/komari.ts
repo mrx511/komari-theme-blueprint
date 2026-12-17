@@ -18,7 +18,9 @@ const REGION_FIXTURES = [
 export interface VisualFixtureOptions {
   dark?: boolean
   themePalette?: 'warm-gold' | 'cyanotype' | 'emerald' | 'amethyst'
-  earthRenderer?: 'cobe' | 'realistic' | 'tiled'
+  earthRenderer?: 'cobe' | 'line-grid' | 'realistic' | 'tiled'
+  /** 12 台节点各自的地区代码，地球标记避让测试用密集分布 */
+  regionCodes?: string[]
   colorVisionFriendly?: boolean
   viewMode?: 'card' | 'list'
   nodeCardSize?: 'mini' | 'compact' | 'comfortable' | 'large'
@@ -37,7 +39,7 @@ function uuidFor(index: number): string {
   return `00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`
 }
 
-function buildClients(freePriceNode = false, expiryThresholds = false) {
+function buildClients(freePriceNode = false, expiryThresholds = false, regionCodes?: string[]) {
   return Object.fromEntries(Array.from({ length: 12 }, (_, index) => {
     const fixture = REGION_FIXTURES[index % REGION_FIXTURES.length]
     const uuid = uuidFor(index)
@@ -54,7 +56,7 @@ function buildClients(freePriceNode = false, expiryThresholds = false) {
       gpu_name: index === 3 ? 'NVIDIA A100 80GB PCIe' : '',
       ipv4: `192.0.2.${index + 10}`,
       ipv6: `2001:db8:abcd:${index + 1}::${index + 10}`,
-      region: fixture.code,
+      region: regionCodes?.[index] ?? fixture.code,
       public_remark: index === 1 ? '长备注用于验证文本换行与裁切' : '',
       mem_total: (index % 4 + 1) * GIB,
       swap_total: index % 3 === 0 ? 2 * GIB : 0,
@@ -358,8 +360,8 @@ async function handleRpc(route: Route, clientFixtures = clients, options: Visual
 }
 
 export async function installKomariFixture(page: Page, options: VisualFixtureOptions = {}): Promise<void> {
-  const clientFixtures = options.freePriceNode || options.expiryThresholds
-    ? buildClients(options.freePriceNode, options.expiryThresholds)
+  const clientFixtures = options.freePriceNode || options.expiryThresholds || options.regionCodes
+    ? buildClients(options.freePriceNode, options.expiryThresholds, options.regionCodes)
     : clients
   const settings = {
     themeMode: options.dark ? 'dark' : 'light',

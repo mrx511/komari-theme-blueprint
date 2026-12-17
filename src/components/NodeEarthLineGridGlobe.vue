@@ -7,7 +7,8 @@ import { esc } from '@/components/blueprint/svg'
 import { useNodeGeoClusters } from '@/composables/useNodeGeoClusters'
 import { WORLD_OUTLINES } from '@/data/world-outlines'
 import { useAppStore } from '@/stores/app'
-import { coastPath, formatViewportStatus, layoutLabels, meridianPaths, parallelPaths, projectNode, scanArcPoints } from '@/utils/lineGlobe'
+import { aggregateGlobeRegions, arcSamples, backbonePairs, regionCountText, regionStatusColor } from '@/utils/globeRegions'
+import { coastPath, formatViewportStatus, layoutLabels, meridianPaths, ortho, parallelPaths, projectNode, scanArcPoints } from '@/utils/lineGlobe'
 
 const props = defineProps<{ nodes?: NodeData[] }>()
 const appStore = useAppStore()
@@ -41,15 +42,13 @@ const viewportStatus = computed(() => formatViewportStatus(globeLon.value, globe
 
 const { regionClusters } = useNodeGeoClusters({ nodes: () => props.nodes })
 
-interface LabelItem {
-  name: string
-  coord: [number, number]
-}
+// 与点阵地球同一口径：按地区聚合，芯片写小旗+地区名+节点数+状态点
+const globeRegions = computed(() => aggregateGlobeRegions(regionClusters.value))
 
-const labelItems = computed<LabelItem[]>(() => regionClusters.value.map(cluster => ({
-  name: cluster.label,
-  coord: cluster.coord,
-})))
+/** SVG 里量不了文字，按字宽估芯片宽（中文 12、其余 6.5） */
+function textWidth(text: string): number {
+  return Array.from(text).reduce((sum, ch) => sum + (ch.charCodeAt(0) > 0x2E7F ? 12 : 6.5), 0)
+}
 
 const svg = computed(() => {
   const color = appStore.isDark
@@ -75,29 +74,64 @@ const svg = computed(() => {
   for (const polygon of WORLD_OUTLINES)
     s.push(`<path d="${coastPath(polygon, globeLon.value, globeLat.value, CX, CY, R)}" fill="none" stroke="${color.coast}" stroke-width="1.1" stroke-linejoin="round" opacity="0.9"/>`)
 
-  // 地区节点标记
-  const pts: Array<{ name: string, coord: [number, number], point: GlobePoint }> = []
-  for (const item of labelItems.value) {
-    const p = projectNode(item.coord, globeLon.value, globeLat.value, CX, CY, R)
+  // 飞线：大圆虚线弧（跟随配色强调色），抬升过的弧在球缘后还能露一小段
+  for (const [from, to] of backbonePairs(globeRegions.value)) {
+    let d = ''
+    let pen = false
+    for (const sample of arcSamples(from.coord, to.coord, 40)) {
+      const p = ortho(sample.coord[1], sample.coord[0], globeLon.value, globeLat.value, CX, CY, R)
+      if (p.z + sample.lift * 0.85 <= 0.02) {
+        pen = false
+        continue
+      }
+      const x = CX + (p.x - CX) * (1 + sample.lift)
+      const y = CY + (p.y - CY) * (1 + sample.lift)
+      d += pen ? `L${x.toFixed(1)} ${y.toFixed(1)}` : `M${x.toFixed(1)} ${y.toFixed(1)}`
+      pen = true
+    }
+    if (d)
+      s.push(`<path d="${d}" fill="none" stroke="var(--obs-gold)" stroke-width="1.1" stroke-dasharray="2.5 3.5" stroke-linecap="round" opacity="0.55"/>`)
+  }
+
+  // 地区节点标记：状态点全画，芯片至多 10 枚（节点多的先标），左右堆叠避让
+  const pts: Array<{ region: typeof globeRegions.value[number], point: GlobePoint }> = []
+  for (const region of globeRegions.value) {
+    const p = projectNode(region.coord, globeLon.value, globeLat.value, CX, CY, R)
     if (p)
-      pts.push({ name: item.name, coord: item.coord, point: p })
+      pts.push({ region, point: p })
+  }
+  for (const { region, point } of pts) {
+    const fade = Math.min(1, Math.max(0, (point.z - 0.02) * 3.5)).toFixed(2)
+    s.push(`<circle cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="7" fill="${regionStatusColor(region)}" opacity="${(Number(fade) * 0.16).toFixed(2)}"/>`)
+    s.push(`<circle cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="3.4" fill="${regionStatusColor(region)}" stroke="var(--card)" stroke-width="1.4" opacity="${fade}"/>`)
   }
 
   if (pts.length) {
-    const rows = layoutLabels(pts.map(item => ({
-      name: item.name,
+    const labelled = [...pts].sort((a, b) => b.region.servers - a.region.servers).slice(0, 10)
+    const byCode = new Map(labelled.map(item => [item.region.code, item.region]))
+    const rows = layoutLabels(labelled.map(item => ({
+      id: item.region.code,
+      name: item.region.name,
       point: item.point,
-      side: item.point.x < CX ? 'left' : 'right',
+      side: item.point.x < CX ? 'left' as const : 'right' as const,
     })), CX, CY, R)
 
     for (const row of rows) {
-      const fade = Math.min(1, Math.max(0, (row.z - 0.02) * 3.5)).toFixed(2)
-      const anchor = row.side === 'left' ? 'end' : 'start'
-      // 每行一个 callout 分组：节点点 + 折线引线 + 标签文本（hover 联动高亮）
-      s.push(`<g class="globe-callout">`)
-      s.push(`<circle cx="${row.dotX.toFixed(1)}" cy="${row.dotY.toFixed(1)}" r="3" fill="${color.point}" stroke="${color.rim}" stroke-width="0.8" opacity="${fade}"/>`)
-      s.push(`<polyline points="${row.dotX.toFixed(1)},${row.dotY.toFixed(1)} ${row.bendX},${row.dotY.toFixed(1)} ${row.anchorX},${row.textY}" fill="none" stroke="${color.coast}" stroke-width="1.3" stroke-dasharray="4 3" opacity="${(Number(fade) * 0.8).toFixed(2)}"/>`)
-      s.push(`<text x="${row.anchorX}" y="${row.textY + 4}" font-size="11" fill="${color.text}" text-anchor="${anchor}" font-weight="600" opacity="${fade}">${esc(row.name)}</text>`)
+      const region = byCode.get(row.id)!
+      const fade = Math.min(1, Math.max(0, (row.z - 0.02) * 3.5))
+      const count = regionCountText(region)
+      const nameW = textWidth(region.name)
+      const chipW = 5 + 17 + 5 + nameW + 5 + count.length * 7 + 5 + 6 + 8
+      const chipX = Math.max(3, Math.min(VIEW_W - 3 - chipW, row.side === 'left' ? row.anchorX - chipW : row.anchorX))
+      const chipY = row.textY - 11
+      // 每行一个 callout 分组：折线引线 + 小旗芯片（hover 联动高亮）
+      s.push(`<g class="globe-callout" opacity="${fade.toFixed(2)}">`)
+      s.push(`<polyline points="${row.dotX.toFixed(1)},${row.dotY.toFixed(1)} ${row.bendX},${row.dotY.toFixed(1)} ${row.anchorX},${row.textY}" fill="none" stroke="${color.coast}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.75"/>`)
+      s.push(`<clipPath id="datum-flag-${region.code}"><rect x="${(chipX + 5).toFixed(1)}" y="${chipY + 5}" width="17" height="12" rx="2.5"/></clipPath>`)
+      s.push(`<rect x="${chipX.toFixed(1)}" y="${chipY}" width="${chipW.toFixed(1)}" height="22" rx="7" fill="var(--card)" stroke="var(--obs-line)"/>`)
+      s.push(`<image href="/images/flags/${region.code}.svg" x="${(chipX + 5).toFixed(1)}" y="${chipY + 5}" width="17" height="12" preserveAspectRatio="xMidYMid slice" clip-path="url(#datum-flag-${region.code})"/>`)
+      s.push(`<text x="${(chipX + 27).toFixed(1)}" y="${chipY + 15.5}" font-size="12" font-weight="550" fill="var(--obs-ink)">${esc(region.name)}<tspan dx="5" font-weight="600" fill="var(--obs-gold)">${esc(count)}</tspan></text>`)
+      s.push(`<circle cx="${(chipX + chipW - 11).toFixed(1)}" cy="${chipY + 11}" r="3" fill="${regionStatusColor(region)}"/>`)
       s.push(`</g>`)
     }
   }
