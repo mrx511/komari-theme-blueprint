@@ -37,7 +37,7 @@ interface GeneralMetricCard {
   unit?: string
   mobileValue?: string
   mobileDetail?: string
-  pairedValues?: { primary: string, secondary: string }
+  pairedValues?: { primary: { label: string, value: string, unit: string }, secondary: { label: string, value: string, unit: string } }
   tooltip?: string
   action?: 'financeDetails'
 }
@@ -448,8 +448,8 @@ function getCardDefinition(key: GeneralCardKey): GeneralMetricCard {
         mobileValue: `${formattedMemoryUsed.value.value} ${formattedMemoryUsed.value.unit}`,
         mobileDetail: `总量 ${formattedMemoryTotal.value.value} ${formattedMemoryTotal.value.unit}`,
         pairedValues: {
-          primary: `已用 ${formattedMemoryUsed.value.value} ${formattedMemoryUsed.value.unit}`,
-          secondary: `总量 ${formattedMemoryTotal.value.value} ${formattedMemoryTotal.value.unit}`,
+          primary: { label: '已用', value: formattedMemoryUsed.value.value, unit: formattedMemoryUsed.value.unit },
+          secondary: { label: '总量', value: formattedMemoryTotal.value.value, unit: formattedMemoryTotal.value.unit },
         },
       }
     case 'disk':
@@ -462,8 +462,8 @@ function getCardDefinition(key: GeneralCardKey): GeneralMetricCard {
         mobileValue: `${formattedDiskUsed.value.value} ${formattedDiskUsed.value.unit}`,
         mobileDetail: `总量 ${formattedDiskTotal.value.value} ${formattedDiskTotal.value.unit}`,
         pairedValues: {
-          primary: `已用 ${formattedDiskUsed.value.value} ${formattedDiskUsed.value.unit}`,
-          secondary: `总量 ${formattedDiskTotal.value.value} ${formattedDiskTotal.value.unit}`,
+          primary: { label: '已用', value: formattedDiskUsed.value.value, unit: formattedDiskUsed.value.unit },
+          secondary: { label: '总量', value: formattedDiskTotal.value.value, unit: formattedDiskTotal.value.unit },
         },
       }
     case 'remainingValue':
@@ -495,8 +495,8 @@ function getCardDefinition(key: GeneralCardKey): GeneralMetricCard {
         mobileValue: `↑ ${formattedSpeedUp.value.value} ${formattedSpeedUp.value.unit}`,
         mobileDetail: `↓ ${formattedSpeedDown.value.value} ${formattedSpeedDown.value.unit}`,
         pairedValues: {
-          primary: `↑ ${formattedSpeedUp.value.value} ${formattedSpeedUp.value.unit}`,
-          secondary: `↓ ${formattedSpeedDown.value.value} ${formattedSpeedDown.value.unit}`,
+          primary: { label: '↑', value: formattedSpeedUp.value.value, unit: formattedSpeedUp.value.unit },
+          secondary: { label: '↓', value: formattedSpeedDown.value.value, unit: formattedSpeedDown.value.unit },
         },
         tooltip: `上行 ${formattedSpeedUp.value.value} ${formattedSpeedUp.value.unit} · 下行 ${formattedSpeedDown.value.value} ${formattedSpeedDown.value.unit}`,
       }
@@ -853,13 +853,13 @@ onMounted(async () => {
           <span class="obs-rule" />
           <span class="hidden opacity-70 sm:inline">Datum</span>
         </div>
-        <div class="mt-[18px] flex items-baseline gap-3.5">
+        <div class="obs-big-row mt-[18px] flex items-baseline gap-3.5">
           <span class="obs-big">{{ onlineNodeCount }}</span>
           <span class="obs-big-total">/ {{ totalNodeCount }}</span>
           <span class="obs-big-label hidden sm:block">Nodes<br>Online</span>
         </div>
         <p class="obs-status">
-          {{ onlinePct }}% 节点在线<span aria-hidden="true" class="datum-sep" />{{ regionChips.length }} 个地区互联<span aria-hidden="true" class="datum-sep" />{{ currentDateText }} {{ currentTimeText }}
+          <span class="obs-status-main">{{ onlinePct }}% 节点在线<span aria-hidden="true" class="datum-sep" />{{ regionChips.length }} 个地区互联</span><span aria-hidden="true" class="datum-sep obs-status-sep-time" /><span class="obs-status-time">{{ currentDateText }} {{ currentTimeText }}</span>
         </p>
         <div v-if="regionChips.length > 0" class="obs-regions relative z-20 mt-[22px] flex flex-wrap items-center gap-2" :data-count="regionChips.length">
           <span class="obs-big-label mr-1 shrink-0 !pb-0">Regions</span>
@@ -873,7 +873,7 @@ onMounted(async () => {
           </span>
         </div>
       </div>
-      <div v-if="showEarth" class="relative h-[320px] min-w-0 lg:h-[340px] xl:h-[368px] min-[1720px]:h-[396px]">
+      <div v-if="showEarth" class="obs-globe-wrap relative h-[264px] min-w-0 sm:h-[300px] lg:h-[340px] xl:h-[368px] min-[1720px]:h-[396px]">
         <div class="obs-orbits" aria-hidden="true">
           <i /><i /><i /><i />
         </div>
@@ -883,7 +883,7 @@ onMounted(async () => {
     </div>
 
     <div class="obs-band relative z-10 mt-2.5 grid grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.5fr_1.1fr]">
-      <div class="obs-cell" data-no="A-1">
+      <div class="obs-cell obs-cell-quota" data-no="A-1">
         <div class="obs-k">
           配额流量 · Quota
         </div>
@@ -895,7 +895,7 @@ onMounted(async () => {
             <i :style="{ width: `${Math.min(100, trafficQuotaPercentage)}%` }" :class="trafficQuotaPercentage >= 85 && 'obs-track-warn'" />
           </div>
           <div class="obs-s">
-            已用 {{ trafficQuotaPercentage.toFixed(1) }}%<span aria-hidden="true" class="datum-sep" />累计 ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }} ↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}
+            <span class="obs-s-seg">已用 {{ trafficQuotaPercentage.toFixed(1) }}%</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg">累计 ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }}</span> <span class="obs-s-seg">↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}</span>
           </div>
         </template>
         <template v-else>
@@ -903,12 +903,12 @@ onMounted(async () => {
             {{ totalTrafficTooltip.value }}<small>{{ totalTrafficTooltip.unit }}</small>
           </div>
           <div class="obs-s">
-            累计流量<span aria-hidden="true" class="datum-sep" />无配额节点<span aria-hidden="true" class="datum-sep" />↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }} ↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}
+            <span class="obs-s-seg">累计流量</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg">无配额节点</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg">↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }}</span> <span class="obs-s-seg">↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}</span>
           </div>
         </template>
       </div>
       <div
-        class="obs-cell" data-no="A-2"
+        class="obs-cell obs-cell-value" data-no="A-2"
         :class="showPrice && 'cursor-pointer'" :role="showPrice ? 'button' : undefined" :tabindex="showPrice ? 0 : undefined"
         :aria-label="showPrice ? '查看剩余价值明细' : undefined"
         @click="showPrice && (financeDetailsOpen = true)"
@@ -921,16 +921,16 @@ onMounted(async () => {
           {{ showPrice ? `${formattedRemainingValue.symbol}${formattedRemainingValue.value}` : '***' }}
         </div>
         <div class="obs-s">
-          月均 {{ monthlyCostCard.value }}<template v-if="showPrice">
-            <span aria-hidden="true" class="datum-sep" />点击看明细
+          <span class="obs-s-seg">月均 {{ monthlyCostCard.value }}</span><template v-if="showPrice">
+            <span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg obs-s-hint">点击看明细</span>
           </template>
         </div>
       </div>
-      <div class="obs-cell" data-no="A-3">
+      <div class="obs-cell obs-cell-speed" data-no="A-3">
         <div class="obs-k">
           实时速率 · Throughput
         </div>
-        <div class="mt-1 flex items-end gap-5">
+        <div class="obs-speeds mt-1 flex items-end gap-5">
           <span class="obs-v !mt-0">↓ {{ formattedSpeedDown.value }}<small>{{ formattedSpeedDown.unit }}</small></span>
           <span class="obs-v !mt-0">↑ {{ formattedSpeedUp.value }}<small>{{ formattedSpeedUp.unit }}</small></span>
         </div>
@@ -939,7 +939,7 @@ onMounted(async () => {
           <polyline :points="sparkPoints('up')" class="obs-spark-up" />
         </svg>
       </div>
-      <div class="obs-cell" data-no="A-4">
+      <div class="obs-cell obs-cell-expiry" data-no="A-4">
         <div class="obs-k">
           到期提醒 · Expiry
         </div>
@@ -953,9 +953,9 @@ onMounted(async () => {
         </div>
         <div class="obs-s" :title="expirySummary.nearest?.node.name">
           <template v-if="expirySummary.expired > 0">
-            {{ expirySummary.expired }} 台已过期<span aria-hidden="true" class="datum-sep" />
-          </template>{{ appStore.homeExpiringDays }} 天内 {{ expirySummary.within }} 台<template v-if="expirySummary.nearest">
-            <span aria-hidden="true" class="datum-sep" />{{ expirySummary.nearest.node.name }}
+            <span class="obs-s-seg">{{ expirySummary.expired }} 台已过期</span><span aria-hidden="true" class="datum-sep" />
+          </template><span class="obs-s-seg">{{ appStore.homeExpiringDays }} 天内 {{ expirySummary.within }} 台</span><template v-if="expirySummary.nearest">
+            <span aria-hidden="true" class="datum-sep" /><span class="obs-s-name">{{ expirySummary.nearest.node.name }}</span>
           </template>
         </div>
       </div>
@@ -999,12 +999,12 @@ onMounted(async () => {
                 class="min-w-0"
                 :style="getMetricSwitchStyle(index)"
               >
-                <div v-if="card.pairedValues" class="flex min-w-0 flex-col gap-1">
-                  <span data-general-card-mobile-value class="block min-w-0 whitespace-nowrap text-[clamp(16px,4.4vw,18px)] md:text-[clamp(12px,7.2cqi,18px)] font-bold leading-tight tracking-tight tabular-nums text-foreground">
-                    {{ card.pairedValues.primary }}
+                <div v-if="card.pairedValues" class="flex min-w-0 flex-col gap-1.5">
+                  <span data-general-card-mobile-value class="obs-pair">
+                    <span class="obs-pair-label">{{ card.pairedValues.primary.label }}</span><span class="obs-pair-value">{{ card.pairedValues.primary.value }}</span><span class="obs-pair-unit">{{ card.pairedValues.primary.unit }}</span>
                   </span>
-                  <span data-general-card-mobile-detail class="block min-w-0 whitespace-nowrap text-[clamp(16px,4.4vw,18px)] md:text-[clamp(12px,7.2cqi,18px)] font-bold leading-tight tracking-tight tabular-nums text-foreground">
-                    {{ card.pairedValues.secondary }}
+                  <span data-general-card-mobile-detail class="obs-pair">
+                    <span class="obs-pair-label">{{ card.pairedValues.secondary.label }}</span><span class="obs-pair-value">{{ card.pairedValues.secondary.value }}</span><span class="obs-pair-unit">{{ card.pairedValues.secondary.unit }}</span>
                   </span>
                 </div>
                 <div v-else class="flex min-w-0 flex-col gap-1 md:hidden">
@@ -1182,6 +1182,8 @@ onMounted(async () => {
   padding: 15px 20px 12px;
   min-width: 0;
   position: relative;
+  /* 数字按格宽收敛：窄格先收字号，而不是 nowrap 溢出压到邻格上 */
+  container-type: inline-size;
 }
 .obs-cell::after {
   content: attr(data-no);
@@ -1198,14 +1200,6 @@ onMounted(async () => {
     border-left: 1px solid var(--obs-line);
   }
 }
-@media (max-width: 1023px) {
-  .obs-cell:nth-child(even) {
-    border-left: 1px solid var(--obs-line);
-  }
-  .obs-cell:nth-child(n + 3) {
-    border-top: 1px solid var(--obs-line);
-  }
-}
 .obs-k {
   font-size: 12.5px;
   font-weight: 700;
@@ -1215,7 +1209,7 @@ onMounted(async () => {
 }
 .obs-v {
   margin-top: 5px;
-  font-size: 28px;
+  font-size: clamp(20px, 13.5cqi, 28px);
   font-weight: 650;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -1344,5 +1338,184 @@ onMounted(async () => {
   border-left: 1px solid var(--obs-line);
   opacity: 0.4;
   border-radius: 0;
+}
+
+/* ===== v1.0.7 手机端重排 =====
+   指标带在 lg 以下不再硬塞两列：配额/价值两列，实时上下行和到期整行；
+   副行按段换行读完整，不留省略号半截话。数字靠容器收敛，不靠改小改淡。 */
+.obs-s-seg {
+  white-space: nowrap;
+}
+.obs-pair {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: clamp(18px, 11cqi, 21px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.obs-pair-label {
+  flex: none;
+  min-width: 2em;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+.obs-pair-unit {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+/* 窄桌面以下副行按段排：整段换行、段间靠间隙，分隔点收起免得落在行尾 */
+@media (max-width: 1399px) {
+  .obs-s {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    row-gap: 1px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.55;
+  }
+  .obs-s .datum-sep {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .obs-cell-speed,
+  .obs-cell-expiry {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--obs-line);
+  }
+  .obs-cell-value {
+    border-left: 1px solid var(--obs-line);
+  }
+  .obs-cell {
+    padding: 14px 14px 12px;
+  }
+  /* 左缘和 hero 文字对齐，图纸边距只留一层 */
+  .obs-cell-quota,
+  .obs-cell-speed,
+  .obs-cell-expiry {
+    padding-left: 0;
+  }
+  .obs-cell-value,
+  .obs-cell-speed,
+  .obs-cell-expiry {
+    padding-right: 0;
+  }
+  .obs-cell::after {
+    top: 13px;
+    right: 2px;
+  }
+  .obs-cell-quota::after {
+    right: 14px;
+  }
+  .obs-k {
+    padding-right: 36px;
+  }
+  .obs-s-name {
+    overflow-wrap: anywhere;
+  }
+  /* 配额总量段放不下就整段落第二行，不横向溢出 */
+  .obs-cell-quota .obs-v {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 5px;
+    white-space: normal;
+  }
+  .obs-cell-quota .obs-v small {
+    margin-left: 0;
+    white-space: nowrap;
+  }
+  .obs-speeds {
+    gap: 28px;
+  }
+  .obs-speeds .obs-v {
+    font-size: clamp(24px, 8cqi, 28px);
+  }
+  .obs-spark {
+    height: 34px;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 639px) {
+  .obs {
+    padding-top: 14px;
+  }
+  .obs-eyebrow {
+    gap: 10px;
+    font-size: 12px;
+  }
+  .obs-big-row {
+    margin-top: 12px;
+  }
+  .obs-big {
+    font-size: 74px;
+  }
+  .obs-big-total {
+    font-size: 34px;
+  }
+  .obs-status {
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  /* 主状态一行雄厚读完，完整日期时间降为第二行次要信息，不再硬换行掉尾巴 */
+  .obs-status-main {
+    white-space: nowrap;
+  }
+  .obs-status-sep-time {
+    display: none;
+  }
+  .obs-status-time {
+    display: block;
+    margin-top: 2px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  .obs-regions {
+    margin-top: 16px !important;
+    gap: 6px;
+  }
+  .obs-chip {
+    height: 32px;
+    padding: 0 11px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .obs-chip img {
+    width: 20px;
+    height: 14px;
+  }
+  .obs-globe-wrap {
+    margin-top: 6px;
+  }
+  /* 轨道圈按手机球径收，不再撑出容器上下 */
+  .obs-orbits i:nth-child(1) {
+    width: 240px;
+  }
+  .obs-orbits i:nth-child(2),
+  .obs-orbits i:nth-child(3) {
+    width: 270px;
+  }
+  .obs-orbits i:nth-child(4) {
+    height: 270px;
+  }
+  /* 「点击看明细」是次要提示，手机上收起，格子本身可点且有无障碍标签 */
+  .obs-cell-value .obs-s-hint,
+  .obs-cell-value .datum-sep {
+    display: none;
+  }
 }
 </style>

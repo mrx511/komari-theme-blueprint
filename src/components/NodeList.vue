@@ -2,7 +2,7 @@
 import type { CSSProperties } from 'vue'
 import type { NodeData } from '@/stores/nodes'
 import { Icon } from '@iconify/vue'
-import { useVirtualList } from '@vueuse/core'
+import { useMediaQuery, useVirtualList } from '@vueuse/core'
 import { computed, ref, TransitionGroup, watch } from 'vue'
 import NodePingListCell from '@/components/NodePingListCell.vue'
 import TrafficProgress from '@/components/TrafficProgress.vue'
@@ -74,7 +74,11 @@ const baseColumns: ColumnConfig[] = [
   { key: 'rate', label: '速率', width: '88px', sortable: true },
 ]
 
-const columns = computed(() => baseColumns.filter(col => col.key !== 'metadata' || appStore.nodeListMetadataEnabled))
+// 手机上列表本来就横向滚动看其余列，先保证节点名完整，别在 180px 里截断
+const isMobileList = useMediaQuery('(max-width: 639px)')
+const columns = computed(() => baseColumns
+  .filter(col => col.key !== 'metadata' || appStore.nodeListMetadataEnabled)
+  .map(col => isMobileList.value && col.key === 'name' ? { ...col, width: '252px' } : col))
 const providerMetadataEnabled = computed(() => {
   return appStore.nodeListMetadataEnabled
     && appStore.nodeListMetadataFields.some(field => field === 'provider' || field === 'city' || field === 'asn')

@@ -816,3 +816,10 @@
 - 用户圈 DStatus 版状态行分隔点粘字，Komari 同步修；文案按用户最终决定全部保留（眉题「全部在线/1 台离线」、状态行「100% 节点在线 · N 个地区互联 · 日期时间」、巨型数字都没动，也没做去重）。根因：状态行是纯文本「空格+U+00B7+空格」，· 取自西文字体 advance 窄、墨迹小，贴满格中文 650 只剩 ASCII 空格呼吸，垂直又落在西文 x-height 中线（比中文光学中心低约 2px）。`main.css` 新增 `@layer components` 的 `.datum-sep`（0.21em 圆点、`margin-inline:.55em` 等值、`translateY(-.13em)` 对齐中文光学中心；flex 容器里用 `mx-*` 工具类扣掉容器 gap，因为 utilities 层优先）。
 - 换掉的：`NodeGeneralCards` 状态行+指标横带四条副行（含条件模板边界）、`FinanceDetailsDialog`（条件 span 原本左侧 flex gap-2、右侧空格，明显不对称，改成独立 flex 项）、`LoadChart` 三处（gap-1 太挤且 items-baseline 会把空点沉到基线，加 `self-center`）、`PingChart` 两处、`NodeCard` 离线行、`ProviderValuePanel`/`SnapshotExportPanel` 表格、`HomeView` 汇率脚注。没动的：眉题/指标标签/蓝图 `.bp-meta` 等靠 letter-spacing 撑开的（两侧各 空格+2×字距，本来对称）、蓝图 SVG `txt()`、字符串数据（指标卡 unit、详情厂商 join、tooltip/title、访客审计、线状地球画布状态栏）。
 - 验证：lint+build 过。mock 1500 浅色特写两张（临时 allOnline 夹具开关截完全在线，默认夹具 1 台离线；临时改动已还原、spec 已删，preview-local/datum-v106-* 不提交），程序实测状态行点两侧各 9.0/9.1px、横向溢出 0，截图人工复核。LICENSE 未动，默认 compact，未部署线上。
+
+## 2026-12-17 · Datum v1.0.7 手机端重排
+
+- 版本说明：v1.0.6 分隔点版在手机需求进来前已推送（81fbf02）且工作流已打 tag。release-on-version-bump 对「版本没变+tag 已存在」直接跳过，连接器也没删 tag/改 Release 的工具，所以没法把手机端补进同一个 v1.0.6 附件，只能升 v1.0.7。
+- 用户手机截图四处：指标带两列叠字（Throughput 压 A-3、↑ 速率压到期格）、副行全省略号、地球占满大半屏且标签贴右缘、状态行日期时间硬换行掉尾巴，外加用量卡已用/总量同等粗大。重排（`NodeGeneralCards`，lg 以下）：配额/价值两列，实时速率整行（上下行+整行折线），到期整行；格子 `container-type:inline-size`，`.obs-v` 字号 `clamp(20px,13.5cqi,28px)` 按格宽收敛，配额总量段放不下整段落行；左/整行格 padding-left 0 对齐 hero。副行在 1400 以下改 flex 按段换行（`.obs-s-seg` 整段不拆、段间 gap、分隔点收起免得落行尾），「点击看明细」手机隐藏，桌面 1280 的长名/配额截断一并没了。
+- 首屏（640 以下）：巨型数字 74、状态主行 nowrap 一行读完+完整日期时间第二行 13.5/600 次级、芯片 32 高、地球 320→264 高（容器居中后标签借 52px 避让范围离屏缘有余量）、轨道圈按球径收。390 实测指标带从 y640 开始，首屏能看到状态+地区+地球+指标开头。用量/速率卡 `pairedValues` 改 {label,value,unit}，`.obs-pair` 小标签+大数字+小单位；`NodeList` 手机节点名列 180→252px（其余列本就横滚）。
+- 验证：虚构真实量级 mock（17 台/7 地区、98TB 配额、¥1,921、↓1.6/↑1.1 GB/s、长节点名；临时夹具已还原、spec 已删）截 360/390/430 首页首屏+指标区、390 节点卡片/列表/详情两屏、1280/1500 桌面，程序审计横向溢出 0 且指标格/副行/卡片无 scrollWidth 超出（preview-local/datum-v107-*，不提交）。详情页与节点卡片本身排版正常，没为改而改。LICENSE 未动，默认 compact，未部署线上。
