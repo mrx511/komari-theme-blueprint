@@ -8,40 +8,40 @@
   scrollbar-width: thin;
 }
 
-/* ===== blueprint 主题 · 白图（light）设计令牌 ===== */
+/* ===== Datum · 观测台白昼（light）：暖白象牙纸 + 墨字 + 黄铜金 ===== */
 :root {
-  --background: #f7f5ef;
-  --foreground: #1d4e89;
-  --card: #ffffff;
-  --card-foreground: #1d4e89;
-  --popover: #ffffff;
-  --popover-foreground: #1d4e89;
-  --primary: #1d4e89;
-  --primary-foreground: #fdfbf5;
-  --secondary: #eef2f7;
-  --secondary-foreground: #1d4e89;
-  --muted: #eef2f7;
-  --muted-foreground: #2f4f7a;
-  --accent: #eef2f7;
-  --accent-foreground: #1d4e89;
+  --background: #f7f2e7;
+  --foreground: #2a2317;
+  --card: #fffdf7;
+  --card-foreground: #2a2317;
+  --popover: #fffdf7;
+  --popover-foreground: #2a2317;
+  --primary: #2a2317;
+  --primary-foreground: #faf6ec;
+  --secondary: #f1eadd;
+  --secondary-foreground: #2a2317;
+  --muted: #f1eadd;
+  --muted-foreground: #5c5140;
+  --accent: #f1eadd;
+  --accent-foreground: #2a2317;
   --destructive: #c62f2f;
   --destructive-foreground: #fdfbf5;
   --warning: #a86e00;
   --warning-foreground: #fdfbf5;
   --success: #157a55;
   --success-foreground: #fdfbf5;
-  --info: #1d4e89;
+  --info: #8a6520;
   --info-foreground: #fdfbf5;
-  --selection: #1d4e89;
+  --selection: #8a6520;
   --signal-1: #157a55;
   --signal-2: #2f9e6b;
   --signal-3: #7ba05b;
   --signal-4: #a86e00;
   --signal-5: #c62f2f;
-  --border: rgb(29 78 137 / 0.2);
-  --input: rgb(29 78 137 / 0.27);
-  --ring: rgb(29 78 137 / 0.55);
-  --chart-1: #1d4e89;
+  --border: rgb(122 97 56 / 0.22);
+  --input: rgb(122 97 56 / 0.3);
+  --ring: rgb(138 101 32 / 0.55);
+  --chart-1: #8a6520;
   --chart-2: #2f9e6b;
   --chart-3: #a86e00;
   --chart-4: #c62f2f;
@@ -50,105 +50,114 @@
   --font-sans:
     'JetBrains Mono', ui-monospace, Menlo, Consolas, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace;
   /* 新版纸面层次：暖白纸 + 柔光，卡片靠分层柔影与内高光浮起，描边退居辅助 */
-  --paper-top: #fdfbf5;
-  --paper-deep: #f1eee4;
-  --paper-glow: rgb(100 160 255 / 0.13);
+  --paper-top: #faf6ec;
+  --paper-deep: #f0e8d8;
+  --paper-glow: rgb(190 150 80 / 0.16);
   --vermillion: #b83a2e;
-  --accent-2: #2f7fd0;
-  --card-surface: rgb(255 255 255 / 0.9);
-  --card-surface-hover: #ffffff;
+  --accent-2: #b98a35;
+  --card-surface: rgb(255 253 247 / 0.9);
+  --card-surface-hover: #fffef9;
   --card-shadow:
     0 1px 2px rgb(var(--grid-ink) / 0.05), 0 4px 14px -4px rgb(var(--grid-ink) / 0.1),
     0 14px 34px -18px rgb(var(--grid-ink) / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.9);
   --card-shadow-hover:
     0 2px 4px rgb(var(--grid-ink) / 0.06), 0 10px 24px -8px rgb(var(--grid-ink) / 0.16),
     0 22px 44px -20px rgb(var(--grid-ink) / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.95);
-  --control-surface: rgb(255 255 255 / 0.72);
+  --control-surface: rgb(255 253 247 / 0.72);
   --selected-bg: rgb(var(--grid-ink) / 0.07);
   --track: rgb(var(--grid-ink) / 0.13);
-  --grid-ink: 29 78 137;
+  --grid-ink: 122 97 56;
   /* 地球外圈大气层发光：亮色极淡，暗色荧光青蓝 */
-  --globe-glow: rgb(100 160 255 / 0.18);
+  --globe-glow: rgb(190 150 80 / 0.22);
   /* 线状图纸地球（line-grid）配色 */
-  --globe-rim: rgb(29 78 137 / 0.25);
-  --globe-grid: rgb(29 78 137 / 0.22);
-  --globe-coast: rgb(29 78 137 / 0.85);
-  --globe-point: #1d4e89;
-  --globe-text: #1d4e89;
-  --globe-sphere-highlight: rgb(255 255 255 / 0.8);
-  --globe-sphere: rgb(100 160 255 / 0.15);
-  --globe-sphere-edge: rgb(29 78 137 / 0.22);
+  --globe-rim: rgb(66 54 34 / 0.55);
+  --globe-grid: rgb(140 110 60 / 0.22);
+  --globe-coast: rgb(124 90 24 / 0.85);
+  --globe-point: #7c5a18;
+  --globe-text: #33291a;
+  --globe-sphere-highlight: #fffdf5;
+  --globe-sphere: oklch(0.95 0.022 80);
+  --globe-sphere-edge: oklch(0.875 0.048 78);
   /* 状态语义色（默认与原 Tailwind 值一致，零视觉变化） */
   --status-ok: #16a34a;
   --status-warn: #f59e0b;
   --status-load: #f97316;
   --status-alert: #ef4444;
+  /* 观测台令牌：黄铜金只走细线/编号/地球，不随配色切换 */
+  --obs-gold: #a87b2d;
+  --obs-gold-soft: rgb(168 123 45 / 0.6);
+  --obs-line: rgb(122 97 56 / 0.28);
+  --obs-ink: #211c14;
 }
 
-/* ===== blueprint 主题 · 晒图蓝（dark）设计令牌 ===== */
+/* ===== Datum · 黑金观测台（dark） ===== */
 .dark {
-  --background: #071c3e;
-  --foreground: #e9f2ff;
-  --card: #0d2c56;
-  --card-foreground: #e9f2ff;
-  --popover: #0d2c56;
-  --popover-foreground: #e9f2ff;
-  --primary: #e9f2ff;
-  --primary-foreground: #071c3e;
-  --secondary: #102f59;
-  --secondary-foreground: #e9f2ff;
-  --muted: #102f59;
-  --muted-foreground: #c3d6f2;
-  --accent: #102f59;
-  --accent-foreground: #e9f2ff;
+  --background: #14110c;
+  --foreground: #f0e6d2;
+  --card: #1e1a13;
+  --card-foreground: #f0e6d2;
+  --popover: #1e1a13;
+  --popover-foreground: #f0e6d2;
+  --primary: #f0e6d2;
+  --primary-foreground: #14110c;
+  --secondary: #262017;
+  --secondary-foreground: #f0e6d2;
+  --muted: #262017;
+  --muted-foreground: #cbbfa4;
+  --accent: #262017;
+  --accent-foreground: #f0e6d2;
   --destructive: #ff8f86;
   --destructive-foreground: #071c3e;
   --warning: #ffb000;
   --warning-foreground: #071c3e;
   --success: #5fd6a5;
   --success-foreground: #071c3e;
-  --info: #e9f2ff;
-  --info-foreground: #071c3e;
-  --selection: #e9f2ff;
+  --info: #d4af6a;
+  --info-foreground: #14110c;
+  --selection: #d4af6a;
   --signal-1: #5fd6a5;
   --signal-2: #8fe0c0;
   --signal-3: #d6e08f;
   --signal-4: #ffb000;
   --signal-5: #ff8f86;
-  --border: rgb(140 200 255 / 0.18);
-  --input: rgb(140 200 255 / 0.25);
-  --ring: rgb(160 205 255 / 0.55);
-  --chart-1: #8fb7f5;
+  --border: rgb(212 182 122 / 0.16);
+  --input: rgb(212 182 122 / 0.24);
+  --ring: rgb(212 175 106 / 0.55);
+  --chart-1: #d4af6a;
   --chart-2: #5fd6a5;
   --chart-3: #ffb000;
   --chart-4: #ff8f86;
   --chart-5: #b8a8f0;
-  --grid-ink: 160 205 255;
-  --globe-glow: rgb(0 200 255 / 0.38);
+  --grid-ink: 212 182 122;
+  --globe-glow: rgb(212 175 106 / 0.3);
   /* 深海层次（克制版）：深蓝渐变打底，卡片半透深蓝 + 一线内高光，辉光只在 hover 出现 */
-  --paper-top: #0a2650;
-  --paper-deep: #030d20;
-  --paper-glow: rgb(38 110 200 / 0.34);
-  --vermillion: #ff8f86;
-  --accent-2: #5eb8e8;
-  --card-surface: rgb(10 32 66 / 0.72);
-  --card-surface-hover: rgb(14 42 84 / 0.85);
+  --paper-top: #1a1610;
+  --paper-deep: #0d0b08;
+  --paper-glow: rgb(160 125 65 / 0.26);
+  --vermillion: #ff9d86;
+  --accent-2: #e2c07a;
+  --card-surface: rgb(30 26 19 / 0.72);
+  --card-surface-hover: rgb(38 32 23 / 0.86);
   --card-shadow:
-    inset 0 1px 0 rgb(160 215 255 / 0.08), 0 10px 30px -14px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(90 170 255 / 0.04);
+    inset 0 1px 0 rgb(226 192 122 / 0.08), 0 10px 30px -14px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(212 175 106 / 0.05);
   --card-shadow-hover:
-    inset 0 1px 0 rgb(160 215 255 / 0.13), 0 16px 38px -14px rgb(0 0 0 / 0.7), 0 0 24px -8px rgb(0 200 255 / 0.35);
-  --control-surface: rgb(8 28 60 / 0.66);
-  --selected-bg: rgb(56 140 220 / 0.16);
-  --track: rgb(140 200 255 / 0.16);
+    inset 0 1px 0 rgb(226 192 122 / 0.13), 0 16px 38px -14px rgb(0 0 0 / 0.7), 0 0 24px -8px rgb(212 175 106 / 0.28);
+  --control-surface: rgb(26 22 16 / 0.66);
+  --selected-bg: rgb(212 175 106 / 0.13);
+  --track: rgb(212 182 122 / 0.16);
   /* 线状图纸地球（line-grid）配色 · 晒图蓝 */
-  --globe-rim: rgb(233 242 255 / 0.28);
-  --globe-grid: rgb(233 242 255 / 0.18);
-  --globe-coast: rgb(233 242 255 / 0.75);
-  --globe-point: #e9f2ff;
-  --globe-text: #e9f2ff;
-  --globe-sphere-highlight: rgb(90 170 255 / 0.32);
-  --globe-sphere: rgb(20 70 150 / 0.38);
-  --globe-sphere-edge: rgb(2 12 34 / 0.65);
+  --globe-rim: rgb(226 192 122 / 0.7);
+  --globe-grid: rgb(212 182 122 / 0.18);
+  --globe-coast: rgb(240 215 154 / 0.8);
+  --globe-point: #f0d79a;
+  --globe-text: #f0e6d2;
+  --globe-sphere-highlight: oklch(0.33 0.042 75);
+  --globe-sphere: oklch(0.225 0.034 75);
+  --globe-sphere-edge: oklch(0.145 0.024 75);
+  --obs-gold: #d4af6a;
+  --obs-gold-soft: rgb(212 175 106 / 0.6);
+  --obs-line: rgb(212 182 122 / 0.22);
+  --obs-ink: #f4ecda;
 }
 
 /* 字号阶梯整体上调一档（xs 12→13 / sm 14→15 / base 16→17），图纸也要好读 */
@@ -411,27 +420,12 @@ html:is(.palette-emerald, .palette-violet, .palette-amber) {
   --ring: rgb(var(--palette-grid-ink) / 0.55);
   --chart-1: var(--palette-ink);
   --grid-ink: var(--palette-grid-ink);
-  --globe-glow: var(--palette-glow);
-  --globe-rim: rgb(var(--palette-grid-ink) / 0.36);
-  --globe-grid: rgb(var(--palette-grid-ink) / 0.3);
-  --globe-coast: rgb(var(--palette-grid-ink) / 0.82);
-  --globe-point: var(--palette-ink);
-  --globe-text: var(--palette-ink);
-  --globe-sphere-highlight: rgb(255 255 255 / 0.8);
-  --globe-sphere: rgb(var(--palette-grid-ink) / 0.13);
-  --globe-sphere-edge: rgb(var(--palette-grid-ink) / 0.24);
 }
 
 html:is(.palette-emerald, .palette-violet, .palette-amber).dark {
   --border: rgb(var(--palette-grid-ink) / 0.18);
   --input: rgb(var(--palette-grid-ink) / 0.25);
   --ring: rgb(var(--palette-grid-ink) / 0.48);
-  --globe-rim: rgb(var(--palette-grid-ink) / 0.36);
-  --globe-grid: rgb(var(--palette-grid-ink) / 0.28);
-  --globe-coast: rgb(var(--palette-grid-ink) / 0.8);
-  --globe-sphere-highlight: rgb(var(--palette-grid-ink) / 0.3);
-  --globe-sphere: rgb(var(--palette-grid-ink) / 0.16);
-  --globe-sphere-edge: rgb(0 0 0 / 0.45);
 }
 
 html.color-vision-friendly {

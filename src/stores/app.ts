@@ -121,13 +121,14 @@ const BYTE_DECIMALS: ByteDecimalsConfig = {
   TB: 2,
 }
 
+// 观测台横带已承担在线/配额/价值/速率/到期，默认指标卡改放不重复的资源项
 const DEFAULT_GENERAL_CARD_ORDER: GeneralCardKey[] = [
   'memory',
   'disk',
-  'netSpeed',
-  'remainingValue',
-  'totalTraffic',
-  'onlineNodes',
+  'avgLoad',
+  'connections',
+  'processes',
+  'cpuCores',
 ]
 
 const ALL_GENERAL_CARD_KEYS = [
@@ -924,7 +925,7 @@ const useAppStore = defineStore('app', () => {
 
   const earthRenderer = computed<EarthRenderer>(() => {
     const value = themeSettings.value.earthRenderer
-    return isValidEarthRenderer(value) ? value : 'realistic'
+    return isValidEarthRenderer(value) ? value : 'cobe'
   })
 
   const hideEarth = computed<boolean>(() => readBooleanSetting(themeSettings.value, 'hideEarth', false))

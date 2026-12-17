@@ -154,53 +154,24 @@ const cobeLabels = computed(() => regionClusters.value.map(cluster => ({
   code: cluster.code,
 })))
 
+// 观测台金色点阵地球：浅色象牙球 + 淡金密点，深色近黑球 + 黄铜金点。
+// 地球不随四套配色变色（变色与墨黑方案已否决），配色只作用于纸面与界面。
 const themeColors = computed(() => {
-  const palette = appStore.themePalette
   if (appStore.isDark) {
-    if (palette !== 'blueprint') {
-      const hues = {
-        emerald: { marker: [0.22, 0.91, 0.60], glow: [0.23, 0.82, 0.53], base: [0.03, 0.16, 0.12] },
-        violet: { marker: [0.76, 0.59, 1.00], glow: [0.64, 0.43, 0.93], base: [0.12, 0.07, 0.23] },
-        amber: { marker: [1.00, 0.73, 0.29], glow: [0.95, 0.59, 0.16], base: [0.22, 0.12, 0.04] },
-      }[palette]
-      return {
-        dark: 1,
-        mapBrightness: 11,
-        baseColor: hues.base as [number, number, number],
-        markerColor: hues.marker as [number, number, number],
-        glowColor: hues.glow as [number, number, number],
-      }
-    }
-    // 暗色（晒图蓝纸面）：深高科技蓝球体 + 荧光青蓝点阵，与背景拉开亮度阶梯
     return {
       dark: 1,
-      mapBrightness: 11,
-      baseColor: [0.04, 0.10, 0.20] as [number, number, number], // ≈ #0A1933 深高科技蓝
-      markerColor: [0.0, 0.94, 1.0] as [number, number, number], // #00F0FF 荧光青蓝
-      glowColor: [0.0, 0.85, 1.0] as [number, number, number], // 青蓝球面散射
-    }
-  }
-  if (palette !== 'blueprint') {
-    const hues = {
-      emerald: { marker: [0.05, 0.55, 0.36], glow: [0.72, 0.93, 0.8], base: [0.94, 0.98, 0.95] },
-      violet: { marker: [0.46, 0.27, 0.72], glow: [0.87, 0.78, 0.98], base: [0.96, 0.94, 0.99] },
-      amber: { marker: [0.68, 0.4, 0.07], glow: [0.99, 0.86, 0.62], base: [0.99, 0.96, 0.9] },
-    }[palette]
-    return {
-      dark: 0,
       mapBrightness: 10,
-      baseColor: hues.base as [number, number, number],
-      markerColor: hues.marker as [number, number, number],
-      glowColor: hues.glow as [number, number, number],
+      baseColor: [0.09, 0.075, 0.055] as [number, number, number],
+      markerColor: [0.89, 0.75, 0.48] as [number, number, number],
+      glowColor: [0.45, 0.36, 0.2] as [number, number, number],
     }
   }
-  // 亮色（白图）：保持"白球 + 墨蓝点阵"，视觉已协调，不动
   return {
     dark: 0,
-    mapBrightness: 10,
-    baseColor: [0.98, 0.98, 0.99] as [number, number, number],
-    markerColor: [0.05, 0.35, 0.90] as [number, number, number],
-    glowColor: [0.80, 0.90, 1.0] as [number, number, number],
+    mapBrightness: 1.0,
+    baseColor: [0.99, 0.98, 0.96] as [number, number, number],
+    markerColor: [0.66, 0.48, 0.18] as [number, number, number],
+    glowColor: [0.97, 0.95, 0.9] as [number, number, number],
   }
 })
 
@@ -228,7 +199,7 @@ function buildInitialOptions(): COBEOptions {
     theta,
     dark: colors.dark,
     diffuse: 0.5, // 从 2.2 降到 1.0，减少白色溢光
-    mapSamples: 18000, // 点阵密度：略加密以平滑球体边缘（过高采样会加剧摩尔纹）
+    mapSamples: 30000, // 观测台密点阵：点足够密才有金砂质感
     mapBrightness: colors.mapBrightness,
     baseColor: colors.baseColor,
     markerColor: colors.markerColor,
@@ -320,7 +291,7 @@ onBeforeUnmount(() => {
   globe = null
 })
 
-watch(() => [appStore.isDark, appStore.themePalette], async () => {
+watch(() => appStore.isDark, async () => {
   await rebuildGlobe()
 })
 
@@ -398,7 +369,7 @@ function onPointerUp(e: PointerEvent) {
 </script>
 
 <template>
-  <div ref="containerRef" class="relative aspect-square w-full max-w-md mx-auto -translate-y-6 md:-translate-y-12">
+  <div ref="containerRef" class="relative mx-auto aspect-square h-full max-w-full">
     <canvas
       ref="canvasRef"
       class="earth-globe-canvas absolute inset-0 w-full h-full select-none touch-none cursor-grab active:cursor-grabbing"
@@ -425,8 +396,11 @@ function onPointerUp(e: PointerEvent) {
 .earth-globe-canvas {
   contain: layout paint;
   /* 球体外圈环形发光 + 极轻微模糊柔化弧线锯齿（0.3px，不糊点阵） */
-  filter: blur(0.3px) drop-shadow(0 0 22px var(--globe-glow));
+  filter: blur(0.3px) sepia(0.34) saturate(1.25) drop-shadow(0 0 22px var(--globe-glow));
   transform: translateZ(0);
   transition: opacity 0.45s ease;
+}
+:global(.dark) .earth-globe-canvas {
+  filter: blur(0.3px) drop-shadow(0 0 22px var(--globe-glow));
 }
 </style>

@@ -13,6 +13,12 @@
 
 ## 当前任务
 
+- 状态：in-progress，v1.0.1 观测台驾驶舱正式采用（2026-12-17）。用户否决 v1.0.0 地球变色与墨黑方案，要求排版和地球仿观测台、展示信息用自己的。
+- 里程碑：M4 UI/UX。驾驶舱（NodeGeneralCards）重排为不对称版式：左巨型在线数+地区芯片，右金色密点阵 cobe 地球（earthRenderer 默认改 cobe，线状仍可选），底部指标横带四组（配额流量+累计上下行、剩余价值+月均点击明细、实时下行/上行+客户端滚动折线、到期提醒）。Komari 无今日流量口径，副行用累计替代。指标卡保留在横带下方，默认组合改资源项避免重复；预设/自定义不变。
+- 配色：默认令牌（blueprint 槽位）换观测台——浅色象牙纸 #f7f2e7+墨字+黄铜金，深色黑金 #14110c；--obs-_令牌不随配色切换。地球恒金：cobe 删 palette 变色与 ink 开关，main.css 删 data-globe=ink 块与配色块里的 --globe-_ 覆盖，untracked 的 ink 测试文件已删。cobe 浅色点阵受 shader 限制只能深色，用 sepia 滤镜调暖金（深色不用滤镜）。
+- 边界：数据/请求/权限/路由未动，默认卡片 compact，LICENSE 未动，工具（蓝图/对比/性价比/导出/日志）未动。已保存 earthRenderer=line-grid 的站点会继续显示线状金地球，需在设置里切 cobe。
+- 验证：lint+build 通过，mock 夹具 1920 浅色截图人工复核，390 无横向溢出；深色未截图，靠令牌值。视觉基线因设计变化过期，未更新。
+
 - 状态：in-progress，v1.0.0 正式更名 Datum（2026-12-17）。
 - 里程碑：M6 docs/DX + 发布契约改名。主题由 Blueprint 更名为 Datum（基准）· 工程图纸，只做更名与发版，不改功能/样式/数据/权限。
 - 改动：komari-theme.json name/short(datum)/description/preview(preview-datum.png)/version 1.0.0；页脚 Datum by mrx511；README 全面更名并保留一句原名说明，DStatus 互链改 dstatus-theme-datum，本仓库链接暂保留当前 URL（仓库待用户在 Settings 改名，GitHub 会重定向）；docs/preview.svg 品牌字样更新（docs/preview.png 无品牌字样，未重做）；zip 改 datum-build-<short-sha>.zip（vite.config.ts 暂时同时产出 blueprint-build-* 兼容副本，因为 GitHub 连接器无 workflows 权限、工作流 glob 待用户手动改一行，改后删副本），同步 AGENTS/AIAGENTREADME/CLAUDE 契约描述；package.json name datum；视觉测试页脚断言更新。

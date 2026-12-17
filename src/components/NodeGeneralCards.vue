@@ -5,7 +5,7 @@ import type { CurrencyCode, ExchangeRateSource } from '@/utils/financeHelper'
 import type { TopNodeMetric } from '@/utils/nodeMetricsHelper'
 import { Icon } from '@iconify/vue'
 import { useNow } from '@vueuse/core'
-import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import NodeEarthCobeGlobe from '@/components/NodeEarthCobeGlobe.vue'
 import NodeEarthLineGridGlobe from '@/components/NodeEarthLineGridGlobe.vue'
 import { CardX } from '@/components/ui/card-x'
@@ -26,7 +26,7 @@ import {
   isHighLoadNode,
   isTrafficWarningNode,
 } from '@/utils/nodeMetricsHelper'
-import { getRegionDisplayName } from '@/utils/regionHelper'
+import { getRegionCode, getRegionDisplayName } from '@/utils/regionHelper'
 import { isFreeNode } from '@/utils/tagHelper'
 
 interface GeneralMetricCard {
@@ -744,67 +744,59 @@ function getCardDefinition(key: GeneralCardKey): GeneralMetricCard {
 
 const visibleCards = computed(() => appStore.generalCardOrder.map(getCardDefinition))
 const showEarth = computed(() => !appStore.hideEarth)
-const isTiledEarth = computed(() => showEarth.value && appStore.earthRenderer === 'tiled')
-const shouldRenderHeader = computed(() => showEarth.value || visibleCards.value.length > 0)
-const hasExtraCards = computed(() => visibleCards.value.length > 6)
-const wrapperClass = computed(() => {
-  if (!showEarth.value)
-    return 'p-4 grid grid-cols-1 gap-2 h-auto'
-
-  if (isTiledEarth.value)
-    return 'p-3 sm:p-4 grid grid-cols-12 gap-2 sm:gap-3 h-auto min-h-[40rem] sm:min-h-[30rem] md:min-h-[36rem] lg:min-h-[40rem]'
-
-  return hasExtraCards.value
-    ? 'p-4 grid grid-cols-12 gap-2 h-auto md:min-h-66'
-    : 'p-4 grid grid-cols-12 grid-rows-1 gap-2 h-auto md:h-66 xl:h-[20rem]'
-})
-const earthClass = computed(() => {
-  if (isTiledEarth.value)
-    return 'col-span-12 row-start-2 min-h-[18rem] h-[18rem] sm:h-[20rem] md:h-[24rem] lg:h-[28rem]'
-
-  return 'col-span-12 col-start-1 md:col-span-6 md:col-start-7 md:row-start-1'
-})
-const cardGridClass = computed(() => {
-  if (!showEarth.value)
-    return 'col-span-1 grid grid-cols-2 md:grid-cols-6 gap-2'
-
-  if (isTiledEarth.value)
-    return 'col-span-12 row-start-1 z-9 grid grid-cols-12 auto-rows-[6.25rem] sm:auto-rows-[5rem] md:auto-rows-[5.8rem] gap-2 sm:gap-3'
-
-  return hasExtraCards.value
-    ? 'h-auto mt-0 md:mt-0 col-span-12 row-start-3 z-9 md:h-auto md:col-span-6 md:row-start-1 grid grid-cols-12 auto-rows-[6.25rem] md:auto-rows-[7rem] gap-2'
-    : 'h-auto mt-0 md:mt-0 col-span-12 row-start-3 z-9 md:col-span-6 md:row-start-1 grid grid-cols-12 auto-rows-[6.25rem] md:auto-rows-[7rem] xl:auto-rows-[8.75rem] gap-2'
-})
-const cardClass = 'group relative z-10 h-full min-w-0 bg-card/75 backdrop-blur-sm md:bg-card md:backdrop-blur-none border-border hover:bg-secondary transition-all'
-const cardPositionClasses = [
-  'col-span-6 md:col-span-4 md:col-start-1 md:row-start-1',
-  'col-span-6 md:col-span-4 md:col-start-1 md:row-start-2',
-  'col-span-6 md:col-span-4 md:col-start-5 md:row-start-1',
-  'col-span-6 md:col-span-4 md:col-start-5 md:row-start-2',
-  'col-span-6 md:col-span-4 md:col-start-9 md:row-start-1',
-  'col-span-6 md:col-span-4 md:col-start-9 md:row-start-2',
-]
-const tiledCardPositionClasses = [
-  'col-span-6 sm:col-span-3 row-span-1 sm:col-start-1 row-start-1',
-  'col-span-6 sm:col-span-3 row-span-1 sm:col-start-4 row-start-1',
-  'col-span-6 sm:col-span-3 row-span-1 sm:col-start-7 row-start-2 sm:row-start-1',
-  'col-span-6 sm:col-span-3 row-span-1 sm:col-start-10 row-start-2 sm:row-start-1',
-  'col-span-6 sm:col-span-3 row-span-1 sm:col-start-1 row-start-3 sm:row-start-2',
-  'col-span-6 sm:col-span-3 row-span-1 sm:col-start-4 row-start-3 sm:row-start-2',
-  'col-span-6 sm:col-span-3 row-span-1 sm:col-start-7 row-start-4 sm:row-start-2',
-  'col-span-6 sm:col-span-3 row-span-1 sm:col-start-10 row-start-4 sm:row-start-2',
-]
+const shouldRenderHeader = computed(() => totalNodeCount.value > 0 || visibleCards.value.length > 0)
+const cardClass = 'group relative z-10 h-full min-w-0 bg-card border-border hover:bg-secondary transition-all'
 const unitClass = 'min-w-0 text-xs font-medium text-muted-foreground truncate'
 
-function getCardPositionClass(index: number): string {
-  if (!showEarth.value)
-    return 'col-span-1 min-h-24 md:min-h-28'
-
-  if (isTiledEarth.value)
-    return tiledCardPositionClasses[index] ?? 'col-span-6 sm:col-span-3 row-span-1'
-
-  return cardPositionClasses[index] ?? 'col-span-6 md:col-span-4'
+function getCardPositionClass(_index: number): string {
+  return 'min-h-24 md:min-h-26'
 }
+
+// ==================== 观测台驾驶舱 ====================
+// 版式借观测台手法（不对称、巨型在线数靠左、金色点阵地球靠右、底部指标横带），
+// 展示信息全用 Datum 自己的：在线/地区、配额流量、剩余价值+月均、实时速率折线、到期提醒。
+// Komari 没有「今日流量」口径，配额格副行用累计上下行替代，不编造今日数。
+const onlinePct = computed(() => totalNodeCount.value > 0 ? Math.round(onlineNodeCount.value / totalNodeCount.value * 100) : 0)
+const regionChips = computed(() => {
+  const map = new Map<string, { code: string, name: string, count: number, online: number }>()
+  for (const node of summaryNodes.value) {
+    const name = getRegionDisplayName(node.region)
+    if (!name)
+      continue
+    const code = getRegionCode(node.region)
+    const entry = map.get(code) ?? { code, name, count: 0, online: 0 }
+    entry.count += 1
+    if (node.online)
+      entry.online += 1
+    map.set(code, entry)
+  }
+  return Array.from(map.values()).sort((a, b) => b.count - a.count)
+})
+const expirySummary = computed(() => {
+  const dated = summaryNodes.value
+    .map(node => ({ node, days: getExpiryDays(node) }))
+    .filter((e): e is { node: NodeData, days: number } => e.days !== null && e.node.price !== 0)
+    .sort((a, b) => a.days - b.days)
+  return {
+    expired: dated.filter(e => e.days < 0).length,
+    within: dated.filter(e => e.days >= 0 && e.days <= appStore.homeExpiringDays).length,
+    nearest: dated.find(e => e.days >= 0) ?? null,
+  }
+})
+// 实时速率折线：客户端滚动采样全群上下行（每次数据刷新一个点，留 48 点）
+const speedHistory = ref<Array<{ up: number, down: number }>>([])
+watch(totalSpeed, (v) => {
+  speedHistory.value = [...speedHistory.value.slice(-47), { up: v.up, down: v.down }]
+})
+function sparkPoints(key: 'up' | 'down'): string {
+  const h = speedHistory.value
+  if (h.length < 2)
+    return '0,26 100,26'
+  const max = Math.max(...h.map(e => Math.max(e.up, e.down)), 1)
+  return h.map((e, i) => `${(i / (h.length - 1) * 100).toFixed(1)},${(28 - e[key] / max * 24).toFixed(1)}`).join(' ')
+}
+const quotaUsedText = computed(() => formatBytesSplit(trafficQuota.value.used, appStore.byteDecimals))
+const quotaLimitText = computed(() => formatBytesSplit(trafficQuota.value.limit, appStore.byteDecimals))
 
 function activateCard(card: GeneralMetricCard) {
   if (card.action === 'financeDetails')
@@ -851,19 +843,123 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="shouldRenderHeader" :class="wrapperClass">
-    <div v-if="showEarth" class="relative" :class="[earthClass]">
-      <NodeEarthCobeGlobe
-        v-if="appStore.earthRenderer !== 'line-grid'"
-        :nodes="globeNodes"
-      />
-      <NodeEarthLineGridGlobe
-        v-else
-        :nodes="globeNodes"
-      />
+  <section v-if="shouldRenderHeader" aria-label="集群实时概况" class="obs relative overflow-x-clip px-4 pb-2 pt-2 sm:px-6">
+    <div class="relative z-10 grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(380px,560px)] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_600px]">
+      <div class="min-w-0 lg:pl-2">
+        <div class="obs-eyebrow">
+          <span>00 · Observatory</span>
+          <span aria-hidden="true" class="size-1.5 rounded-full" :class="globeOfflineCount > 0 ? 'bg-rose-500' : 'bg-emerald-600'" />
+          <span class="tracking-[0.14em]">{{ globeOfflineCount > 0 ? `${globeOfflineCount} 台离线` : '全部在线' }}</span>
+          <span class="obs-rule" />
+          <span class="hidden opacity-70 sm:inline">Datum</span>
+        </div>
+        <div class="mt-5 flex items-baseline gap-4 sm:gap-5 lg:mt-7">
+          <span class="obs-big text-[104px] sm:text-[140px] xl:text-[172px]">{{ onlineNodeCount }}</span>
+          <span class="obs-big text-[48px] opacity-35 sm:text-[64px] xl:text-[76px]">/ {{ totalNodeCount }}</span>
+          <span class="obs-k hidden pb-3 tracking-[0.3em] sm:block">Nodes<br>Online</span>
+        </div>
+        <p class="mt-4 text-[15px] text-muted-foreground">
+          {{ onlinePct }}% 节点在线 · {{ regionChips.length }} 个地区互联 · {{ currentDateText }} {{ currentTimeText }}
+        </p>
+        <div v-if="regionChips.length > 0" class="relative z-20 mt-7 flex flex-wrap items-center gap-2">
+          <span class="obs-k mr-2 shrink-0">Regions</span>
+          <span
+            v-for="r in regionChips" :key="r.code"
+            class="obs-chip" :title="`${r.name}：${r.online}/${r.count} 在线`"
+          >
+            <img loading="lazy" :src="`/images/flags/${r.code}.svg`" :alt="r.code" class="h-3.5 w-5 rounded-[2px] object-cover">
+            {{ r.name }}<span class="obs-chip-n">{{ r.count }}</span>
+            <span v-if="r.online < r.count" aria-hidden="true" class="size-1.5 rounded-full bg-rose-500" />
+          </span>
+        </div>
+      </div>
+      <div v-if="showEarth" class="relative h-72 min-w-0 sm:h-96 lg:h-[452px]">
+        <div class="obs-orbits" aria-hidden="true">
+          <i /><i /><i /><i />
+        </div>
+        <NodeEarthLineGridGlobe v-if="appStore.earthRenderer === 'line-grid'" :nodes="globeNodes" />
+        <NodeEarthCobeGlobe v-else :nodes="globeNodes" />
+      </div>
     </div>
 
-    <div v-if="visibleCards.length > 0" :class="cardGridClass">
+    <div class="obs-band relative z-10 mt-4 grid grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.5fr_1.1fr]">
+      <div class="obs-cell" data-no="A-1">
+        <div class="obs-k">
+          配额流量 · Quota
+        </div>
+        <template v-if="trafficQuota.limit > 0">
+          <div class="obs-v">
+            {{ quotaUsedText.value }}<small>{{ quotaUsedText.unit }} / {{ quotaLimitText.value }} {{ quotaLimitText.unit }}</small>
+          </div>
+          <div class="obs-track" role="img" :aria-label="`配额已用 ${trafficQuotaPercentage.toFixed(1)}%`">
+            <i :style="{ width: `${Math.min(100, trafficQuotaPercentage)}%` }" :class="trafficQuotaPercentage >= 85 && 'obs-track-warn'" />
+          </div>
+          <div class="obs-s">
+            已用 {{ trafficQuotaPercentage.toFixed(1) }}% · 累计 ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }} ↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}
+          </div>
+        </template>
+        <template v-else>
+          <div class="obs-v">
+            {{ totalTrafficTooltip.value }}<small>{{ totalTrafficTooltip.unit }}</small>
+          </div>
+          <div class="obs-s">
+            累计流量 · 无配额节点 · ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }} ↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}
+          </div>
+        </template>
+      </div>
+      <div
+        class="obs-cell" data-no="A-2"
+        :class="showPrice && 'cursor-pointer'" :role="showPrice ? 'button' : undefined" :tabindex="showPrice ? 0 : undefined"
+        :aria-label="showPrice ? '查看剩余价值明细' : undefined"
+        @click="showPrice && (financeDetailsOpen = true)"
+        @keydown.enter="showPrice && (financeDetailsOpen = true)"
+      >
+        <div class="obs-k">
+          剩余价值 · Value
+        </div>
+        <div class="obs-v">
+          {{ showPrice ? `${formattedRemainingValue.symbol}${formattedRemainingValue.value}` : '***' }}
+        </div>
+        <div class="obs-s">
+          月均 {{ monthlyCostCard.value }}{{ showPrice ? ' · 点击看明细' : '' }}
+        </div>
+      </div>
+      <div class="obs-cell" data-no="A-3">
+        <div class="obs-k">
+          实时速率 · Throughput
+        </div>
+        <div class="mt-1 flex items-end gap-5">
+          <span class="obs-v !mt-0">↓ {{ formattedSpeedDown.value }}<small>{{ formattedSpeedDown.unit }}</small></span>
+          <span class="obs-v !mt-0 opacity-70">↑ {{ formattedSpeedUp.value }}<small>{{ formattedSpeedUp.unit }}</small></span>
+        </div>
+        <svg class="obs-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+          <polyline :points="sparkPoints('down')" class="obs-spark-down" />
+          <polyline :points="sparkPoints('up')" class="obs-spark-up" />
+        </svg>
+      </div>
+      <div class="obs-cell" data-no="A-4">
+        <div class="obs-k">
+          到期提醒 · Expiry
+        </div>
+        <div class="obs-v">
+          <template v-if="expirySummary.nearest">
+            {{ expirySummary.nearest.days }}<small>天后最近到期</small>
+          </template>
+          <template v-else>
+            —
+          </template>
+        </div>
+        <div class="obs-s" :title="expirySummary.nearest?.node.name">
+          <template v-if="expirySummary.expired > 0">
+            {{ expirySummary.expired }} 台已过期 ·
+          </template>{{ appStore.homeExpiringDays }} 天内 {{ expirySummary.within }} 台<template v-if="expirySummary.nearest">
+            · {{ expirySummary.nearest.node.name }}
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="visibleCards.length > 0" class="relative z-10 mt-4 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
       <CardX
         v-for="(card, index) in visibleCards"
         :key="card.key"
@@ -931,7 +1027,7 @@ onMounted(async () => {
         </div>
       </CardX>
     </div>
-  </div>
+  </section>
 
   <FinanceDetailsDialog
     v-if="financeDetailsOpen"
@@ -988,5 +1084,211 @@ onMounted(async () => {
     transform: none;
     filter: none;
   }
+}
+
+/* 观测台驾驶舱：金砂星尘只铺本区块，黄铜金走细线/编号，数字用细体无衬线 */
+.obs::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 22%, var(--obs-gold-soft), transparent 100%),
+    radial-gradient(1px 1px at 38% 12%, var(--obs-gold-soft), transparent 100%),
+    radial-gradient(1.6px 1.6px at 66% 30%, var(--obs-gold-soft), transparent 100%),
+    radial-gradient(1px 1px at 84% 16%, var(--obs-gold-soft), transparent 100%),
+    radial-gradient(1.2px 1.2px at 26% 58%, var(--obs-gold-soft), transparent 100%),
+    radial-gradient(1px 1px at 52% 72%, var(--obs-gold-soft), transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 62%, var(--obs-gold-soft), transparent 100%),
+    radial-gradient(1px 1px at 6% 84%, var(--obs-gold-soft), transparent 100%);
+  background-size:
+    540px 420px,
+    680px 500px,
+    760px 560px,
+    620px 460px,
+    700px 520px,
+    580px 440px,
+    820px 600px,
+    660px 480px;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 14%, black 82%, transparent);
+  mask-image: linear-gradient(180deg, transparent, black 14%, black 82%, transparent);
+}
+:global(.dark) .obs::before {
+  opacity: 0.85;
+}
+.obs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--obs-gold);
+}
+.obs-rule {
+  flex: 1;
+  border-bottom: 1px solid var(--obs-line);
+}
+.obs-big,
+.obs-v {
+  font-family: 'Avenir Next', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', Arial, sans-serif;
+  color: var(--obs-ink);
+  font-variant-numeric: tabular-nums;
+}
+.obs-big {
+  font-weight: 250;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.obs-band {
+  border-top: 1px solid var(--obs-line);
+}
+.obs-cell {
+  padding: 16px 20px 10px;
+  min-width: 0;
+  position: relative;
+}
+.obs-cell::after {
+  content: attr(data-no);
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--obs-gold-soft);
+}
+@media (min-width: 1024px) {
+  .obs-cell + .obs-cell {
+    border-left: 1px solid var(--obs-line);
+  }
+}
+@media (max-width: 1023px) {
+  .obs-cell:nth-child(even) {
+    border-left: 1px solid var(--obs-line);
+  }
+  .obs-cell:nth-child(n + 3) {
+    border-top: 1px solid var(--obs-line);
+  }
+}
+.obs-k {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--obs-gold);
+}
+.obs-v {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.obs-v small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--obs-gold-soft);
+  margin-left: 4px;
+}
+.obs-s {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.obs-track {
+  margin-top: 9px;
+  height: 2px;
+  background: var(--obs-line);
+}
+.obs-track i {
+  display: block;
+  height: 100%;
+  background: var(--obs-gold);
+  transition: width 0.6s ease;
+}
+.obs-track i.obs-track-warn {
+  background: var(--destructive);
+}
+.obs-spark {
+  margin-top: 6px;
+  width: 100%;
+  height: 30px;
+  display: block;
+}
+.obs-spark polyline {
+  fill: none;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.obs-spark-down {
+  stroke: var(--obs-gold);
+}
+.obs-spark-up {
+  stroke: var(--obs-gold-soft);
+  stroke-dasharray: 3 2;
+}
+.obs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border: 1px solid var(--obs-line);
+  border-radius: 9999px;
+  font-size: 12.5px;
+  color: var(--obs-ink);
+  background: var(--card-surface);
+}
+.obs-chip-n {
+  color: var(--obs-gold);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.obs-orbits {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.obs-orbits i {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid var(--obs-line);
+}
+.obs-orbits i:nth-child(1) {
+  width: min(478px, 96%);
+  aspect-ratio: 1;
+  border-style: dashed;
+  opacity: 0.55;
+}
+.obs-orbits i:nth-child(2) {
+  width: min(548px, 110%);
+  aspect-ratio: 1;
+  opacity: 0.35;
+}
+.obs-orbits i:nth-child(3) {
+  width: min(548px, 110%);
+  height: 1px;
+  border: 0;
+  border-top: 1px solid var(--obs-line);
+  opacity: 0.4;
+  border-radius: 0;
+}
+.obs-orbits i:nth-child(4) {
+  width: 1px;
+  height: min(548px, 118%);
+  border: 0;
+  border-left: 1px solid var(--obs-line);
+  opacity: 0.4;
+  border-radius: 0;
 }
 </style>
