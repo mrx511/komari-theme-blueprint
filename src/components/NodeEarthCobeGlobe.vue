@@ -32,11 +32,19 @@ const shouldAutoRotate = computed(() => !appStore.stopEarth)
 let globe: Globe | null = null
 /** 首帧渲染完成信号：画布初始透明，首帧后淡入（统一首屏呈现屏障） */
 const canvasReady = ref(false)
-const INITIAL_THETA = 0.22
+/**
+ * v1.0.8 手机端（<640px，以载入视口为准）：桌面视角与尺寸一点不动，手机单独一套。
+ * 初始视角对齐 DStatus（中心经度 85°E、纬度约 24°），亚洲密集区居中偏右、
+ * 欧洲在左上，地区标签自然散开，不再扎在球顶一团；scale 1.12 把球径撑回
+ * 有存在感的量级，点阵压深到中性深墨（不随配色变色）。
+ */
+const mobileGlobe = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
+const GLOBE_SCALE = mobileGlobe ? 1.12 : 1
+const INITIAL_THETA = mobileGlobe ? 0.42 : 0.22
 const MIN_THETA = -0.65
 const MAX_THETA = 0.65
 const CHINA_COORD: [number, number] = [35.8617, 104.1954]
-const DEFAULT_PHI = normalizePhi(-Math.PI / 2 - CHINA_COORD[1] * Math.PI / 180)
+const DEFAULT_PHI = normalizePhi(-Math.PI / 2 - (mobileGlobe ? 85 : CHINA_COORD[1]) * Math.PI / 180)
 let phi = DEFAULT_PHI
 let targetPhi = phi
 let theta = INITIAL_THETA
@@ -96,7 +104,7 @@ const regionArcs = computed(() =>
   backbonePairs(globeRegions.value).map(([from, to]) => arcSamples(from.coord, to.coord)),
 )
 
-const SPHERE_SCALE = 0.8
+const SPHERE_SCALE = 0.8 * GLOBE_SCALE
 /** 叠加画布比容器四周各多借一圈，飞线挑出球缘、引线伸向外侧芯片时不被裁 */
 const OVERLAY_PAD = 56
 
@@ -186,9 +194,12 @@ function placeChip(
         if (other.x > box.x1 - 4 && other.x < box.x2 + 4 && other.y > box.y1 - 4 && other.y < box.y2 + 4)
           score += 1500
       }
-      // 画幅：容器外左右各借 52、上下各借 34，再出去就重罚
-      score += Math.max(0, -52 - box.x1, box.x2 - width - 52) * 90
-      score += Math.max(0, -34 - box.y1, box.y2 - height - 34) * 90
+      // 画幅：桌面容器外左右各借 52、上下各借 34；手机容器已出血到屏宽，
+      // 芯片必须留在容器内，标签不贴屏边也不被 section 的 overflow 裁掉
+      const padX = mobileGlobe ? 0 : 52
+      const padY = mobileGlobe ? 6 : 34
+      score += Math.max(0, -padX - box.x1, box.x2 - width - padX) * 90
+      score += Math.max(0, -padY - box.y1, box.y2 - height - padY) * 90
       if (previous)
         score += Math.hypot(offsetX - previous.offsetX, offsetY - previous.offsetY) * 1.4
       if (score < bestScore) {
@@ -242,6 +253,15 @@ function renderOverlay() {
   const cx = width / 2
   const cy = height / 2
   const radius = Math.min(width, height) * 0.5
+  if (mobileGlobe) {
+    ctx.strokeStyle = overlayPalette.ink
+    ctx.globalAlpha = 0.34
+    ctx.lineWidth = 1.2
+    ctx.beginPath()
+    ctx.arc(cx, cy, radius * SPHERE_SCALE, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.globalAlpha = 1
+  }
   const regions = globeRegions.value
   const dots = regions.map(region => project(region.coord, cx, cy, radius))
   const visibleDots = dots.filter(dot => dot.z > -0.02)
@@ -421,7 +441,7 @@ const themeColors = computed(() => {
     dark: 0,
     // cobe 浅色 shader 里 mapBrightness 越高点压得越深（点只能比球面深）：2.6 让点阵落到中性深墨，
     // 之前 1.0 + sepia 是淡金砂，近白纸底上几乎没有对比
-    mapBrightness: 2.6,
+    mapBrightness: mobileGlobe ? 4.2 : 2.6,
     baseColor: [0.98, 0.98, 0.975] as [number, number, number],
     markerColor: [0.11, 0.1, 0.09] as [number, number, number],
     glowColor: [0.93, 0.93, 0.925] as [number, number, number],
@@ -457,7 +477,7 @@ function buildInitialOptions(): COBEOptions {
     baseColor: colors.baseColor,
     markerColor: colors.markerColor,
     glowColor: colors.glowColor,
-
+    scale: GLOBE_SCALE,
   }
 }
 

@@ -797,6 +797,13 @@ function sparkPoints(key: 'up' | 'down'): string {
 }
 const quotaUsedText = computed(() => formatBytesSplit(trafficQuota.value.used, appStore.byteDecimals))
 const quotaLimitText = computed(() => formatBytesSplit(trafficQuota.value.limit, appStore.byteDecimals))
+const cumulativeMobileText = computed(() => {
+  const down = formattedTrafficDown.value
+  const up = formattedTrafficUp.value
+  return down.unit === up.unit
+    ? `累计 ↓ ${down.value} ↑ ${up.value} ${down.unit}`
+    : `累计 ↓ ${down.value} ${down.unit} ↑ ${up.value} ${up.unit}`
+})
 
 function activateCard(card: GeneralMetricCard) {
   if (card.action === 'financeDetails')
@@ -844,8 +851,8 @@ onMounted(async () => {
 
 <template>
   <section v-if="shouldRenderHeader" aria-label="集群实时概况" class="obs relative overflow-x-clip px-4 pb-2 pt-[18px] sm:px-6 lg:pt-[26px]">
-    <div class="relative z-10 grid items-center gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(330px,42%)] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_470px] min-[1720px]:grid-cols-[minmax(0,1fr)_510px]">
-      <div class="min-w-0 lg:pl-2">
+    <div class="obs-hero relative z-10 grid items-center gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(330px,42%)] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_470px] min-[1720px]:grid-cols-[minmax(0,1fr)_510px]">
+      <div class="obs-hero-text min-w-0 lg:pl-2">
         <div class="obs-eyebrow">
           <span>00 · Observatory</span>
           <span aria-hidden="true" class="size-1.5 rounded-full" :class="globeOfflineCount > 0 ? 'bg-rose-500' : 'bg-emerald-600'" />
@@ -862,7 +869,7 @@ onMounted(async () => {
           <span class="obs-status-main">{{ onlinePct }}% 节点在线<span aria-hidden="true" class="datum-sep" />{{ regionChips.length }} 个地区互联</span><span aria-hidden="true" class="datum-sep obs-status-sep-time" /><span class="obs-status-time">{{ currentDateText }} {{ currentTimeText }}</span>
         </p>
         <div v-if="regionChips.length > 0" class="obs-regions relative z-20 mt-[22px] flex flex-wrap items-center gap-2" :data-count="regionChips.length">
-          <span class="obs-big-label mr-1 shrink-0 !pb-0">Regions</span>
+          <span class="obs-big-label obs-regions-label mr-1 shrink-0 !pb-0">Regions</span>
           <span
             v-for="r in regionChips" :key="r.code"
             class="obs-chip" :title="`${r.name}：${r.online}/${r.count} 在线`"
@@ -895,7 +902,7 @@ onMounted(async () => {
             <i :style="{ width: `${Math.min(100, trafficQuotaPercentage)}%` }" :class="trafficQuotaPercentage >= 85 && 'obs-track-warn'" />
           </div>
           <div class="obs-s">
-            <span class="obs-s-seg">已用 {{ trafficQuotaPercentage.toFixed(1) }}%</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg">累计 ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }}</span> <span class="obs-s-seg">↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}</span>
+            <span class="obs-s-seg">已用 {{ trafficQuotaPercentage.toFixed(1) }}%</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg obs-s-wide">累计 ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }}</span> <span class="obs-s-seg obs-s-wide">↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}</span><span class="obs-s-seg obs-s-mobile">{{ cumulativeMobileText }}</span>
           </div>
         </template>
         <template v-else>
@@ -903,7 +910,7 @@ onMounted(async () => {
             {{ totalTrafficTooltip.value }}<small>{{ totalTrafficTooltip.unit }}</small>
           </div>
           <div class="obs-s">
-            <span class="obs-s-seg">累计流量</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg">无配额节点</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg">↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }}</span> <span class="obs-s-seg">↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}</span>
+            <span class="obs-s-seg">累计流量</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg">无配额节点</span><span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg obs-s-wide">↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }}</span> <span class="obs-s-seg obs-s-wide">↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}</span><span class="obs-s-seg obs-s-mobile">{{ cumulativeMobileText }}</span>
           </div>
         </template>
       </div>
@@ -921,7 +928,7 @@ onMounted(async () => {
           {{ showPrice ? `${formattedRemainingValue.symbol}${formattedRemainingValue.value}` : '***' }}
         </div>
         <div class="obs-s">
-          <span class="obs-s-seg">月均 {{ monthlyCostCard.value }}</span><template v-if="showPrice">
+          <span class="obs-s-seg">月均 {{ monthlyCostCard.value }}</span><span class="obs-s-seg obs-s-mobile">年均 {{ yearlyCostCard.value }}</span><template v-if="showPrice">
             <span aria-hidden="true" class="datum-sep" /><span class="obs-s-seg obs-s-hint">点击看明细</span>
           </template>
         </div>
@@ -961,7 +968,7 @@ onMounted(async () => {
       </div>
     </div>
 
-    <div v-if="visibleCards.length > 0" class="relative z-10 mt-4 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
+    <div v-if="visibleCards.length > 0" class="obs-cards relative z-10 mt-4 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
       <CardX
         v-for="(card, index) in visibleCards"
         :key="card.key"
@@ -1346,6 +1353,9 @@ onMounted(async () => {
 .obs-s-seg {
   white-space: nowrap;
 }
+.obs-s-mobile {
+  display: none;
+}
 .obs-pair {
   display: flex;
   align-items: baseline;
@@ -1449,27 +1459,43 @@ onMounted(async () => {
   }
 }
 @media (max-width: 639px) {
+  /* v1.0.8：节奏对齐 DStatus 手机端——状态 → 地球 → 地区芯片当图例 → 指标带。
+     左栏 display:contents 后子项直接进 hero 网格按 order 排，DOM 与桌面结构都不动。 */
   .obs {
     padding-top: 14px;
   }
+  .obs-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .obs-hero-text {
+    display: contents;
+  }
   .obs-eyebrow {
+    order: 1;
     gap: 10px;
     font-size: 12px;
   }
   .obs-big-row {
-    margin-top: 12px;
+    order: 2;
+    margin-top: 14px;
   }
+  /* 巨型数字回到 DStatus 量级：390 宽约 98px，650 立得住，不靠改小塞内容 */
   .obs-big {
-    font-size: 74px;
+    font-size: clamp(88px, 25vw, 106px);
+    font-weight: 650;
   }
   .obs-big-total {
-    font-size: 34px;
+    font-size: clamp(38px, 10.5vw, 44px);
   }
   .obs-status {
-    margin-top: 8px;
-    line-height: 1.45;
+    order: 3;
+    margin-top: 10px;
+    font-size: 17.5px;
+    font-weight: 700;
+    line-height: 1.4;
   }
-  /* 主状态一行雄厚读完，完整日期时间降为第二行次要信息，不再硬换行掉尾巴 */
+  /* 主状态一行雄厚读完；日期时间弱化为小字第二行，不再跟主状态抢分量 */
   .obs-status-main {
     white-space: nowrap;
   }
@@ -1478,44 +1504,116 @@ onMounted(async () => {
   }
   .obs-status-time {
     display: block;
-    margin-top: 2px;
-    font-size: 13.5px;
-    font-weight: 600;
+    margin-top: 3px;
+    font-size: 12.5px;
+    font-weight: 550;
+    letter-spacing: 0.02em;
     color: var(--muted-foreground);
     white-space: nowrap;
   }
-  .obs-regions {
-    margin-top: 16px !important;
-    gap: 6px;
-  }
-  .obs-chip {
-    height: 32px;
-    padding: 0 11px;
-    gap: 6px;
-    font-size: 14px;
-  }
-  .obs-chip img {
-    width: 20px;
-    height: 14px;
-  }
+  /* 地球恢复存在感：容器出血到屏宽、高度按视口走，cobe 手机 scale 1.12，
+     390 宽球径约 320px 且四周仍留得下地区标签（避让边界在组件里同步收紧） */
   .obs-globe-wrap {
-    margin-top: 6px;
+    order: 4;
+    height: min(390px, 93vw);
+    margin: 6px -16px 0;
   }
-  /* 轨道圈按手机球径收，不再撑出容器上下 */
   .obs-orbits i:nth-child(1) {
-    width: 240px;
+    width: min(364px, 89vw);
   }
   .obs-orbits i:nth-child(2),
   .obs-orbits i:nth-child(3) {
-    width: 270px;
+    width: min(398px, 97vw);
   }
   .obs-orbits i:nth-child(4) {
-    height: 270px;
+    height: min(398px, 97vw);
+  }
+  /* 芯片当地球图例：REGIONS 标签收起免得占行，内边距/旗帜微收、字号不降，
+     7 个地区在 390/430 都整齐两行（4+3） */
+  .obs-regions {
+    order: 5;
+    margin-top: 10px !important;
+    gap: 6px;
+  }
+  .obs-regions-label {
+    display: none;
+  }
+  .obs-chip {
+    height: 33px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 14.5px;
+  }
+  .obs-chip img {
+    width: 19px;
+    height: 13px;
+  }
+  /* 指标带：内边距收紧，配额副行收拢成「已用% / 累计 ↓↑」两行，
+     不再三行竖排撑高格子、让价值格空一半 */
+  .obs-band {
+    margin-top: 18px;
+  }
+  .obs-cell {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  .obs-cell::after {
+    top: 11px;
+  }
+  .obs-s {
+    line-height: 1.5;
+    row-gap: 0;
+  }
+  .obs-s-wide {
+    display: none;
+  }
+  .obs-s-mobile {
+    display: inline;
+  }
+  .obs-cell-quota .obs-s,
+  .obs-cell-value .obs-s {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .obs-track {
+    margin-top: 8px;
+  }
+  /* 折线别跟到期之间留空档 */
+  .obs-spark {
+    height: 24px;
+    margin-top: 5px;
   }
   /* 「点击看明细」是次要提示，手机上收起，格子本身可点且有无障碍标签 */
   .obs-cell-value .obs-s-hint,
   .obs-cell-value .datum-sep {
     display: none;
+  }
+  /* 用量卡去重：实时速率/剩余价值/累计流量/在线节点指标带与首屏都有，
+     手机上只留其余卡（默认内存/硬盘并排）；桌面六张原样 */
+  .obs-cards {
+    margin-top: 12px;
+  }
+  .obs-cards > [data-general-card-key='netSpeed'],
+  .obs-cards > [data-general-card-key='remainingValue'],
+  .obs-cards > [data-general-card-key='totalTraffic'],
+  .obs-cards > [data-general-card-key='onlineNodes'] {
+    display: none;
+  }
+  .obs-cards > * {
+    min-height: 0;
+  }
+}
+@media (max-width: 419px) {
+  .obs-regions {
+    gap: 5px;
+  }
+  .obs-chip {
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .obs-chip img {
+    width: 17px;
+    height: 12px;
   }
 }
 </style>
