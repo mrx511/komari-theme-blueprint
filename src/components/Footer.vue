@@ -24,7 +24,7 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
 </script>
 
 <template>
-  <footer class="w-full max-w-[1280px] mx-auto p-4">
+  <footer class="w-full max-w-[1560px] mx-auto p-4">
     <div class="flex w-full flex-row justify-between gap-4 border-t border-border pt-3 text-xs text-muted-foreground">
       <div class="flex gap-1 items-center">
         Powered by
@@ -42,7 +42,7 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
         </DataTooltip>
       </div>
       <div class="flex flex-wrap gap-1 items-center justify-end text-right">
-        Blueprint · 工程图纸 by
+        Datum by
         <DataTooltip
           as="span"
           placement="top"

@@ -146,12 +146,12 @@ test('nodes tool view renders card grid', async ({ page }) => {
   await expect(page).toHaveScreenshot('nodes-card-desktop.png', { fullPage: false })
 })
 
-test('footer credits Blueprint by mrx511 and links to its repository', async ({ page }) => {
+test('footer credits Datum by mrx511 and links to its repository', async ({ page }) => {
   await installKomariFixture(page)
   await openStablePage(page)
   const credit = page.locator('footer a[href="https://github.com/mrx511/komari-theme-blueprint"]')
   await expect(credit).toHaveText('mrx511')
-  await expect(page.locator('footer')).toContainText('Blueprint · 工程图纸 by')
+  await expect(page.locator('footer')).toContainText('Datum by')
   await expect(page.locator('footer')).not.toContainText('Blueprint Plus')
 })
 

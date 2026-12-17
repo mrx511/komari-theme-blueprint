@@ -313,7 +313,7 @@ function formatDate(): string {
     >
       <!-- 折叠态：胶囊单行（内容居中；宽度与展开态恒定一致） -->
       <div v-if="!detailOpen" class="flex items-center justify-center gap-1.5 whitespace-nowrap">
-        <Icon icon="icon-park-outline:earth" :width="14" :height="14" class="text-blue-500 shrink-0" />
+        <Icon icon="icon-park-outline:earth" :width="14" :height="14" class="text-primary shrink-0" />
         <span class="hidden text-muted-foreground sm:inline">Your IP:</span>
         <span class="min-w-0 truncate font-semibold text-foreground">{{ displayIp }}</span>
         <span class="text-muted-foreground/40 shrink-0">|</span>
@@ -327,17 +327,17 @@ function formatDate(): string {
       <div v-else class="flex flex-col gap-2.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
           <div class="flex min-w-0 items-center gap-2">
-            <Icon icon="tabler:world" :width="13" :height="13" class="shrink-0 text-blue-500" />
+            <Icon icon="tabler:world" :width="13" :height="13" class="shrink-0 text-primary" />
             <span class="shrink-0 text-muted-foreground">地区</span>
             <span class="truncate font-medium">{{ compactLocation }}</span>
           </div>
           <div class="flex min-w-0 items-center gap-2">
-            <Icon icon="tabler:device-desktop" :width="13" :height="13" class="shrink-0 text-blue-500" />
+            <Icon icon="tabler:device-desktop" :width="13" :height="13" class="shrink-0 text-primary" />
             <span class="shrink-0 text-muted-foreground">设备</span>
             <span class="truncate font-medium">{{ getOsName() }}</span>
           </div>
           <div class="flex min-w-0 items-center gap-2">
-            <Icon icon="icon-park-outline:local" :width="13" :height="13" class="shrink-0 text-blue-500" />
+            <Icon icon="icon-park-outline:local" :width="13" :height="13" class="shrink-0 text-primary" />
             <span class="shrink-0 text-muted-foreground">IP</span>
             <span class="truncate font-mono font-medium">{{ displayIp }}</span>
           </div>

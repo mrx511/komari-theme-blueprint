@@ -1,10 +1,10 @@
 <div align="center">
 
-# 📐 Blueprint · 工程图纸
+# 📐 Datum · 工程图纸
 
 ## 把服务器监控，画成一整套工程图纸
 
-**Blueprint by [mrx511](https://github.com/mrx511)** —— 给 [Komari Monitor](https://github.com/komari-monitor/komari) 与 [Lite](https://github.com/nuomiiiii/Lite) 的主题。拓扑总图、分区图、设备表、图签修订，节点状态一眼读完。
+**Datum by [mrx511](https://github.com/mrx511)** —— Datum 是工程制图里的「基准」，也是这套主题看服务器的方式。给 [Komari Monitor](https://github.com/komari-monitor/komari) 与 [Lite](https://github.com/nuomiiiii/Lite) 的主题。拓扑总图、分区图、设备表、图签修订，节点状态一眼读完。
 
 ![Version](https://img.shields.io/github/v/release/mrx511/komari-theme-blueprint?style=for-the-badge&label=release&color=1d4e89)
 ![Vue](https://img.shields.io/badge/Vue-3-42b883?style=for-the-badge&logo=vue.js)
@@ -24,7 +24,7 @@
 > | 你的探针          | 用这个仓库                                                                                      |
 > | :---------------- | :---------------------------------------------------------------------------------------------- |
 > | **Komari / Lite** | 👉 你现在看的 [mrx511/komari-theme-blueprint](https://github.com/mrx511/komari-theme-blueprint) |
-> | **DStatus**       | 👉 [mrx511/dstatus-theme-blueprint](https://github.com/mrx511/dstatus-theme-blueprint)          |
+> | **DStatus**       | 👉 [mrx511/dstatus-theme-datum](https://github.com/mrx511/dstatus-theme-datum)                  |
 >
 > 两版共用同一套设计语言：暖白纸面、双层网格、描边图签、朱红印章。换平台不用换审美。
 
@@ -34,11 +34,11 @@
 
 <div align="center">
 
-<img src="docs/preview.svg" width="92%" alt="Blueprint 工程图纸主题设计示意（节点为虚构示例）" />
+<img src="docs/preview.svg" width="92%" alt="Datum 工程图纸主题设计示意（节点为虚构示例）" />
 
 <sub>设计示意，节点名与数据均为虚构示例。</sub>
 
-<img src="docs/preview.png" width="80%" alt="Blueprint 可配置能力概览" />
+<img src="docs/preview.png" width="80%" alt="Datum 可配置能力概览" />
 
 </div>
 
@@ -46,7 +46,7 @@
 
 ## ✨ 这套主题好在哪
 
-监控页每天都要打开，所以 Blueprint 先解决「读得清」，再谈「好看」。
+监控页每天都要打开，所以 Datum 先解决「读得清」，再谈「好看」。
 
 - **浅色优先，好读优先**：字号整体比常规主题大一档，次级文字在浅色下对比度超过 7:1，深色下同样提亮。长时间盯着不费眼。
 - **真的像图纸**：暖白纸面上有更淡更细的 12px / 60px 双层网格，卡片靠分层柔影和内高光浮起来，选中态是描边图签而不是实心色块，进度是 2px 极细线带量尺刻度。朱红只出现在编号和印章上。
@@ -136,13 +136,15 @@ https://github.com/mrx511/komari-theme-blueprint
 
 ### 方式二：手动上传 zip
 
-1. 打开 [Releases](https://github.com/mrx511/komari-theme-blueprint/releases)，下载最新的 `blueprint-build-*.zip`
+1. 打开 [Releases](https://github.com/mrx511/komari-theme-blueprint/releases)，下载最新的 `datum-build-*.zip`
 2. 登录后台，进入主题管理，上传这个 zip（主题包约 3.5 MB，远低于后台 20 MB 的上传上限）
-3. 启用 **Blueprint · 工程图纸**，再到主题设置里调外观和布局
+3. 启用 **Datum · 工程图纸**，再到主题设置里调外观和布局
 
 > 请上传 Release 附件里的主题 zip，不要上传 GitHub 自动生成的源码压缩包（Source code），那个装不上。
 
 ## 🔄 更新
+
+> **v1.0.0 更名提示**：Datum 原名 Blueprint，功能和样式都没变。主题标识（`short`）随更名改成了 `datum`，所以手动上传新版 zip 时，后台可能会把 Datum 当作一个新主题装进来——装完在主题管理里重新启用「Datum · 工程图纸」，并扫一眼主题设置，确认日夜模式、配色和卡片尺寸还是你原来的选择（新主题会先用默认值）。仓库之后也会改名为 `komari-theme-datum`，改名后 GitHub 会自动重定向，上面给的当前仓库 URL 和你后台里已填的导入地址都不用改。
 
 - **仓库导入装的**：后台主题管理里直接点更新。
 - **手动上传装的**：下载新版 zip 再上传一次，覆盖安装即可。主题设置保存在后台，不会被覆盖掉。
@@ -178,7 +180,7 @@ https://github.com/mrx511/komari-theme-blueprint
 能。Lite 沿用 Komari 的主题包格式，仓库 URL 导入和手动上传 zip 两种方式都一样。
 
 **上传后后台找不到主题，或者提示包不对？**
-先确认传的是 Release 附件的 `blueprint-build-*.zip`，不是源码包，也不要自己解压再重新压缩——顶层必须是 `komari-theme.json`、`preview.png` 和 `dist/`。
+先确认传的是 Release 附件的 `datum-build-*.zip`，不是源码包，也不要自己解压再重新压缩——顶层必须是 `komari-theme.json`、`preview.png` 和 `dist/`。
 
 **仓库 URL 导入失败？**
 多半是服务器连不上 GitHub。改用手动上传 zip 就好，功能完全一样，只是更新时要再传一次。
@@ -196,7 +198,7 @@ https://github.com/mrx511/komari-theme-blueprint
 主题设置 07 类里打开自定义背景，亮 / 暗各填一个地址。持久本地文件放到 `data/theme/user-assets/` 后写 `local:文件名`。
 
 **升级会丢设置吗？**
-不会。设置存在后台，主题包只带代码和默认 schema。
+常规升级不会，设置存在后台，主题包只带代码和默认 schema。唯一的例外是 v1.0.0 这次更名：主题标识变了，后台可能把 Datum 当作新主题并先用默认值，重新启用后把日夜模式、配色和卡片尺寸确认一遍即可。
 
 ---
 
@@ -208,7 +210,7 @@ https://github.com/mrx511/komari-theme-blueprint
 bun install
 bun run dev        # 开发服务器，API 默认代理到 127.0.0.1:25774
 bun run lint
-bun run build      # 产出 dist/ 和 blueprint-build-<short-sha>.zip
+bun run build      # 产出 dist/ 和 datum-build-<short-sha>.zip
 bun run test:visual
 ```
 
@@ -221,13 +223,24 @@ bun run test:visual
 ## 📝 版本记录
 
 <details open>
+<summary><strong>v1.0.0 · Datum 正式版</strong></summary>
+
+- 主题正式更名为 Datum（基准）· 工程图纸：后台主题名、页脚、README、预览图与主题包文件名（`datum-build-*.zip`）全部同步
+- 主题标识 `short` 改为 `datum`，所以手动升级时后台可能把 Datum 当作新主题，装完记得重新启用并检查主题设置
+- 地球配色跟随主题：雷达扫描弧不再写死青蓝，线状地球新增随配色变化的球面渐变，点阵地球球底也按配色着色，四套配色明暗都看得出色相
+- 宽屏空间利用：容器上限 1280→1560px，驾驶舱在宽屏加高，地球明显变大、两侧留白收窄，平板和手机布局不变
+- DStatus 版同步更名，互链已更新为 [mrx511/dstatus-theme-datum](https://github.com/mrx511/dstatus-theme-datum)
+
+</details>
+
+<details>
 <summary><strong>v0.2.0 · 新纸面</strong></summary>
 
 - 与 DStatus 版同步新版设计：暖白纸面与柔光、更淡更细的双层网格、分层柔影加内高光、描边图签选中态、2px 极细进度线、朱红编号眉题
 - 可读性：字号整体上一档，浅色次级文字加深、深色次级文字提亮，四套配色明暗都重新验过对比度
 - 深色改成克制的深海层次：深蓝渐变、坐标点、辉光只在 hover 出现；hover 全站只点亮，不位移不放大
 - 蓝图图纸改吃全局令牌，换配色时图纸一起换，不再写死蓝图蓝
-- 品牌统一为 Blueprint · 工程图纸 by mrx511（后台主题名、页脚、README 一致）；README 重写，写明 Komari / Lite 通用
+- 品牌与 README 做了一轮整理，后台主题名、页脚与文档保持一致；README 重写，写明 Komari / Lite 通用
 
 </details>
 
@@ -245,7 +258,7 @@ bun run test:visual
 
 ## ⭐ 支持这个项目
 
-如果 Blueprint 让你的探针顺眼了一点，欢迎点个 Star，或者开 Issue 说说你想要什么。Bug 报告请带上探针类型（Komari / Lite）、主题版本和浏览器，定位会快很多。
+如果 Datum 让你的探针顺眼了一点，欢迎点个 Star，或者开 Issue 说说你想要什么。Bug 报告请带上探针类型（Komari / Lite）、主题版本和浏览器，定位会快很多。
 
 ## 📄 许可证
 
@@ -253,6 +266,6 @@ bun run test:visual
 
 <div align="center">
 
-<sub>Blueprint · 工程图纸 — by mrx511 · 监控也可以画得像图纸一样讲究</sub>
+<sub>Datum · 工程图纸 — by mrx511 · 监控也可以画得像图纸一样讲究</sub>
 
 </div>

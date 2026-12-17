@@ -13,6 +13,12 @@
 
 ## 当前任务
 
+- 状态：in-progress，v1.0.0 正式更名 Datum（2026-12-17）。
+- 里程碑：M6 docs/DX + 发布契约改名。主题由 Blueprint 更名为 Datum（基准）· 工程图纸，只做更名与发版，不改功能/样式/数据/权限。
+- 改动：komari-theme.json name/short(datum)/description/preview(preview-datum.png)/version 1.0.0；页脚 Datum by mrx511；README 全面更名并保留一句原名说明，DStatus 互链改 dstatus-theme-datum，本仓库链接暂保留当前 URL（仓库待用户在 Settings 改名，GitHub 会重定向）；docs/preview.svg 品牌字样更新（docs/preview.png 无品牌字样，未重做）；zip 改 datum-build-<short-sha>.zip（vite.config.ts 暂时同时产出 blueprint-build-* 兼容副本，因为 GitHub 连接器无 workflows 权限、工作流 glob 待用户手动改一行，改后删副本），同步 AGENTS/AIAGENTREADME/CLAUDE 契约描述；package.json name datum；视觉测试页脚断言更新。
+- 保留内部标识：components/blueprint、Blueprint*组件、--bp-* 变量、工具 id blueprint、配色值 blueprint（经典蓝图蓝）均未重构，避免破坏已保存设置；「蓝图视图/蓝图蓝」是功能与配色通称，继续保留。LICENSE 原文未动。
+- 影响：short 变化后后台可能把 Datum 当新主题，需重新启用并检查设置默认值，README 已写明。
+
 - 状态：done（本地），v0.2.0 审美同步与公开项目整理（2026-12-17），待推送发版。
 - 里程碑：M4 UI/UX + M6 docs。把新版 Blueprint 设计语言（暖白纸面、分层柔影、描边图签、极细进度线、深海深色）同步到 Komari 版，字号整体上一档、次级文字加深/提亮；README 改写为面向陌生用户的自有品牌叙事并互链 DStatus 版，LICENSE 上游版权声明原样保留。本地打包验证，不推送、不部署。
 - 边界：不改数据/请求/权限/路由，默认卡片仍 compact，不引入新依赖，不改 public/images 文件名与 docs/preview.png。

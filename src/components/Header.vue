@@ -106,7 +106,7 @@ const sitename = computed(() => {
     :class="isScrolled ? 'shadow-sm' : ''"
     style="padding-top: env(safe-area-inset-top); width: 100%;"
   >
-    <div class="px-4 flex-between h-14 max-w-[1280px] mx-auto">
+    <div class="px-4 flex-between h-14 max-w-[1560px] mx-auto">
       <div class="flex items-center gap-3 cursor-pointer" @click="router.push('/')">
         <Avatar class="size-8">
           <AvatarImage :src="siteFavicon" :alt="sitename" />

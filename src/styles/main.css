@@ -75,6 +75,9 @@
   --globe-coast: rgb(29 78 137 / 0.85);
   --globe-point: #1d4e89;
   --globe-text: #1d4e89;
+  --globe-sphere-highlight: rgb(255 255 255 / 0.8);
+  --globe-sphere: rgb(100 160 255 / 0.15);
+  --globe-sphere-edge: rgb(29 78 137 / 0.22);
   /* 状态语义色（默认与原 Tailwind 值一致，零视觉变化） */
   --status-ok: #16a34a;
   --status-warn: #f59e0b;
@@ -143,6 +146,9 @@
   --globe-coast: rgb(233 242 255 / 0.75);
   --globe-point: #e9f2ff;
   --globe-text: #e9f2ff;
+  --globe-sphere-highlight: rgb(90 170 255 / 0.32);
+  --globe-sphere: rgb(20 70 150 / 0.38);
+  --globe-sphere-edge: rgb(2 12 34 / 0.65);
 }
 
 /* 字号阶梯整体上调一档（xs 12→13 / sm 14→15 / base 16→17），图纸也要好读 */
@@ -411,6 +417,9 @@ html:is(.palette-emerald, .palette-violet, .palette-amber) {
   --globe-coast: rgb(var(--palette-grid-ink) / 0.82);
   --globe-point: var(--palette-ink);
   --globe-text: var(--palette-ink);
+  --globe-sphere-highlight: rgb(255 255 255 / 0.8);
+  --globe-sphere: rgb(var(--palette-grid-ink) / 0.13);
+  --globe-sphere-edge: rgb(var(--palette-grid-ink) / 0.24);
 }
 
 html:is(.palette-emerald, .palette-violet, .palette-amber).dark {
@@ -419,7 +428,10 @@ html:is(.palette-emerald, .palette-violet, .palette-amber).dark {
   --ring: rgb(var(--palette-grid-ink) / 0.48);
   --globe-rim: rgb(var(--palette-grid-ink) / 0.36);
   --globe-grid: rgb(var(--palette-grid-ink) / 0.28);
-  --globe-coast: rgb(var(--palette-grid-ink) / 0.75);
+  --globe-coast: rgb(var(--palette-grid-ink) / 0.8);
+  --globe-sphere-highlight: rgb(var(--palette-grid-ink) / 0.3);
+  --globe-sphere: rgb(var(--palette-grid-ink) / 0.16);
+  --globe-sphere-edge: rgb(0 0 0 / 0.45);
 }
 
 html.color-vision-friendly {

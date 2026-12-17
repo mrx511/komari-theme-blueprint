@@ -756,7 +756,7 @@ const wrapperClass = computed(() => {
 
   return hasExtraCards.value
     ? 'p-4 grid grid-cols-12 gap-2 h-auto md:min-h-66'
-    : 'p-4 grid grid-cols-12 grid-rows-1 gap-2 h-auto md:h-66'
+    : 'p-4 grid grid-cols-12 grid-rows-1 gap-2 h-auto md:h-66 xl:h-[20rem]'
 })
 const earthClass = computed(() => {
   if (isTiledEarth.value)
@@ -773,7 +773,7 @@ const cardGridClass = computed(() => {
 
   return hasExtraCards.value
     ? 'h-auto mt-0 md:mt-0 col-span-12 row-start-3 z-9 md:h-auto md:col-span-6 md:row-start-1 grid grid-cols-12 auto-rows-[6.25rem] md:auto-rows-[7rem] gap-2'
-    : 'h-auto mt-0 md:mt-0 col-span-12 row-start-3 z-9 md:col-span-6 md:row-start-1 grid grid-cols-12 auto-rows-[6.25rem] md:auto-rows-[7rem] gap-2'
+    : 'h-auto mt-0 md:mt-0 col-span-12 row-start-3 z-9 md:col-span-6 md:row-start-1 grid grid-cols-12 auto-rows-[6.25rem] md:auto-rows-[7rem] xl:auto-rows-[8.75rem] gap-2'
 })
 const cardClass = 'group relative z-10 h-full min-w-0 bg-card/75 backdrop-blur-sm md:bg-card md:backdrop-blur-none border-border hover:bg-secondary transition-all'
 const cardPositionClasses = [

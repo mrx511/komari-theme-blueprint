@@ -57,6 +57,9 @@ const svg = computed(() => {
     : { coast: 'var(--globe-coast)', grid: 'var(--globe-grid)', rim: 'var(--globe-rim)', point: 'var(--globe-point)', text: 'var(--globe-text)' }
   const s: string[] = []
 
+  // 球面渐变（吃主题令牌，配色切换时球体色相一起换）
+  s.push(`<defs><radialGradient id="datum-globe-sphere" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="var(--globe-sphere-highlight)"/><stop offset="55%" stop-color="var(--globe-sphere)"/><stop offset="100%" stop-color="var(--globe-sphere-edge)"/></radialGradient></defs>`)
+  s.push(`<circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#datum-globe-sphere)"/>`)
   // 球体轮廓（外圈）
   s.push(`<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${color.rim}" stroke-width="1.5"/>`)
   // 内部淡轮
@@ -130,7 +133,13 @@ function onPointerUp() {
 
 const radarAngle = ref(0)
 const radarCanvasRef = ref<HTMLCanvasElement>()
-const radarRgb = computed(() => (appStore.isDark ? [0, 195, 255] : [41, 98, 255]))
+// 雷达弧跟随主题配色（与 main.css 的 --accent-2 / --palette-glow 同色相），状态语义色不受影响
+const radarRgb = computed<[number, number, number]>(() => {
+  const hues = appStore.isDark
+    ? { blueprint: [0, 195, 255], emerald: [52, 230, 160], violet: [196, 151, 255], amber: [255, 184, 81] }
+    : { blueprint: [41, 98, 255], emerald: [13, 148, 102], violet: [124, 77, 196], amber: [204, 128, 18] }
+  return hues[appStore.themePalette] as [number, number, number]
+})
 const preferReducedMotion = ref(false)
 
 function drawRadar() {

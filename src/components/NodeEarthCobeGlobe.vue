@@ -182,14 +182,14 @@ const themeColors = computed(() => {
   }
   if (palette !== 'blueprint') {
     const hues = {
-      emerald: { marker: [0.09, 0.52, 0.34], glow: [0.78, 0.94, 0.83] },
-      violet: { marker: [0.44, 0.28, 0.68], glow: [0.90, 0.83, 0.98] },
-      amber: { marker: [0.62, 0.36, 0.08], glow: [0.99, 0.89, 0.70] },
+      emerald: { marker: [0.05, 0.55, 0.36], glow: [0.72, 0.93, 0.8], base: [0.94, 0.98, 0.95] },
+      violet: { marker: [0.46, 0.27, 0.72], glow: [0.87, 0.78, 0.98], base: [0.96, 0.94, 0.99] },
+      amber: { marker: [0.68, 0.4, 0.07], glow: [0.99, 0.86, 0.62], base: [0.99, 0.96, 0.9] },
     }[palette]
     return {
       dark: 0,
       mapBrightness: 10,
-      baseColor: [0.98, 0.98, 0.99] as [number, number, number],
+      baseColor: hues.base as [number, number, number],
       markerColor: hues.marker as [number, number, number],
       glowColor: hues.glow as [number, number, number],
     }

@@ -61,10 +61,14 @@ function komariThemeZip(): Plugin {
     apply: 'build',
     closeBundle: async () => {
       const commitHash = getCommitHash()
-      const zipFileName = `blueprint-build-${commitHash}.zip`
+      const zipFileName = `datum-build-${commitHash}.zip`
       const distDir = resolve(__dirname, 'dist')
       const previewPath = resolve(__dirname, 'docs/preview.png')
       const outputPath = resolve(__dirname, zipFileName)
+      // 临时兼容副本：GitHub 连接器无权改 .github/workflows，Release 工作流的
+      // 附件 glob 仍是 blueprint-build*.zip。用户把那一行改成 datum-build*.zip 后删除这份副本。
+      const compatZipFileName = `blueprint-build-${commitHash}.zip`
+      const compatOutputPath = resolve(__dirname, compatZipFileName)
       const themeManifest = readThemeManifest()
       const manifestPreviewName = typeof themeManifest.preview === 'string' && themeManifest.preview.trim()
         ? themeManifest.preview.trim()
@@ -81,7 +85,8 @@ function komariThemeZip(): Plugin {
       return new Promise((resolve, reject) => {
         output.on('close', () => {
           const sizeMB = (archive.pointer() / 1024 / 1024).toFixed(2)
-          console.log(`[komari-theme-zip] Created ${zipFileName} (${sizeMB} MB)`)
+          fs.copyFileSync(outputPath, compatOutputPath)
+          console.log(`[komari-theme-zip] Created ${zipFileName} (${sizeMB} MB) + compat ${compatZipFileName}`)
           resolve(undefined)
         })
 
