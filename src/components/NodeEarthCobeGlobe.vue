@@ -708,7 +708,7 @@ function onPointerUp(e: PointerEvent) {
 }
 .globe-chip-name {
   font-size: 12px;
-  font-weight: 550;
+  font-weight: 650;
   line-height: 1;
   color: var(--obs-ink);
 }

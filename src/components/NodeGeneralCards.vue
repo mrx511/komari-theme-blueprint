@@ -849,7 +849,7 @@ onMounted(async () => {
         <div class="obs-eyebrow">
           <span>00 · Observatory</span>
           <span aria-hidden="true" class="size-1.5 rounded-full" :class="globeOfflineCount > 0 ? 'bg-rose-500' : 'bg-emerald-600'" />
-          <span class="tracking-[0.04em]">{{ globeOfflineCount > 0 ? `${globeOfflineCount} 台离线` : '全部在线' }}</span>
+          <span class="obs-eyebrow-status tracking-[0.04em]">{{ globeOfflineCount > 0 ? `${globeOfflineCount} 台离线` : '全部在线' }}</span>
           <span class="obs-rule" />
           <span class="hidden opacity-70 sm:inline">Datum</span>
         </div>
@@ -861,13 +861,13 @@ onMounted(async () => {
         <p class="obs-status">
           {{ onlinePct }}% 节点在线 · {{ regionChips.length }} 个地区互联 · {{ currentDateText }} {{ currentTimeText }}
         </p>
-        <div v-if="regionChips.length > 0" class="relative z-20 mt-[22px] flex flex-wrap items-center gap-2">
+        <div v-if="regionChips.length > 0" class="obs-regions relative z-20 mt-[22px] flex flex-wrap items-center gap-2" :data-count="regionChips.length">
           <span class="obs-big-label mr-1 shrink-0 !pb-0">Regions</span>
           <span
             v-for="r in regionChips" :key="r.code"
             class="obs-chip" :title="`${r.name}：${r.online}/${r.count} 在线`"
           >
-            <img loading="lazy" :src="`/images/flags/${r.code}.svg`" :alt="r.code" class="h-3.5 w-5 rounded-[2px] object-cover">
+            <img loading="lazy" :src="`/images/flags/${r.code}.svg`" :alt="r.code" class="h-4 w-[23px] shrink-0 rounded-[2px] object-cover">
             {{ r.name }}<span class="obs-chip-n">{{ r.count }}</span>
             <span v-if="r.online < r.count" aria-hidden="true" class="size-1.5 rounded-full bg-rose-500" />
           </span>
@@ -1123,11 +1123,14 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   white-space: nowrap;
-  font-size: 11.5px;
-  font-weight: 650;
+  font-size: 12.5px;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--obs-gold);
+}
+.obs-eyebrow-status {
+  color: var(--obs-ink);
 }
 .obs-rule {
   flex: 1;
@@ -1153,20 +1156,21 @@ onMounted(async () => {
   opacity: 0.42;
 }
 .obs-big-label {
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1.55;
   text-transform: uppercase;
   color: var(--obs-gold);
   padding-bottom: 8px;
 }
+/* v1.0.5：状态行与地区芯片加雄厚（650 近墨/近白、字号大一档），仍明显低于巨型在线数 */
 .obs-status {
   margin-top: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--muted-foreground);
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.55;
+  color: var(--obs-ink);
   font-variant-numeric: tabular-nums;
 }
 .obs-band {
@@ -1202,7 +1206,7 @@ onMounted(async () => {
 }
 .obs-k {
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 700;
   /* 中文标签在前，字距只给一点呼吸，不拉开中文 */
   letter-spacing: 0.06em;
   color: var(--obs-gold);
@@ -1217,7 +1221,7 @@ onMounted(async () => {
 }
 .obs-v small {
   font-size: 13.5px;
-  font-weight: 550;
+  font-weight: 600;
   color: var(--muted-foreground);
   margin-left: 5px;
   letter-spacing: 0;
@@ -1225,7 +1229,7 @@ onMounted(async () => {
 .obs-s {
   margin-top: 5px;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1266,22 +1270,38 @@ onMounted(async () => {
   stroke-width: 1.8;
   stroke-dasharray: 4 3;
 }
+/* 6-8 个地区时先把芯片行收窄，换行只会落到 3+3 / 4+3 / 4+4，不留 6+1 孤行；
+   宽到一排能舒服放下时再放开（左栏宽度随断点跳变，所以断点按芯片数分别给） */
+.obs-regions[data-count='6'] {
+  max-width: 560px;
+}
+.obs-regions[data-count='7'],
+.obs-regions[data-count='8'] {
+  max-width: 630px;
+}
+@media (min-width: 1500px) {
+  .obs-regions[data-count='6'],
+  .obs-regions[data-count='7'] {
+    max-width: none;
+  }
+}
 .obs-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 28px;
-  padding: 0 10px;
+  gap: 8px;
+  height: 34px;
+  padding: 0 13px;
   border: 1px solid var(--obs-line);
   border-radius: 9999px;
-  font-size: 13px;
-  font-weight: 550;
+  font-size: 14.5px;
+  font-weight: 650;
   color: var(--obs-ink);
   background: var(--card-surface);
+  white-space: nowrap;
 }
 .obs-chip-n {
-  color: var(--obs-gold);
-  font-weight: 600;
+  color: var(--obs-ink);
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 .obs-orbits {

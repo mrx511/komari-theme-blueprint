@@ -130,7 +130,7 @@ const svg = computed(() => {
       s.push(`<clipPath id="datum-flag-${region.code}"><rect x="${(chipX + 5).toFixed(1)}" y="${chipY + 5}" width="17" height="12" rx="2.5"/></clipPath>`)
       s.push(`<rect x="${chipX.toFixed(1)}" y="${chipY}" width="${chipW.toFixed(1)}" height="22" rx="7" fill="var(--card)" stroke="var(--obs-line)"/>`)
       s.push(`<image href="/images/flags/${region.code}.svg" x="${(chipX + 5).toFixed(1)}" y="${chipY + 5}" width="17" height="12" preserveAspectRatio="xMidYMid slice" clip-path="url(#datum-flag-${region.code})"/>`)
-      s.push(`<text x="${(chipX + 27).toFixed(1)}" y="${chipY + 15.5}" font-size="12" font-weight="550" fill="var(--obs-ink)">${esc(region.name)}<tspan dx="5" font-weight="600" fill="var(--obs-gold)">${esc(count)}</tspan></text>`)
+      s.push(`<text x="${(chipX + 27).toFixed(1)}" y="${chipY + 15.5}" font-size="12" font-weight="650" fill="var(--obs-ink)">${esc(region.name)}<tspan dx="5" font-weight="650" fill="var(--obs-gold)">${esc(count)}</tspan></text>`)
       s.push(`<circle cx="${(chipX + chipW - 11).toFixed(1)}" cy="${chipY + 11}" r="3" fill="${regionStatusColor(region)}"/>`)
       s.push(`</g>`)
     }

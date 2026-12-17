@@ -804,3 +804,9 @@
 
 - 线上 v1.0.3 发现地球标签（香港 5、新加坡 1）与左侧 REGIONS（香港 4、新加坡 2）不一致。根因：REGIONS 读节点配置 `node.region`，地球的 `useNodeGeoClusters` 却优先用 IP 地理定位（`lookupIpGeo`）的 countryCode 聚簇，一台新加坡节点 IP 定位在香港。
 - `useNodeGeoClusters` 重写为只读 `node.region`，与 REGIONS 共用 `getRegionDisplayName`/`getRegionCode`，锚点取 `COORD_MAP` 地区代表坐标；地区未配/无坐标的节点两边都不显示。地球不再发 IP 定位请求（`provider.service` 的 geo 查询不受影响），`RegionCluster` 的 asn/org 字段随之删除（无消费方）。
+
+## 2026-12-17 · Datum v1.0.5 状态行与地区芯片加雄厚
+
+- 用户圈了 DStatus 版两处说字体不太雄厚，Komari 版同步：`NodeGeneralCards` 的 `.obs-status` 15/500 muted → 16.5/650 `var(--obs-ink)`（整行同重，本版没有后半段单独变淡的结构），眉题 12.5/700 且「全部在线」改墨色；`.obs-chip` 13/550 → 14.5/650、数字 `.obs-chip-n` 淡金 600 改墨色 650 与中文同重，高度 28→34、padding 0 13、旗 23x16。同类小标签对齐：`.obs-big-label` 12/700、`.obs-k` 700、`.obs-s`/`.obs-v small` 600、两款地球芯片文字 650；没全站加粗。
+- 孤行防护：`.obs-regions[data-count]` 在 6 个时 max-width 560、7/8 个时 630，>=1500px 放开 6/7（8 个一排在任何左栏宽度下都不舒服，保持 4+4）。mock 7 地区实测（芯片 105px、新加坡 119px）：1500/1560/1720/1920 一排 7，640/768/900/1100/1280/1366/1440/1499 为 4+3，1024 为 3+4，390 为 2+2+3，各宽度横向溢出 0。
+- 验证：lint+build 过，1500 浅色左上特写与深色颜色读数（`rgb(245,243,238)`）人工复核（preview-local/datum-v105-*，不提交；临时截图 spec 已删）。LICENSE 未动，默认 compact，未部署线上。
