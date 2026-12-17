@@ -1671,7 +1671,7 @@ onMounted(() => {
                   <span>{{ formatBytesSplit(latestStatus.ram).unit }}</span>
                 </template>
                 <span v-else>-</span>
-                <span>·</span>
+                <span aria-hidden="true" class="datum-sep mx-0.5 self-center" />
                 <template v-if="nodeInfo?.mem_total">
                   <span>{{
                     formatBytesSplit(nodeInfo.mem_total).value }}</span>
@@ -1696,7 +1696,7 @@ onMounted(() => {
                   <span>{{ formatBytesSplit(latestStatus.disk).unit }}</span>
                 </template>
                 <span v-else>-</span>
-                <span>·</span>
+                <span aria-hidden="true" class="datum-sep mx-0.5 self-center" />
                 <template v-if="nodeInfo?.disk_total">
                   <span>{{ formatBytesSplit(nodeInfo.disk_total).value }}</span>
                   <span>{{ formatBytesSplit(nodeInfo.disk_total).unit }}</span>
@@ -1790,7 +1790,7 @@ onMounted(() => {
             <MetricChartHeader title="网络连接" icon="tabler:binary-tree" tone="amber">
               <div class="text-xs flex gap-1 items-baseline">
                 <span>TCP: {{ latestStatus?.connections ?? '-' }}</span>
-                <span>·</span>
+                <span aria-hidden="true" class="datum-sep mx-0.5 self-center" />
                 <span>UDP: {{ latestStatus?.connections_udp ?? '-' }}</span>
               </div>
             </MetricChartHeader>

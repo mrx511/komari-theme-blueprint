@@ -234,7 +234,7 @@ function sortMark(key: SortKey): string {
               {{ row.node.name }}
             </div>
             <div class="mt-1 truncate text-xs text-muted-foreground">
-              {{ row.provider }} · {{ formatRankValue(row, sortKey) }}
+              {{ row.provider }}<span aria-hidden="true" class="datum-sep" />{{ formatRankValue(row, sortKey) }}
             </div>
           </div>
           <Badge v-if="row.trafficBytes <= 0" variant="outline" class="rounded-md text-[12px] text-[var(--status-load)] border-orange-500/30">
@@ -323,7 +323,7 @@ function sortMark(key: SortKey): string {
               {{ formatCost(row.costPerTrafficGb) }}
             </td>
             <td class="px-2 py-3 text-xs text-muted-foreground">
-              <div>{{ row.cpuCores }} {{ row.cpuCoreLabel }} · {{ formatBytes(row.memoryBytes) }} 内存</div>
+              <div>{{ row.cpuCores }} {{ row.cpuCoreLabel }}<span aria-hidden="true" class="datum-sep" />{{ formatBytes(row.memoryBytes) }} 内存</div>
               <div>流量配额 {{ row.trafficBytes > 0 ? formatBytes(row.trafficBytes) : '未统计' }}</div>
             </td>
           </tr>

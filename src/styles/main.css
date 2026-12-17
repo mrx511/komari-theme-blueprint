@@ -496,6 +496,27 @@ html.legacy-webkit [data-slot='card'] {
   backdrop-filter: none !important;
 }
 
+@layer components {
+  /* 统一分隔点：别再靠「空格+·+空格」撑间距。U+00B7 取自西文字体，advance 窄、墨迹小，
+     贴在满格的中文粗体旁只剩一个 ASCII 空格的呼吸，看着粘字且随平台字体漂移；
+     条件模板/ flex gap 边界上还容易一侧 gap、一侧空格，左右不对称。
+     这里把点画成固定圆点，两侧 margin 等值、垂直按中文光学中心对齐；
+     flex 容器里可用 mx-* 工具类扣掉容器已有的 gap（utilities 层优先于 components）。 */
+  .datum-sep {
+    display: inline-block;
+    flex: none;
+    width: 0.21em;
+    height: 0.21em;
+    margin-inline: 0.55em;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.5;
+    vertical-align: middle;
+    /* middle 对齐的是西文 x-height 中线，比中文光学中心低，抬回 0.13em（截图实测墨迹中心） */
+    transform: translateY(-0.13em);
+  }
+}
+
 @layer utilities {
   .flex-center {
     display: flex;

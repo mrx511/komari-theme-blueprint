@@ -549,10 +549,10 @@ async function exportCsv(): Promise<void> {
               {{ row.provider || '-' }}<br>{{ row.asn || row.org || '-' }}
             </td>
             <td class="px-2 py-3 text-xs text-muted-foreground">
-              {{ row.cpuCores }} 核 · {{ formatBytes(row.memoryTotalBytes) }} · {{ formatBytes(row.diskTotalBytes) }}
+              {{ row.cpuCores }} 核<span aria-hidden="true" class="datum-sep" />{{ formatBytes(row.memoryTotalBytes) }}<span aria-hidden="true" class="datum-sep" />{{ formatBytes(row.diskTotalBytes) }}
             </td>
             <td class="px-2 py-3 text-xs text-muted-foreground">
-              CPU {{ formatPercent(row.cpuUsage) }} · 流量 {{ row.trafficLimitBytes > 0 ? formatPercent(row.trafficUsedPercent) : '无限制' }}
+              CPU {{ formatPercent(row.cpuUsage) }}<span aria-hidden="true" class="datum-sep" />流量 {{ row.trafficLimitBytes > 0 ? formatPercent(row.trafficUsedPercent) : '无限制' }}
             </td>
             <td class="px-2 py-3 tabular-nums">
               {{ formatMonthlyCost(row) }}

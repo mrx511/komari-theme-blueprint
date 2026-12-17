@@ -859,7 +859,7 @@ onMounted(async () => {
           <span class="obs-big-label hidden sm:block">Nodes<br>Online</span>
         </div>
         <p class="obs-status">
-          {{ onlinePct }}% 节点在线 · {{ regionChips.length }} 个地区互联 · {{ currentDateText }} {{ currentTimeText }}
+          {{ onlinePct }}% 节点在线<span aria-hidden="true" class="datum-sep" />{{ regionChips.length }} 个地区互联<span aria-hidden="true" class="datum-sep" />{{ currentDateText }} {{ currentTimeText }}
         </p>
         <div v-if="regionChips.length > 0" class="obs-regions relative z-20 mt-[22px] flex flex-wrap items-center gap-2" :data-count="regionChips.length">
           <span class="obs-big-label mr-1 shrink-0 !pb-0">Regions</span>
@@ -895,7 +895,7 @@ onMounted(async () => {
             <i :style="{ width: `${Math.min(100, trafficQuotaPercentage)}%` }" :class="trafficQuotaPercentage >= 85 && 'obs-track-warn'" />
           </div>
           <div class="obs-s">
-            已用 {{ trafficQuotaPercentage.toFixed(1) }}% · 累计 ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }} ↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}
+            已用 {{ trafficQuotaPercentage.toFixed(1) }}%<span aria-hidden="true" class="datum-sep" />累计 ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }} ↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}
           </div>
         </template>
         <template v-else>
@@ -903,7 +903,7 @@ onMounted(async () => {
             {{ totalTrafficTooltip.value }}<small>{{ totalTrafficTooltip.unit }}</small>
           </div>
           <div class="obs-s">
-            累计流量 · 无配额节点 · ↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }} ↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}
+            累计流量<span aria-hidden="true" class="datum-sep" />无配额节点<span aria-hidden="true" class="datum-sep" />↓ {{ formattedTrafficDown.value }} {{ formattedTrafficDown.unit }} ↑ {{ formattedTrafficUp.value }} {{ formattedTrafficUp.unit }}
           </div>
         </template>
       </div>
@@ -921,7 +921,9 @@ onMounted(async () => {
           {{ showPrice ? `${formattedRemainingValue.symbol}${formattedRemainingValue.value}` : '***' }}
         </div>
         <div class="obs-s">
-          月均 {{ monthlyCostCard.value }}{{ showPrice ? ' · 点击看明细' : '' }}
+          月均 {{ monthlyCostCard.value }}<template v-if="showPrice">
+            <span aria-hidden="true" class="datum-sep" />点击看明细
+          </template>
         </div>
       </div>
       <div class="obs-cell" data-no="A-3">
@@ -951,9 +953,9 @@ onMounted(async () => {
         </div>
         <div class="obs-s" :title="expirySummary.nearest?.node.name">
           <template v-if="expirySummary.expired > 0">
-            {{ expirySummary.expired }} 台已过期 ·
+            {{ expirySummary.expired }} 台已过期<span aria-hidden="true" class="datum-sep" />
           </template>{{ appStore.homeExpiringDays }} 天内 {{ expirySummary.within }} 台<template v-if="expirySummary.nearest">
-            · {{ expirySummary.nearest.node.name }}
+            <span aria-hidden="true" class="datum-sep" />{{ expirySummary.nearest.node.name }}
           </template>
         </div>
       </div>

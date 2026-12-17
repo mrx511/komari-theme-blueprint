@@ -483,7 +483,7 @@ function hasRegion(region: string | null | undefined): boolean {
         <!-- 每项 Ping 任务左右并列显示延迟与丢包 -->
         <div v-if="taskLatencyItems.length" class="flex flex-col gap-1.5 rounded-lg bg-slate-500/5 p-2">
           <span v-if="!props.node.online" class="text-[11px] font-medium text-destructive" :title="lastReportLabel">
-            离线 · {{ lastReportLabel }}
+            离线<span aria-hidden="true" class="datum-sep" />{{ lastReportLabel }}
           </span>
           <button
             v-for="task in taskLatencyItems"

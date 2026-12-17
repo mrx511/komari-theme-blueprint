@@ -476,7 +476,8 @@ function formatTraffic(tib: number): string {
 
           <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <span>快照：{{ formatSnapshotTime() }}</span>
-            <span v-if="selectedSnapshot?.statusUpdatedAt">· 探针上报：{{ selectedSnapshot.statusUpdatedAt }}</span>
+            <span v-if="selectedSnapshot?.statusUpdatedAt" aria-hidden="true" class="datum-sep mx-0" />
+            <span v-if="selectedSnapshot?.statusUpdatedAt">探针上报：{{ selectedSnapshot.statusUpdatedAt }}</span>
             <Button type="button" size="sm" variant="outline" class="ml-auto h-8 gap-1.5" :disabled="!snapshotUptimeAvailable" @click="useSnapshotUptime">
               <Icon icon="tabler:clock-down" width="14" height="14" />带入当前 uptime
             </Button>
@@ -540,7 +541,7 @@ function formatTraffic(tib: number): string {
                 汇率
               </h3>
               <p class="text-xs text-muted-foreground">
-                {{ sourceLabels[source] }} · {{ formatRateUpdatedAt() }} · 1 CNY 对应数值
+                {{ sourceLabels[source] }}<span aria-hidden="true" class="datum-sep" />{{ formatRateUpdatedAt() }}<span aria-hidden="true" class="datum-sep" />1 CNY 对应数值
               </p>
             </div>
             <select

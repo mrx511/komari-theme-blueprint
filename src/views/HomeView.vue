@@ -606,7 +606,7 @@ const nodeCardGridClass = computed(() => {
           </TabsContent>
         </Tabs>
         <p v-if="exchangeRateSource === 'network' || exchangeRateSource === 'cache'" class="mt-3 text-center text-[12px] text-muted-foreground">
-          节点剩余价值按每日更新的在线汇率估算 ·
+          节点剩余价值按每日更新的在线汇率估算<span aria-hidden="true" class="datum-sep" />
           <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline">Rates By Exchange Rate API</a>
           / <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline">Frankfurter</a>
         </p>

@@ -1004,10 +1004,10 @@ onBeforeUnmount(() => {
                 <span class="font-medium" title="平均延迟">
                   {{ task.avg !== undefined ? `${Math.round(task.avg)}ms` : '-' }}
                 </span>
-                <span class="opacity-60">·</span>
+                <span aria-hidden="true" class="datum-sep mx-0" />
                 <span title="丢包率">{{ task.loss.toFixed(2) }}%{{ task.loss_approximate ? '≈' : '' }}</span>
                 <template v-if="task.p99_p50_ratio !== undefined">
-                  <span class="opacity-60">·</span>
+                  <span aria-hidden="true" class="datum-sep mx-0" />
                   <span title="波动率">{{ task.p99_p50_ratio.toFixed(2) }}</span>
                 </template>
               </div>

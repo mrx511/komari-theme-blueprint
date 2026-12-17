@@ -810,3 +810,9 @@
 - 用户圈了 DStatus 版两处说字体不太雄厚，Komari 版同步：`NodeGeneralCards` 的 `.obs-status` 15/500 muted → 16.5/650 `var(--obs-ink)`（整行同重，本版没有后半段单独变淡的结构），眉题 12.5/700 且「全部在线」改墨色；`.obs-chip` 13/550 → 14.5/650、数字 `.obs-chip-n` 淡金 600 改墨色 650 与中文同重，高度 28→34、padding 0 13、旗 23x16。同类小标签对齐：`.obs-big-label` 12/700、`.obs-k` 700、`.obs-s`/`.obs-v small` 600、两款地球芯片文字 650；没全站加粗。
 - 孤行防护：`.obs-regions[data-count]` 在 6 个时 max-width 560、7/8 个时 630，>=1500px 放开 6/7（8 个一排在任何左栏宽度下都不舒服，保持 4+4）。mock 7 地区实测（芯片 105px、新加坡 119px）：1500/1560/1720/1920 一排 7，640/768/900/1100/1280/1366/1440/1499 为 4+3，1024 为 3+4，390 为 2+2+3，各宽度横向溢出 0。
 - 验证：lint+build 过，1500 浅色左上特写与深色颜色读数（`rgb(245,243,238)`）人工复核（preview-local/datum-v105-*，不提交；临时截图 spec 已删）。LICENSE 未动，默认 compact，未部署线上。
+
+## 2026-12-17 · Datum v1.0.6 分隔点间距（文案不变）
+
+- 用户圈 DStatus 版状态行分隔点粘字，Komari 同步修；文案按用户最终决定全部保留（眉题「全部在线/1 台离线」、状态行「100% 节点在线 · N 个地区互联 · 日期时间」、巨型数字都没动，也没做去重）。根因：状态行是纯文本「空格+U+00B7+空格」，· 取自西文字体 advance 窄、墨迹小，贴满格中文 650 只剩 ASCII 空格呼吸，垂直又落在西文 x-height 中线（比中文光学中心低约 2px）。`main.css` 新增 `@layer components` 的 `.datum-sep`（0.21em 圆点、`margin-inline:.55em` 等值、`translateY(-.13em)` 对齐中文光学中心；flex 容器里用 `mx-*` 工具类扣掉容器 gap，因为 utilities 层优先）。
+- 换掉的：`NodeGeneralCards` 状态行+指标横带四条副行（含条件模板边界）、`FinanceDetailsDialog`（条件 span 原本左侧 flex gap-2、右侧空格，明显不对称，改成独立 flex 项）、`LoadChart` 三处（gap-1 太挤且 items-baseline 会把空点沉到基线，加 `self-center`）、`PingChart` 两处、`NodeCard` 离线行、`ProviderValuePanel`/`SnapshotExportPanel` 表格、`HomeView` 汇率脚注。没动的：眉题/指标标签/蓝图 `.bp-meta` 等靠 letter-spacing 撑开的（两侧各 空格+2×字距，本来对称）、蓝图 SVG `txt()`、字符串数据（指标卡 unit、详情厂商 join、tooltip/title、访客审计、线状地球画布状态栏）。
+- 验证：lint+build 过。mock 1500 浅色特写两张（临时 allOnline 夹具开关截完全在线，默认夹具 1 台离线；临时改动已还原、spec 已删，preview-local/datum-v106-* 不提交），程序实测状态行点两侧各 9.0/9.1px、横向溢出 0，截图人工复核。LICENSE 未动，默认 compact，未部署线上。
