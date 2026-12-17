@@ -45,6 +45,8 @@ function toggleDetail(force?: boolean) {
 const visitorLoading = ref(true)
 const visitorFailed = ref(false)
 const mobileScrolling = ref(false)
+/** 接近页底时让位给页脚：访客条正压在页脚链接上（手机实测两个链接中心都被盖住） */
+const nearPageBottom = ref(false)
 const visitor = ref<VisitorData>({
   ip: '',
   city: '',
@@ -97,7 +99,14 @@ const linuxPattern = /Linux/i
 let mobileViewport: MediaQueryList | null = null
 let scrollIdleTimer: number | undefined
 
+function updateNearPageBottom(): void {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight
+  // 短页面不藏（没得滚，4 秒自动消失就够了）；长页面滚到离底 72px 内就收起
+  nearPageBottom.value = scrollable > 120 && scrollable - window.scrollY < 72
+}
+
 function handleScroll(): void {
+  updateNearPageBottom()
   if (!mobileViewport?.matches)
     return
 
@@ -113,6 +122,8 @@ function handleScroll(): void {
 onMounted(async () => {
   mobileViewport = window.matchMedia(mobileViewportQuery)
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('resize', updateNearPageBottom, { passive: true })
+  updateNearPageBottom()
 
   window.setTimeout(() => {
     show.value = true
@@ -136,6 +147,7 @@ onMounted(async () => {
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('resize', updateNearPageBottom)
   if (scrollIdleTimer !== undefined)
     window.clearTimeout(scrollIdleTimer)
   if (hideAllTimer !== undefined)
@@ -298,7 +310,7 @@ function formatDate(): string {
   <!-- 底部居中 IP 信息条：胶囊 ⇄ 就地双列展开（同一容器，无独立悬浮层） -->
   <Transition name="slide-up">
     <div
-      v-if="show && !mobileScrolling && !hideAll"
+      v-if="show && !mobileScrolling && !hideAll && !nearPageBottom"
       class="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 w-[440px] max-w-[calc(100vw-1.5rem)] md:bottom-4
              bg-white/55 dark:bg-black/50 backdrop-blur-md
              border border-white/40 dark:border-white/10

@@ -24,8 +24,9 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
 </script>
 
 <template>
-  <footer class="w-full max-w-[1560px] mx-auto p-4">
-    <div class="flex w-full flex-row justify-between gap-4 border-t border-border pt-3 text-xs text-muted-foreground">
+  <!-- 页脚链接点区 44px 高（min-h-11），外层内边距相应收掉，文字的视觉位置基本不动 -->
+  <footer class="mx-auto w-full max-w-[1560px] px-4 pb-1 pt-4">
+    <div class="flex w-full flex-row justify-between gap-4 border-t border-border text-xs text-muted-foreground">
       <div class="flex gap-1 items-center">
         Powered by
         <DataTooltip
@@ -35,7 +36,7 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
         >
           <a
             href="https://github.com/komari-monitor/komari" target="_blank" rel="noopener noreferrer"
-            class="transition-opacity hover:opacity-80"
+            class="-mx-1.5 inline-flex min-h-11 items-center px-1.5 transition-opacity hover:opacity-80"
           >
             <span class="font-medium text-foreground">Komari Monitor</span>
           </a>
@@ -50,7 +51,7 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
         >
           <a
             href="https://github.com/mrx511/komari-theme-blueprint" target="_blank" rel="noopener noreferrer"
-            class="transition-opacity hover:opacity-80"
+            class="-mx-1.5 inline-flex min-h-11 items-center px-1.5 transition-opacity hover:opacity-80"
           >
             <span class="font-semibold text-foreground">mrx511</span>
           </a>
