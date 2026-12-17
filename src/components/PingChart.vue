@@ -35,7 +35,7 @@ interface CustomRange {
 // 图表主题相关颜色
 const chartThemeColors = computed(() => ({
   text: isDark.value ? 'rgba(255, 255, 255, 0.85)' : 'rgba(0, 0, 0, 0.85)',
-  textSecondary: isDark.value ? 'rgba(255, 255, 255, 0.55)' : 'rgba(0, 0, 0, 0.55)',
+  textSecondary: isDark.value ? 'rgba(240, 238, 233, 0.72)' : 'rgba(28, 26, 23, 0.68)', // rev2：轴标签加深，ECharts 默认 sans-serif 即系统无衬线,
   textTertiary: isDark.value ? 'rgba(255, 255, 255, 0.35)' : 'rgba(0, 0, 0, 0.35)',
   borderColor: isDark.value ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)',
   splitLineColor: isDark.value ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)',
@@ -666,7 +666,7 @@ const baseTooltipConfig = computed(() => ({
   borderRadius: 6,
   textStyle: {
     color: chartThemeColors.value.text,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 20,
   },
   extraCssText: `backdrop-filter: blur(5px);z-index:9;box-shadow:0 0 0 1px ${chartThemeColors.value.tooltipShadow}, 0 0 16px ${chartThemeColors.value.tooltipShadow}`,

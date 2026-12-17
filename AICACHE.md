@@ -13,6 +13,12 @@
 
 ## 当前任务
 
+- 状态：done，v1.0.2 rev2 同步（2026-12-17，用户批准 DStatus 版 rev2 样张）。M4 UI/UX。
+- 字体：全站系统无衬线栈，删 JetBrains Mono/Oswald 网页字体；等宽只留 UUID/IP/ASN/代码/图纸图号与图纸坐标刻度。阶梯 眉题11.5/标签12.5/副行13.5/状态15/指标28·650/巨型 clamp(84,8vw,124)·600，tabular，英文小标签 ≤.14em，中文不拉字距（标题、表头、卡片标签、蓝图图纸全改；ECharts 本就是系统 sans，只加深轴标签）。
+- 地球与 hero：cobe 撤 sepia 滤镜与模糊，浅色 mapBrightness 2.6（shader 里越高点压得越深，实测过 0.18/0.55/2.6/5）、球面近白无 beige、2 万点；深色中性浅墨点。hero 压矮，地球 xl 368px（1500 实测 top83、导航下沿约57、完整入画，指标带 461），折线 2.4px，底部数字 650。纸底 #fbfaf7，深色 #141311。
+- 配色四套对齐 DStatus：warm-gold 默认/cyanotype 晒图蓝/emerald/amethyst 紫晶，换色只动纸底/细线/编号/雷达弧/进度线/选中态，正文与地球恒中性墨；store 迁移旧值 blueprint、amber→warm-gold，violet→amethyst。编号色从朱红改强调色（朱红只剩告警语义）。
+- 验证：lint+build 过，四配色×明暗 8 条 Playwright 断言过（断言同步改中性墨+强调色），1500 浅色首页与晒图蓝蓝图图纸 mock 截图人工复核（preview-local/rev2-*，不提交）。视觉截图基线继续过期未更新。展示信息与功能未动，默认 compact，LICENSE 未动，未部署线上。
+
 - 状态：in-progress，v1.0.1 观测台驾驶舱正式采用（2026-12-17）。用户否决 v1.0.0 地球变色与墨黑方案，要求排版和地球仿观测台、展示信息用自己的。
 - 里程碑：M4 UI/UX。驾驶舱（NodeGeneralCards）重排为不对称版式：左巨型在线数+地区芯片，右金色密点阵 cobe 地球（earthRenderer 默认改 cobe，线状仍可选），底部指标横带四组（配额流量+累计上下行、剩余价值+月均点击明细、实时下行/上行+客户端滚动折线、到期提醒）。Komari 无今日流量口径，副行用累计替代。指标卡保留在横带下方，默认组合改资源项避免重复；预设/自定义不变。
 - 配色：默认令牌（blueprint 槽位）换观测台——浅色象牙纸 #f7f2e7+墨字+黄铜金，深色黑金 #14110c；--obs-_令牌不随配色切换。地球恒金：cobe 删 palette 变色与 ink 开关，main.css 删 data-globe=ink 块与配色块里的 --globe-_ 覆盖，untracked 的 ink 测试文件已删。cobe 浅色点阵受 shader 限制只能深色，用 sepia 滤镜调暖金（深色不用滤镜）。

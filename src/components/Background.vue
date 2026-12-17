@@ -184,12 +184,12 @@ onUnmounted(() => {
   overflow: hidden;
   background-color: var(--background);
   background-image:
-    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.85), transparent 60%),
+    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.7), transparent 60%),
     radial-gradient(90% 60% at 85% 0%, var(--paper-glow), transparent 55%),
-    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.026) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.026) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.052) 0 1px, transparent 1px 60px),
-    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.052) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.018) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.018) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.04) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.04) 0 1px, transparent 1px 60px),
     linear-gradient(180deg, var(--paper-top) 0%, var(--background) 340px, var(--paper-deep) 100%);
 }
 

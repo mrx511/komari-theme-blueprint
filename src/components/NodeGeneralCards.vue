@@ -843,26 +843,26 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section v-if="shouldRenderHeader" aria-label="集群实时概况" class="obs relative overflow-x-clip px-4 pb-2 pt-2 sm:px-6">
-    <div class="relative z-10 grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(380px,560px)] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_600px]">
+  <section v-if="shouldRenderHeader" aria-label="集群实时概况" class="obs relative overflow-x-clip px-4 pb-2 pt-[18px] sm:px-6 lg:pt-[26px]">
+    <div class="relative z-10 grid items-center gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(330px,42%)] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_470px] min-[1720px]:grid-cols-[minmax(0,1fr)_510px]">
       <div class="min-w-0 lg:pl-2">
         <div class="obs-eyebrow">
           <span>00 · Observatory</span>
           <span aria-hidden="true" class="size-1.5 rounded-full" :class="globeOfflineCount > 0 ? 'bg-rose-500' : 'bg-emerald-600'" />
-          <span class="tracking-[0.14em]">{{ globeOfflineCount > 0 ? `${globeOfflineCount} 台离线` : '全部在线' }}</span>
+          <span class="tracking-[0.04em]">{{ globeOfflineCount > 0 ? `${globeOfflineCount} 台离线` : '全部在线' }}</span>
           <span class="obs-rule" />
           <span class="hidden opacity-70 sm:inline">Datum</span>
         </div>
-        <div class="mt-5 flex items-baseline gap-4 sm:gap-5 lg:mt-7">
-          <span class="obs-big text-[104px] sm:text-[140px] xl:text-[172px]">{{ onlineNodeCount }}</span>
-          <span class="obs-big text-[48px] opacity-35 sm:text-[64px] xl:text-[76px]">/ {{ totalNodeCount }}</span>
-          <span class="obs-k hidden pb-3 tracking-[0.3em] sm:block">Nodes<br>Online</span>
+        <div class="mt-[18px] flex items-baseline gap-3.5">
+          <span class="obs-big">{{ onlineNodeCount }}</span>
+          <span class="obs-big-total">/ {{ totalNodeCount }}</span>
+          <span class="obs-big-label hidden sm:block">Nodes<br>Online</span>
         </div>
-        <p class="mt-4 text-[15px] text-muted-foreground">
+        <p class="obs-status">
           {{ onlinePct }}% 节点在线 · {{ regionChips.length }} 个地区互联 · {{ currentDateText }} {{ currentTimeText }}
         </p>
-        <div v-if="regionChips.length > 0" class="relative z-20 mt-7 flex flex-wrap items-center gap-2">
-          <span class="obs-k mr-2 shrink-0">Regions</span>
+        <div v-if="regionChips.length > 0" class="relative z-20 mt-[22px] flex flex-wrap items-center gap-2">
+          <span class="obs-big-label mr-1 shrink-0 !pb-0">Regions</span>
           <span
             v-for="r in regionChips" :key="r.code"
             class="obs-chip" :title="`${r.name}：${r.online}/${r.count} 在线`"
@@ -873,7 +873,7 @@ onMounted(async () => {
           </span>
         </div>
       </div>
-      <div v-if="showEarth" class="relative h-72 min-w-0 sm:h-96 lg:h-[452px]">
+      <div v-if="showEarth" class="relative h-[320px] min-w-0 lg:h-[340px] xl:h-[368px] min-[1720px]:h-[396px]">
         <div class="obs-orbits" aria-hidden="true">
           <i /><i /><i /><i />
         </div>
@@ -882,7 +882,7 @@ onMounted(async () => {
       </div>
     </div>
 
-    <div class="obs-band relative z-10 mt-4 grid grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.5fr_1.1fr]">
+    <div class="obs-band relative z-10 mt-2.5 grid grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.5fr_1.1fr]">
       <div class="obs-cell" data-no="A-1">
         <div class="obs-k">
           配额流量 · Quota
@@ -930,7 +930,7 @@ onMounted(async () => {
         </div>
         <div class="mt-1 flex items-end gap-5">
           <span class="obs-v !mt-0">↓ {{ formattedSpeedDown.value }}<small>{{ formattedSpeedDown.unit }}</small></span>
-          <span class="obs-v !mt-0 opacity-70">↑ {{ formattedSpeedUp.value }}<small>{{ formattedSpeedUp.unit }}</small></span>
+          <span class="obs-v !mt-0">↑ {{ formattedSpeedUp.value }}<small>{{ formattedSpeedUp.unit }}</small></span>
         </div>
         <svg class="obs-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
           <polyline :points="sparkPoints('down')" class="obs-spark-down" />
@@ -976,8 +976,8 @@ onMounted(async () => {
         <div class="flex h-full flex-col justify-between gap-2">
           <div class="flex items-start justify-between gap-2">
             <span class="flex min-w-0 items-baseline gap-1.5">
-              <span class="shrink-0 text-[11px] font-bold tracking-[0.12em] text-[var(--vermillion)]">{{ String(index + 1).padStart(2, '0') }}</span>
-              <span class="text-sm md:text-xs font-semibold tracking-[0.14em] text-muted-foreground truncate">{{ card.label }}</span>
+              <span class="shrink-0 text-[11px] font-[650] tracking-[0.1em] text-[var(--obs-gold)]">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="truncate text-[12.5px] font-[650] text-muted-foreground">{{ card.label }}</span>
             </span>
             <Icon
               :icon="card.icon" :width="18" :height="18"
@@ -1014,7 +1014,7 @@ onMounted(async () => {
                   </span>
                 </div>
                 <div v-if="!card.pairedValues" class="hidden min-w-0 items-baseline gap-1 md:flex">
-                  <span data-general-card-value class="bp-figure min-w-0 max-w-full truncate text-3xl font-bold leading-none">
+                  <span data-general-card-value class="bp-figure min-w-0 max-w-full truncate text-3xl font-[650] leading-none tracking-[-0.02em]">
                     {{ card.value }}
                   </span>
                   <span v-if="card.unit" data-general-card-unit :class="unitClass">
@@ -1086,7 +1086,7 @@ onMounted(async () => {
   }
 }
 
-/* 观测台驾驶舱：金砂星尘只铺本区块，黄铜金走细线/编号，数字用细体无衬线 */
+/* rev2 驾驶舱：星尘只铺本区块，强调色走细线/编号，数字 600/650 立得住，hero 压矮不留中段空洞 */
 .obs::before {
   content: '';
   position: absolute;
@@ -1121,11 +1121,11 @@ onMounted(async () => {
 .obs-eyebrow {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   white-space: nowrap;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.3em;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--obs-gold);
 }
@@ -1134,21 +1134,46 @@ onMounted(async () => {
   border-bottom: 1px solid var(--obs-line);
 }
 .obs-big,
+.obs-big-total,
 .obs-v {
-  font-family: 'Avenir Next', 'Helvetica Neue', 'Segoe UI', 'PingFang SC', Arial, sans-serif;
   color: var(--obs-ink);
   font-variant-numeric: tabular-nums;
 }
 .obs-big {
-  font-weight: 250;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  font-size: clamp(84px, 8vw, 124px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.obs-big-total {
+  font-size: clamp(36px, 3.4vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  opacity: 0.42;
+}
+.obs-big-label {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  color: var(--obs-gold);
+  padding-bottom: 8px;
+}
+.obs-status {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
 }
 .obs-band {
   border-top: 1px solid var(--obs-line);
 }
 .obs-cell {
-  padding: 16px 20px 10px;
+  padding: 15px 20px 12px;
   min-width: 0;
   position: relative;
 }
@@ -1157,8 +1182,9 @@ onMounted(async () => {
   position: absolute;
   top: 14px;
   right: 14px;
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   color: var(--obs-gold-soft);
 }
 @media (min-width: 1024px) {
@@ -1175,30 +1201,33 @@ onMounted(async () => {
   }
 }
 .obs-k {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 650;
+  /* 中文标签在前，字距只给一点呼吸，不拉开中文 */
+  letter-spacing: 0.06em;
   color: var(--obs-gold);
 }
 .obs-v {
-  margin-top: 6px;
-  font-size: 30px;
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  margin-top: 5px;
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .obs-v small {
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--obs-gold-soft);
-  margin-left: 4px;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--muted-foreground);
+  margin-left: 5px;
+  letter-spacing: 0;
 }
 .obs-s {
   margin-top: 5px;
-  font-size: 12.5px;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1225,7 +1254,7 @@ onMounted(async () => {
 }
 .obs-spark polyline {
   fill: none;
-  stroke-width: 1.4;
+  stroke-width: 2.4;
   vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
 }
@@ -1234,16 +1263,19 @@ onMounted(async () => {
 }
 .obs-spark-up {
   stroke: var(--obs-gold-soft);
-  stroke-dasharray: 3 2;
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
 }
 .obs-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 11px;
+  height: 28px;
+  padding: 0 10px;
   border: 1px solid var(--obs-line);
   border-radius: 9999px;
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 550;
   color: var(--obs-ink);
   background: var(--card-surface);
 }
@@ -1265,18 +1297,18 @@ onMounted(async () => {
   border: 1px solid var(--obs-line);
 }
 .obs-orbits i:nth-child(1) {
-  width: min(478px, 96%);
+  width: min(368px, 86%);
   aspect-ratio: 1;
   border-style: dashed;
   opacity: 0.55;
 }
 .obs-orbits i:nth-child(2) {
-  width: min(548px, 110%);
+  width: min(420px, 96%);
   aspect-ratio: 1;
   opacity: 0.35;
 }
 .obs-orbits i:nth-child(3) {
-  width: min(548px, 110%);
+  width: min(420px, 96%);
   height: 1px;
   border: 0;
   border-top: 1px solid var(--obs-line);
@@ -1285,7 +1317,7 @@ onMounted(async () => {
 }
 .obs-orbits i:nth-child(4) {
   width: 1px;
-  height: min(548px, 118%);
+  height: min(420px, 104%);
   border: 0;
   border-left: 1px solid var(--obs-line);
   opacity: 0.4;

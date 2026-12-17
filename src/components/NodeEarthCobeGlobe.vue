@@ -154,24 +154,27 @@ const cobeLabels = computed(() => regionClusters.value.map(cluster => ({
   code: cluster.code,
 })))
 
-// 观测台金色点阵地球：浅色象牙球 + 淡金密点，深色近黑球 + 黄铜金点。
-// 地球不随四套配色变色（变色与墨黑方案已否决），配色只作用于纸面与界面。
+// rev2 中性墨点阵地球：球面近白不带 beige，点阵深墨拉对比。
+// cobe 的 shader 在浅色模式下点只能比球面深，正好就是墨点白球，不再用 sepia 滤镜硬调暖金。
+// 地球本体四套配色共用，配色只动纸底、细线、编号、飞线与选中态。
 const themeColors = computed(() => {
   if (appStore.isDark) {
     return {
       dark: 1,
-      mapBrightness: 10,
-      baseColor: [0.09, 0.075, 0.055] as [number, number, number],
-      markerColor: [0.89, 0.75, 0.48] as [number, number, number],
-      glowColor: [0.45, 0.36, 0.2] as [number, number, number],
+      mapBrightness: 9,
+      baseColor: [0.11, 0.11, 0.105] as [number, number, number],
+      markerColor: [0.94, 0.93, 0.91] as [number, number, number],
+      glowColor: [0.32, 0.31, 0.3] as [number, number, number],
     }
   }
   return {
     dark: 0,
-    mapBrightness: 1.0,
-    baseColor: [0.99, 0.98, 0.96] as [number, number, number],
-    markerColor: [0.66, 0.48, 0.18] as [number, number, number],
-    glowColor: [0.97, 0.95, 0.9] as [number, number, number],
+    // cobe 浅色 shader 里 mapBrightness 越高点压得越深（点只能比球面深）：2.6 让点阵落到中性深墨，
+    // 之前 1.0 + sepia 是淡金砂，近白纸底上几乎没有对比
+    mapBrightness: 2.6,
+    baseColor: [0.98, 0.98, 0.975] as [number, number, number],
+    markerColor: [0.11, 0.1, 0.09] as [number, number, number],
+    glowColor: [0.93, 0.93, 0.925] as [number, number, number],
   }
 })
 
@@ -199,7 +202,7 @@ function buildInitialOptions(): COBEOptions {
     theta,
     dark: colors.dark,
     diffuse: 0.5, // 从 2.2 降到 1.0，减少白色溢光
-    mapSamples: 30000, // 观测台密点阵：点足够密才有金砂质感
+    mapSamples: 20000, // 368px 量级下点太密会糊成灰雾，2 万点单点够大、轮廓反而立得住
     mapBrightness: colors.mapBrightness,
     baseColor: colors.baseColor,
     markerColor: colors.markerColor,
@@ -395,12 +398,12 @@ function onPointerUp(e: PointerEvent) {
 <style scoped>
 .earth-globe-canvas {
   contain: layout paint;
-  /* 球体外圈环形发光 + 极轻微模糊柔化弧线锯齿（0.3px，不糊点阵） */
-  filter: blur(0.3px) sepia(0.34) saturate(1.25) drop-shadow(0 0 22px var(--globe-glow));
+  /* 只留一圈极淡外发光；不模糊、不调色，墨点保持锐利 */
+  filter: drop-shadow(0 0 18px var(--globe-glow));
   transform: translateZ(0);
   transition: opacity 0.45s ease;
 }
 :global(.dark) .earth-globe-canvas {
-  filter: blur(0.3px) drop-shadow(0 0 22px var(--globe-glow));
+  filter: drop-shadow(0 0 18px var(--globe-glow));
 }
 </style>

@@ -104,7 +104,7 @@ const svg = computed(() => {
 
   // 状态栏（组件内底部居中 + 基线分割线）
   s.push(`<line x1="${CX - 95}" y1="${VIEW_H - 14}" x2="${CX + 95}" y2="${VIEW_H - 14}" stroke="${color.grid}" stroke-width="0.8"/>`)
-  s.push(`<text x="${CX}" y="${VIEW_H - 3}" font-size="9" fill="${color.text}" text-anchor="middle" letter-spacing="2">${esc(viewportStatus.value)}</text>`)
+  s.push(`<text x="${CX}" y="${VIEW_H - 3}" font-size="9" fill="${color.text}" text-anchor="middle" letter-spacing="1">${esc(viewportStatus.value)}</text>`)
 
   return s.join('')
 })
@@ -133,11 +133,11 @@ function onPointerUp() {
 
 const radarAngle = ref(0)
 const radarCanvasRef = ref<HTMLCanvasElement>()
-// 雷达弧跟随主题配色（与 main.css 的 --accent-2 / --palette-glow 同色相），状态语义色不受影响
+// 雷达弧是「飞线」，跟随主题配色的强调色；球面/海岸/经纬线吃中性墨令牌，不随配色变
 const radarRgb = computed<[number, number, number]>(() => {
   const hues = appStore.isDark
-    ? { blueprint: [0, 195, 255], emerald: [52, 230, 160], violet: [196, 151, 255], amber: [255, 184, 81] }
-    : { blueprint: [41, 98, 255], emerald: [13, 148, 102], violet: [124, 77, 196], amber: [204, 128, 18] }
+    ? { 'warm-gold': [212, 175, 106], 'cyanotype': [122, 167, 232], 'emerald': [92, 199, 162], 'amethyst': [179, 154, 224] }
+    : { 'warm-gold': [168, 123, 45], 'cyanotype': [36, 86, 166], 'emerald': [20, 122, 90], 'amethyst': [107, 79, 161] }
   return hues[appStore.themePalette] as [number, number, number]
 })
 const preferReducedMotion = ref(false)

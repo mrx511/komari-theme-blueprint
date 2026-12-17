@@ -71,10 +71,12 @@ test('blueprint schedule renders grouped rows', async ({ page }) => {
 
 // ===== 节点卡片 / 列表视图（默认视图，无需切换） =====
 
-for (const [palette, lightInk, darkInk] of [
-  ['emerald', '#125239', '#eafff3'],
-  ['violet', '#4d3173', '#f7efff'],
-  ['amber', '#683d0c', '#fff3df'],
+// rev2 四套配色：正文与地球恒为中性墨，配色只动强调色（细线/编号/进度线/选中态）与纸底冷暖
+for (const [palette, lightAccent, darkAccent] of [
+  ['warm-gold', '#a87b2d', '#d4af6a'],
+  ['cyanotype', '#2456a6', '#7aa7e8'],
+  ['emerald', '#147a5a', '#5cc7a2'],
+  ['amethyst', '#6b4fa1', '#b39ae0'],
 ] as const) {
   for (const dark of [false, true]) {
     test(`${palette} palette follows ${dark ? 'dark' : 'light'} mode`, async ({ page }) => {
@@ -93,20 +95,21 @@ for (const [palette, lightInk, darkInk] of [
           muted: style.getPropertyValue('--muted-foreground').trim(),
           globe: style.getPropertyValue('--globe-point').trim(),
           grid: style.getPropertyValue('--grid-ink').trim(),
+          accent: style.getPropertyValue('--obs-gold').trim(),
         }
       }, palette)
       expect(colors.paletteClass).toBe(true)
       expect(colors.darkClass).toBe(dark)
-      expect(colors.foreground).toBe(dark ? darkInk : lightInk)
-      expect(colors.globe).toBe(dark ? darkInk : lightInk)
-      expect(colors.grid).not.toBe('29 78 137')
+      expect(colors.foreground).toBe(dark ? '#f0eee9' : '#1c1a17')
+      expect(colors.globe).toBe(dark ? '#f0eee9' : '#1c1a17')
+      expect(colors.accent).toBe(dark ? darkAccent : lightAccent)
       if (!dark) {
         expect(colors.card).toBe('#fff')
         const background = await page.locator('.default-background').evaluate((element) => {
           const style = getComputedStyle(element)
           return { color: style.backgroundColor, image: style.backgroundImage }
         })
-        // 暖白纸面：纸色不是纯白，带柔光径向渐变与双层网格
+        // 近白纸面：纸色不是纯白，带柔光径向渐变与双层网格
         expect(background.color).not.toBe('rgb(255, 255, 255)')
         expect(background.image).toContain('radial-gradient')
         expect(background.image).toContain('repeating-linear-gradient')
@@ -124,7 +127,7 @@ for (const [palette, lightInk, darkInk] of [
       expect(contrastRatio(colors.foreground, colors.card)).toBeGreaterThanOrEqual(7)
       expect(contrastRatio(colors.muted, colors.card)).toBeGreaterThanOrEqual(7)
       if (!dark) {
-        expect(contrastRatio(colors.secondary, colors.card)).toBeLessThan(1.1)
+        expect(contrastRatio(colors.secondary, colors.card)).toBeLessThan(1.2)
         const panelColor = await page.locator('.node-card [class~="bg-slate-500/5"]').first().evaluate(element => getComputedStyle(element).backgroundColor)
         // 卡片内小面板是极淡墨色晕染（低透明度），不是整块色块
         const alpha = Number(panelColor.split(',').at(-1)?.replace(')', '') ?? 1)

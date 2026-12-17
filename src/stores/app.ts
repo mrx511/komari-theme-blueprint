@@ -8,7 +8,7 @@ import { getAuthSession, requirePermission, setAuthSessionFromLogin, verifyLogin
 
 export type ThemeMode = 'auto' | 'light' | 'dark'
 export type ManagedThemeMode = 'beijing' | 'light' | 'dark'
-export type ThemePalette = 'blueprint' | 'emerald' | 'violet' | 'amber'
+export type ThemePalette = 'warm-gold' | 'cyanotype' | 'emerald' | 'amethyst'
 export type GeneralCardKey
   = | 'currentTime'
     | 'memory'
@@ -985,7 +985,12 @@ const useAppStore = defineStore('app', () => {
 
   const themePalette = computed<ThemePalette>(() => {
     const value = themeSettings.value.themePalette
-    return value === 'emerald' || value === 'violet' || value === 'amber' ? value : 'blueprint'
+    // rev2 四套配色与 DStatus 版对齐；旧站点保存值就近迁移，不让设置失效
+    if (value === 'cyanotype' || value === 'emerald' || value === 'amethyst')
+      return value
+    if (value === 'violet')
+      return 'amethyst'
+    return 'warm-gold' // 旧 blueprint（原默认观测台金）与 amber 都归暖金
   })
 
   const colorVisionFriendly = computed<boolean>(() => colorVisionMode.value === 'accessible')

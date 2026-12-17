@@ -606,8 +606,8 @@ async function copyText(value: string): Promise<void> {
           <div :title="item.tooltip" class="flex h-full min-h-10 md:min-h-18 flex-col justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
               <span class="flex min-w-0 items-baseline gap-1.5">
-                <span class="shrink-0 text-[11px] font-bold tracking-[0.12em] text-[var(--vermillion)]">{{ String(index + 1).padStart(2, '0') }}</span>
-                <span class="truncate text-xs font-semibold tracking-[0.14em] text-muted-foreground">{{ item.label }}</span>
+                <span class="shrink-0 text-[11px] font-[650] tracking-[0.1em] text-[var(--obs-gold)]">{{ String(index + 1).padStart(2, '0') }}</span>
+                <span class="truncate text-[12.5px] font-[650] text-muted-foreground">{{ item.label }}</span>
               </span>
               <Icon :icon="item.icon" :width="20" :height="20" class="text-muted-foreground/60 transition-colors group-hover:text-muted-foreground" />
             </div>

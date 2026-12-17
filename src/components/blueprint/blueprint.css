@@ -19,8 +19,9 @@
     repeating-linear-gradient(0deg, var(--bp-grid-major) 0 1px, transparent 1px 60px),
     repeating-linear-gradient(90deg, var(--bp-grid-major) 0 1px, transparent 1px 60px);
   color: var(--bp-ink);
-  font-family: 'JetBrains Mono', ui-monospace, Menlo, 'PingFang SC', 'Microsoft YaHei', monospace;
-  font-size: 14px;
+  /* 图纸也吃全站无衬线；等宽只留图号/坐标这类真需要对齐的编号 */
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
   line-height: 1.55;
   border: 1.5px solid var(--bp-frame);
   outline: 2.5px solid var(--bp-frame);
@@ -62,29 +63,24 @@
 }
 
 /* ---- 排版 ---- */
-.bp-root h1,
-.bp-root h2,
-.bp-root .bp-oswald {
-  font-family: Oswald, 'JetBrains Mono', sans-serif;
-  text-transform: uppercase;
-}
 .bp-root h1 {
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: 0;
   margin: 0;
   line-height: 1.2;
 }
 .bp-root h2 {
   font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-weight: 650;
+  letter-spacing: 0.02em;
   margin: 0;
 }
 .bp-root .bp-sub {
   color: var(--bp-faint);
-  font-size: 12px;
-  letter-spacing: 0.22em;
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .bp-root .bp-dim-t {
@@ -184,11 +180,11 @@
   margin: 30px 0 4px;
 }
 .bp-root .bp-sect .bp-no {
-  font-family: Oswald;
   font-size: 13px;
   font-weight: 700;
-  color: var(--vermillion);
-  letter-spacing: 0.2em;
+  color: var(--obs-gold);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
 }
 .bp-root .bp-sect .bp-rule {
   flex: 1;
@@ -202,14 +198,13 @@
 .bp-root table.bp-sched {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 13.5px;
   min-width: 760px;
 }
 .bp-root table.bp-sched th {
-  font-family: Oswald;
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  font-weight: 650;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--bp-faint);
   text-align: left;
@@ -258,7 +253,6 @@
   background: rgb(var(--grid-ink) / 0.15);
 }
 .bp-root table.bp-sched tr.bp-gsec td {
-  font-family: Oswald, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -379,7 +373,7 @@
   height: auto;
 }
 .bp-root .bp-dims svg text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
 }
 .bp-root .bp-chartwrap {
   margin-top: 8px;
@@ -390,12 +384,12 @@
   height: auto;
 }
 .bp-root .bp-chartwrap svg text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
 }
 .bp-root .bp-ctitle {
-  font-family: Oswald;
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--bp-faint);
   border-bottom: 1px solid var(--bp-ghost);
@@ -420,9 +414,8 @@
 .bp-root .bp-nplate td.bp-k {
   color: var(--bp-faint);
   width: 5.5em;
-  font-family: Oswald, sans-serif;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -468,9 +461,8 @@
 .bp-root .bp-tblock caption {
   caption-side: top;
   text-align: left;
-  font-family: Oswald;
   font-size: 12px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--bp-faint);
   padding-bottom: 5px;
@@ -499,11 +491,10 @@
 }
 .bp-root .bp-tblock td.bp-k {
   color: var(--bp-faint);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   width: 34%;
-  font-family: Oswald;
   font-weight: 400;
 }
 .bp-root .bp-tblock td.bp-v {
@@ -513,8 +504,8 @@
 .bp-root footer .bp-fine {
   margin-top: 14px;
   color: var(--bp-faint);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;

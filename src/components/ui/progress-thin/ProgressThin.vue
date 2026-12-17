@@ -29,7 +29,7 @@ const statusClass = computed(() => {
     case 'warning': return 'bg-warning'
     case 'error': return 'bg-destructive'
     case 'info': return 'bg-info'
-    default: return 'bg-primary'
+    default: return 'bg-[var(--obs-gold)]' // 进度线随配色强调色走
   }
 })
 </script>
