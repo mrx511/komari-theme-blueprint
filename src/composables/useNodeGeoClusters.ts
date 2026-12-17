@@ -1,11 +1,8 @@
 import type { NodeData } from '@/stores/nodes'
-import type { IpGeo } from '@/utils/ipGeoHelper'
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useNodesStore } from '@/stores/nodes'
-import { formatCityNameZh } from '@/utils/cityNameHelper'
-import { getCoordByCode, getCountryCodeFromRegion } from '@/utils/geoHelper'
-import { lookupIpGeo } from '@/utils/ipGeoHelper'
-import { getRegionDisplayName } from '@/utils/regionHelper'
+import { getCoordByCode } from '@/utils/geoHelper'
+import { getRegionCode, getRegionDisplayName } from '@/utils/regionHelper'
 
 interface UseNodeGeoClustersOptions {
   nodes?: () => NodeData[] | undefined
@@ -16,8 +13,6 @@ export interface RegionCluster {
   code: string
   coord: [number, number]
   label: string
-  asn?: string
-  org?: string
   servers: number
   onlineServers: number
 }
@@ -28,122 +23,49 @@ interface ClusterSummary {
   onlineServers: number
 }
 
-const CITY_SLUG_INVALID_REGEX = /[^a-z0-9]+/g
-const CITY_SLUG_EDGE_REGEX = /^-+|-+$/g
-const IP_GEO_LOOKUP_BATCH_SIZE = 8
-const IP_GEO_RETRY_INTERVAL_MS = 10 * 60 * 1000
-
+/**
+ * 地球地区标记的数据源：口径与首页左侧 REGIONS 汇总完全一致。
+ *
+ * 两处都读节点配置的地区字段（node.region），用同一对
+ * getRegionDisplayName / getRegionCode 解析，所以球上「香港 4」
+ * 和左侧芯片「香港 4」永远对得上。锚点取坐标表里该地区的
+ * 代表坐标，不再查 IP 地理定位——IP 归属会把配置在新加坡的
+ * 节点定位到香港，计数就跟汇总打架。地区没配、解析不出名称
+ * 或坐标表里没有的节点不上球，和 REGIONS 跳过它们的规则相同。
+ */
 export function useNodeGeoClusters(options: UseNodeGeoClustersOptions = {}) {
   const nodesStore = useNodesStore()
 
   const displayNodes = computed(() => options.nodes?.() ?? nodesStore.visibleNodes)
-  const ipGeoMap = ref(new Map<string, IpGeo>())
-  const failedIpAttempts = new Map<string, number>()
-
-  async function resolveNodeCities(nodes: NodeData[]): Promise<void> {
-    const ips: string[] = []
-    const seenIps = new Set<string>()
-    const now = Date.now()
-
-    for (const node of nodes) {
-      const ip = node.ipv4 || node.ipv6
-      if (!ip || seenIps.has(ip) || ipGeoMap.value.has(ip))
-        continue
-
-      const failedAt = failedIpAttempts.get(ip)
-      if (failedAt && now - failedAt < IP_GEO_RETRY_INTERVAL_MS)
-        continue
-
-      seenIps.add(ip)
-      ips.push(ip)
-    }
-
-    for (let i = 0; i < ips.length; i += IP_GEO_LOOKUP_BATCH_SIZE) {
-      const batch = ips.slice(i, i + IP_GEO_LOOKUP_BATCH_SIZE)
-      const results = await Promise.all(batch.map(async (ip) => {
-        const geo = await lookupIpGeo(ip)
-        return { ip, geo }
-      }))
-      const resolved = results.filter((result): result is { ip: string, geo: IpGeo } => result.geo !== null)
-
-      for (const { ip, geo } of results) {
-        if (geo)
-          failedIpAttempts.delete(ip)
-        else
-          failedIpAttempts.set(ip, Date.now())
-      }
-
-      if (!resolved.length)
-        continue
-
-      const next = new Map(ipGeoMap.value)
-      for (const { ip, geo } of resolved) {
-        next.set(ip, geo)
-      }
-      ipGeoMap.value = next
-    }
-  }
-
-  function nodeClusterInfo(node: NodeData): { id: string, code: string, coord: [number, number], label: string, asn?: string, org?: string } | null {
-    const countryCode = getCountryCodeFromRegion(node.region)
-    const ip = node.ipv4 || node.ipv6
-    const geo = ip ? ipGeoMap.value.get(ip) : undefined
-
-    if (geo && Number.isFinite(geo.lat) && Number.isFinite(geo.lng)) {
-      const code = (geo.countryCode || countryCode || '').toUpperCase()
-      const citySlug = (geo.city || `${geo.lat.toFixed(2)},${geo.lng.toFixed(2)}`)
-        .toLowerCase()
-        .replace(CITY_SLUG_INVALID_REGEX, '-')
-        .replace(CITY_SLUG_EDGE_REGEX, '')
-      const label = formatCityNameZh(geo.city) || getRegionDisplayName(node.region) || getRegionDisplayName(code) || ''
-      return {
-        id: `${(code || 'xx').toLowerCase()}-${citySlug || 'city'}`,
-        code: code || (countryCode ?? ''),
-        coord: [geo.lat, geo.lng],
-        label,
-        asn: geo.asn,
-        org: geo.org,
-      }
-    }
-
-    if (countryCode) {
-      const coord = getCoordByCode(countryCode)
-      if (coord)
-        return { id: countryCode.toLowerCase(), code: countryCode, coord, label: getRegionDisplayName(node.region) || getRegionDisplayName(countryCode) || '' }
-    }
-
-    return null
-  }
 
   const clusterSummary = computed<ClusterSummary>(() => {
-    const clustersById = new Map<string, RegionCluster>()
+    const clustersByCode = new Map<string, RegionCluster>()
     let onlineServers = 0
 
     for (const node of displayNodes.value) {
       if (node.online)
         onlineServers += 1
 
-      const info = nodeClusterInfo(node)
-      if (!info)
+      const label = getRegionDisplayName(node.region)
+      if (!label)
+        continue
+      const code = getRegionCode(node.region)
+      const coord = getCoordByCode(code)
+      if (!coord)
         continue
 
-      let cluster = clustersById.get(info.id)
+      let cluster = clustersByCode.get(code)
       if (!cluster) {
-        cluster = { id: info.id, code: info.code, coord: info.coord, label: info.label, asn: info.asn, org: info.org, servers: 0, onlineServers: 0 }
-        clustersById.set(info.id, cluster)
+        cluster = { id: code.toLowerCase(), code, coord, label, servers: 0, onlineServers: 0 }
+        clustersByCode.set(code, cluster)
       }
-      if (!cluster.asn && info.asn)
-        cluster.asn = info.asn
-      if (!cluster.org && info.org)
-        cluster.org = info.org
       cluster.servers += 1
-
       if (node.online)
         cluster.onlineServers += 1
     }
 
     return {
-      clusters: Array.from(clustersById.values()).sort((a, b) => b.servers - a.servers),
+      clusters: Array.from(clustersByCode.values()).sort((a, b) => b.servers - a.servers),
       totalServers: displayNodes.value.length,
       onlineServers,
     }
@@ -155,17 +77,8 @@ export function useNodeGeoClusters(options: UseNodeGeoClustersOptions = {}) {
   const offlineServers = computed(() => totalServers.value - onlineServers.value)
 
   function clusterKey(cluster: RegionCluster) {
-    return `${cluster.id}:${cluster.coord[0]},${cluster.coord[1]}:${cluster.label}:${cluster.asn ?? ''}:${cluster.org ?? ''}:${cluster.servers}:${cluster.onlineServers}`
+    return `${cluster.id}:${cluster.coord[0]},${cluster.coord[1]}:${cluster.label}:${cluster.servers}:${cluster.onlineServers}`
   }
-
-  const nodeIpSignature = computed(() => displayNodes.value
-    .map(node => node.ipv4 || node.ipv6 || '')
-    .filter(Boolean)
-    .join('|'))
-
-  watch(nodeIpSignature, () => {
-    void resolveNodeCities(displayNodes.value)
-  }, { immediate: true })
 
   return {
     displayNodes,

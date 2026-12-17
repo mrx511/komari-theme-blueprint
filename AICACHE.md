@@ -799,3 +799,8 @@
 - v0.1.21 验证：Vue 类型检查、改动文件 ESLint、生产构建、三任务浏览器用例均通过；Chrome 截图确认延迟/丢包条独立且只在丢包任务的丢包条中出现红格。
 - v0.1.22 调整：同一任务内的延迟和丢包改为左右并列的两块摘要，各自显示数值与 20 格历史；任务之间保留分隔，避免半宽面板的 40 格过密。
 - v0.1.22 验证：Vue 类型检查、改动文件 ESLint、生产构建和三任务浏览器用例均通过；Chrome 截图确认并列面板对齐且丢包红格只出现在丢包面板。
+
+## 2026-12-17 · Datum v1.0.4 地球计数对齐 REGIONS
+
+- 线上 v1.0.3 发现地球标签（香港 5、新加坡 1）与左侧 REGIONS（香港 4、新加坡 2）不一致。根因：REGIONS 读节点配置 `node.region`，地球的 `useNodeGeoClusters` 却优先用 IP 地理定位（`lookupIpGeo`）的 countryCode 聚簇，一台新加坡节点 IP 定位在香港。
+- `useNodeGeoClusters` 重写为只读 `node.region`，与 REGIONS 共用 `getRegionDisplayName`/`getRegionCode`，锚点取 `COORD_MAP` 地区代表坐标；地区未配/无坐标的节点两边都不显示。地球不再发 IP 定位请求（`provider.service` 的 geo 查询不受影响），`RegionCluster` 的 asn/org 字段随之删除（无消费方）。

@@ -5,9 +5,9 @@ import { getRegionDisplayName } from '@/utils/regionHelper'
 /**
  * 地球标记的地区聚合与飞线几何（点阵 cobe 与线状 line-grid 共用）。
  *
- * useNodeGeoClusters 按 IP 城市聚簇，直接上球会把美国、东亚糊成一团旗。
- * 这里再按国家/地区代码聚合一次，锚点取国家坐标，口径与 DStatus 版
- * 的地区标记一致：一个地区一个标记，芯片上写地区名与节点数。
+ * useNodeGeoClusters 已按节点配置的地区聚合（与首页 REGIONS 同口径），
+ * 这里只做一层防御性的同代码合并，锚点取坐标表的地区代表坐标：
+ * 一个地区一个标记，芯片上写地区名与节点数。
  */
 
 export interface GlobeRegion {
@@ -46,7 +46,7 @@ export function aggregateGlobeRegions(clusters: RegionCluster[]): GlobeRegion[] 
   return Array.from(byCode.values())
     .map(({ latSum, lngSum, ...region }) => ({
       ...region,
-      // 国家锚点优先；坐标表没有的地区退回城市簇的加权中心
+      // 国家锚点优先；坐标表没有的地区退回簇坐标的加权中心
       coord: getCoordByCode(region.code)
         ?? [latSum / Math.max(1, region.servers), lngSum / Math.max(1, region.servers)] as [number, number],
     }))
