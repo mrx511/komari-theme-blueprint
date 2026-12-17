@@ -879,10 +879,13 @@ onMounted(async () => {
       >
         <div class="flex h-full flex-col justify-between gap-2">
           <div class="flex items-start justify-between gap-2">
-            <span class="text-sm md:text-xs font-semibold md:font-medium tracking-wide text-muted-foreground truncate">{{ card.label }}</span>
+            <span class="flex min-w-0 items-baseline gap-1.5">
+              <span class="shrink-0 text-[11px] font-bold tracking-[0.12em] text-[var(--vermillion)]">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="text-sm md:text-xs font-semibold tracking-[0.14em] text-muted-foreground truncate">{{ card.label }}</span>
+            </span>
             <Icon
               :icon="card.icon" :width="18" :height="18"
-              class="shrink-0 text-muted-foreground/35 group-hover:text-muted-foreground transition-colors"
+              class="shrink-0 text-muted-foreground/60 group-hover:text-muted-foreground transition-colors"
             />
           </div>
           <DataTooltip
@@ -910,12 +913,12 @@ onMounted(async () => {
                   <span data-general-card-mobile-value class="block min-w-0 whitespace-nowrap text-[clamp(17px,5vw,19px)] font-bold leading-tight tracking-tight tabular-nums">
                     {{ card.mobileValue ?? `${card.value}${card.unit ? ` ${card.unit}` : ''}` }}
                   </span>
-                  <span v-if="card.mobileDetail" data-general-card-mobile-detail class="block min-w-0 whitespace-nowrap leading-tight tabular-nums" :class="card.key === 'netSpeed' ? 'text-[clamp(17px,5vw,19px)] font-bold tracking-tight text-foreground' : 'text-sm font-medium text-foreground/80'">
+                  <span v-if="card.mobileDetail" data-general-card-mobile-detail class="block min-w-0 whitespace-nowrap leading-tight tabular-nums" :class="card.key === 'netSpeed' ? 'text-[clamp(17px,5vw,19px)] font-bold tracking-tight text-foreground' : 'text-sm font-medium text-muted-foreground'">
                     {{ card.mobileDetail }}
                   </span>
                 </div>
                 <div v-if="!card.pairedValues" class="hidden min-w-0 items-baseline gap-1 md:flex">
-                  <span data-general-card-value class="min-w-0 max-w-full truncate text-2xl font-bold leading-none tracking-tight tabular-nums">
+                  <span data-general-card-value class="bp-figure min-w-0 max-w-full truncate text-3xl font-bold leading-none">
                     {{ card.value }}
                   </span>
                   <span v-if="card.unit" data-general-card-unit :class="unitClass">

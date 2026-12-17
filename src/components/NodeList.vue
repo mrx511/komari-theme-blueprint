@@ -316,7 +316,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
           flagSrc: getFlagSrc(node.region),
           title: displayName,
           variant: 'outline',
-          class: 'max-w-[8rem] bg-background/45 text-foreground/80 border-border/60',
+          class: 'max-w-[8rem] bg-background/45 text-muted-foreground border-border/60',
         })
         break
       }
@@ -332,7 +332,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
           icon: 'tabler:map-pin',
           title: [cityName, providerMetadata?.geo?.countryCode].filter(Boolean).join(' · '),
           variant: 'outline',
-          class: 'max-w-[8rem] bg-background/45 text-foreground/80 border-border/60',
+          class: 'max-w-[8rem] bg-background/45 text-muted-foreground border-border/60',
         })
         break
       }
@@ -362,7 +362,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
             title: tag.text,
             icon: 'tabler:tag',
             variant: 'outline',
-            class: 'max-w-[8rem] bg-background/45 text-foreground/80 border-border/60',
+            class: 'max-w-[8rem] bg-background/45 text-muted-foreground border-border/60',
             style: tag.hex ? { borderColor: `${tag.hex}66`, color: tag.hex } : undefined,
           })
         })
@@ -376,7 +376,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
             title: group,
             icon: 'tabler:folder',
             variant: 'outline',
-            class: 'max-w-[8rem] bg-background/45 text-foreground/80 border-border/60',
+            class: 'max-w-[8rem] bg-background/45 text-muted-foreground border-border/60',
           })
         })
         break
@@ -398,7 +398,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
           :class="[col.sortable ? 'cursor-pointer select-none' : '', ['status', 'os'].includes(col.key) ? 'text-center' : 'text-left']"
           @click="handleSort(col)"
         >
-          <span class="text-[11px] font-medium tracking-wide text-foreground/70">
+          <span class="text-[12px] font-medium tracking-wide text-muted-foreground">
             {{ col.label }}{{ col.sortable && sortKey === col.key ? (sortDir === 1 ? ' ↑' : ' ↓') : '' }}
           </span>
         </div>
@@ -432,7 +432,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
 
                 <!-- 节点名称 -->
                 <div v-else-if="col.key === 'name'" class="space-y-0.5 min-w-0" :class="[!node.online && 'blur-sm opacity-30']">
-                  <div class="flex gap-1.5 items-center text-[13px] font-semibold text-foreground min-w-0">
+                  <div class="flex gap-1.5 items-center text-[14px] font-semibold text-foreground min-w-0">
                     <img
                       v-if="hasRegion(node.region)"
                       loading="lazy" :src="getFlagSrc(node.region)"
@@ -463,7 +463,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
                   </div>
                   <div
                     v-if="showPrice && getPriceTags(node).length > 0"
-                    class="text-[11px] font-medium text-foreground/60 truncate"
+                    class="text-[12px] font-medium text-muted-foreground truncate"
                   >
                     <span v-for="(tag, tagIndex) in getPriceTags(node)" :key="tagIndex" :class="!!tagIndex && 'ml-3'">
                       {{ tag }}
@@ -479,7 +479,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
                       :variant="item.variant ?? 'secondary'"
                       :title="item.title ?? item.value"
                       :style="item.style"
-                      class="min-w-0 overflow-hidden whitespace-nowrap rounded-md px-1.5 text-[11px] font-medium shadow-none"
+                      class="min-w-0 overflow-hidden whitespace-nowrap rounded-md px-1.5 text-[12px] font-medium shadow-none"
                       :class="item.class"
                     >
                       <img v-if="item.flagSrc" loading="lazy" :src="item.flagSrc" :alt="item.value" class="size-3.5 rounded-[2px] shrink-0">
@@ -496,7 +496,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
 
                 <!-- 运行时间 -->
                 <div v-else-if="col.key === 'uptime'" class="flex flex-col gap-0.5 min-w-0">
-                  <span class="text-[11px] font-medium text-foreground/70 truncate">
+                  <span class="text-[12px] font-medium text-muted-foreground truncate">
                     {{ formatUptime(node.uptime ?? 0) }}
                   </span>
                   <NodePingListCell :uuid="node.uuid" :online="node.online" :last-report-at="node.time" :enabled="props.pingEnabled" @click="emit('pingClick', node)" />
@@ -510,7 +510,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
                 <!-- CPU -->
                 <div v-else-if="col.key === 'cpu'" class="group min-w-0">
                   <div class="space-y-1">
-                    <div class="text-[11px] font-medium text-foreground/75 truncate">
+                    <div class="text-[12px] font-medium text-muted-foreground truncate">
                       <span class="inline group-hover:hidden">
                         {{ (node.cpu ?? 0).toFixed(1) }}%
                       </span>
@@ -525,7 +525,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
                 <!-- 内存 -->
                 <div v-else-if="col.key === 'mem'" class="group min-w-0">
                   <div class="space-y-1">
-                    <div class="text-[11px] font-medium text-foreground/75 truncate">
+                    <div class="text-[12px] font-medium text-muted-foreground truncate">
                       <span class="inline group-hover:hidden">
                         {{ ((node.ram ?? 0) / (node.mem_total || 1) * 100).toFixed(1) }}%
                       </span>
@@ -543,7 +543,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
                 <!-- 硬盘 -->
                 <div v-else-if="col.key === 'disk'" class="group min-w-0">
                   <div class="space-y-1">
-                    <div class="text-[11px] font-medium text-foreground/75 truncate">
+                    <div class="text-[12px] font-medium text-muted-foreground truncate">
                       <span class="inline group-hover:hidden">
                         {{ ((node.disk ?? 0) / (node.disk_total || 1) * 100).toFixed(1) }}%
                       </span>
@@ -565,7 +565,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
                   :title="`↑ ${formatBytes(node.net_total_up ?? 0)}\n↓ ${formatBytes(node.net_total_down ?? 0)}`"
                 >
                   <div class="space-y-1 w-full">
-                    <div class="text-[11px] font-medium text-foreground/75 truncate">
+                    <div class="text-[12px] font-medium text-muted-foreground truncate">
                       <span class="inline group-hover:hidden">
                         {{ getTrafficUsedPercentage(node).toFixed(1) }}%
                       </span>
@@ -585,7 +585,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
 
                 <!-- 速率 -->
                 <div v-else-if="col.key === 'rate'" class="min-w-0">
-                  <div class="text-[11px] font-medium flex flex-col">
+                  <div class="text-[12px] font-medium flex flex-col">
                     <span class="text-success flex flex-row gap-1 items-center truncate">
                       <Icon icon="tabler:chevron-up" width="12" height="12" class="shrink-0" />
                       {{ formatBytesPerSecond(node.net_out ?? 0) }}
@@ -608,7 +608,7 @@ function buildNodeMetadataItems(node: NodeData): NodeMetadataItem[] {
                   <div class="text-sm font-semibold truncate">
                     <span class="text-destructive">离线</span> {{ node.name }}
                   </div>
-                  <div class="text-xs font-medium text-foreground/65">
+                  <div class="text-xs font-medium text-muted-foreground">
                     {{ formatOfflineTime(node) }}
                   </div>
                 </div>

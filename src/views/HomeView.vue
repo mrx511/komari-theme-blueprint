@@ -471,14 +471,14 @@ const nodeCardGridClass = computed(() => {
                     v-for="control in quickControls" :key="control.key"
                     type="button"
                     class="inline-flex h-6.5 flex-none shrink-0 items-center gap-1 rounded-sm px-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
-                    :class="activeQuickControl === control.key ? 'bg-background text-selection shadow-sm' : ''"
+                    :class="activeQuickControl === control.key ? 'bp-selected' : 'border border-transparent'"
                     :aria-pressed="activeQuickControl === control.key"
                     :aria-label="`切换到${control.label}节点，${quickControlCounts[control.key] ?? 0} 台`"
                     @click="setQuickControl(control.key)"
                   >
                     <Icon :icon="control.icon" :width="12" :height="12" />
                     <span>{{ control.label }}</span>
-                    <span class="rounded-full bg-slate-500/10 px-1 text-[10px] tabular-nums text-foreground/65">
+                    <span class="rounded-full bg-slate-500/10 px-1 text-[11px] tabular-nums text-muted-foreground">
                       {{ quickControlCounts[control.key] ?? 0 }}
                     </span>
                   </button>
@@ -491,7 +491,7 @@ const nodeCardGridClass = computed(() => {
                   v-for="tool in homeTools" :key="tool.key"
                   variant="ghost" size="icon"
                   class="size-7 rounded-sm text-muted-foreground shadow-none hover:bg-background/60"
-                  :class="[activeHomeTool === tool.key ? '!text-selection !bg-background' : '']"
+                  :class="[activeHomeTool === tool.key ? 'bp-selected' : '']"
                   :aria-label="`${tool.label}：${tool.description}`"
                   :aria-pressed="activeHomeTool === tool.key"
                   :title="tool.description"
@@ -504,7 +504,7 @@ const nodeCardGridClass = computed(() => {
               <Button
                 variant="outline" size="icon" aria-label="卡片视图"
                 class="w-8 h-8 border-none bg-background/50 backdrop-blur-xs shadow-none hover:bg-background/60 rounded-md"
-                :class="[appStore.nodeViewMode === 'card' ? '!text-selection !bg-background' : '']"
+                :class="[appStore.nodeViewMode === 'card' ? 'bp-selected' : '']"
                 @click="setNodeViewMode('card')"
               >
                 <Icon icon="tabler:layout-grid" :width="14" :height="14" />
@@ -512,7 +512,7 @@ const nodeCardGridClass = computed(() => {
               <Button
                 variant="outline" size="icon" aria-label="列表视图"
                 class="w-8 h-8 border-none bg-background/50 backdrop-blur-xs shadow-none hover:bg-background/60 rounded-md"
-                :class="[appStore.nodeViewMode === 'list' ? '!text-selection !bg-background' : '']"
+                :class="[appStore.nodeViewMode === 'list' ? 'bp-selected' : '']"
                 @click="setNodeViewMode('list')"
               >
                 <Icon icon="tabler:table" :width="14" :height="14" />
@@ -544,8 +544,9 @@ const nodeCardGridClass = computed(() => {
             </div>
           </div>
           <TabsContent v-for="g in groups" :key="g.name" :value="g.name" class="pointer-events-auto">
-            <div v-if="activeHomeTool !== 'nodes'" class="mb-4 rounded-lg bg-background/50 px-3 py-2 text-sm text-muted-foreground">
-              {{ activeToolTitle }} · 当前分组：{{ g.tab }}（{{ groupNodeList.length }} 台）
+            <div v-if="activeHomeTool !== 'nodes'" class="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1 py-1">
+              <span class="bp-eyebrow"><span class="bp-eyebrow-no">DWG</span>{{ activeToolTitle }}</span>
+              <span class="text-sm text-muted-foreground">当前分组：{{ g.tab }}（{{ groupNodeList.length }} 台）</span>
             </div>
             <NodeComparePanel v-if="activeHomeTool === 'nodeCompare'" :nodes="groupNodeList" />
             <ProviderValuePanel v-else-if="activeHomeTool === 'providerValue'" :nodes="groupNodeList" />
@@ -604,7 +605,7 @@ const nodeCardGridClass = computed(() => {
             </div>
           </TabsContent>
         </Tabs>
-        <p v-if="exchangeRateSource === 'network' || exchangeRateSource === 'cache'" class="mt-3 text-center text-[11px] text-muted-foreground">
+        <p v-if="exchangeRateSource === 'network' || exchangeRateSource === 'cache'" class="mt-3 text-center text-[12px] text-muted-foreground">
           节点剩余价值按每日更新的在线汇率估算 ·
           <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline">Rates By Exchange Rate API</a>
           / <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer" class="underline-offset-2 hover:underline">Frankfurter</a>

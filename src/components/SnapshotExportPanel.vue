@@ -433,7 +433,7 @@ async function exportCsv(): Promise<void> {
         <div class="mt-1 text-2xl font-bold">
           {{ props.nodes.length }}
         </div>
-        <div class="mt-1 text-[11px] text-muted-foreground">
+        <div class="mt-1 text-[12px] text-muted-foreground">
           在线 {{ onlineCount }} / 离线 {{ props.nodes.length - onlineCount }}
         </div>
       </CardX>
@@ -444,7 +444,7 @@ async function exportCsv(): Promise<void> {
         <div class="mt-1 text-2xl font-bold">
           {{ totalCpuCores }}
         </div>
-        <div class="mt-1 text-[11px] text-muted-foreground">
+        <div class="mt-1 text-[12px] text-muted-foreground">
           核心合计
         </div>
       </CardX>
@@ -455,7 +455,7 @@ async function exportCsv(): Promise<void> {
         <div class="mt-1 text-lg font-bold">
           {{ formatBytes(totalMemoryBytes) }} / {{ formatBytes(totalDiskBytes) }}
         </div>
-        <div class="mt-1 text-[11px] text-muted-foreground">
+        <div class="mt-1 text-[12px] text-muted-foreground">
           规格合计
         </div>
       </CardX>
@@ -466,7 +466,7 @@ async function exportCsv(): Promise<void> {
         <div class="mt-1 text-2xl font-bold">
           {{ financeHelper.formatFinanceAmount(totalMonthlyCostCNY, 'CNY').symbol }}{{ financeHelper.formatFinanceAmount(totalMonthlyCostCNY, 'CNY').value }}
         </div>
-        <div class="mt-1 text-[11px] text-muted-foreground">
+        <div class="mt-1 text-[12px] text-muted-foreground">
           CNY 估算
         </div>
       </CardX>

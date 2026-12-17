@@ -13,6 +13,13 @@
 
 ## 当前任务
 
+- 状态：done（本地），v0.2.0 审美同步与公开项目整理（2026-12-17），待推送发版。
+- 里程碑：M4 UI/UX + M6 docs。把新版 Blueprint 设计语言（暖白纸面、分层柔影、描边图签、极细进度线、深海深色）同步到 Komari 版，字号整体上一档、次级文字加深/提亮；README 改写为面向陌生用户的自有品牌叙事并互链 DStatus 版，LICENSE 上游版权声明原样保留。本地打包验证，不推送、不部署。
+- 边界：不改数据/请求/权限/路由，默认卡片仍 compact，不引入新依赖，不改 public/images 文件名与 docs/preview.png。
+- 结果：版本 0.1.35→0.2.0（仅 komari-theme.json），品牌统一 Blueprint · 工程图纸 by mrx511（short 仍 blueprint）；令牌层统一暖白纸面/深海深色/四配色，蓝图图纸改吃全局令牌；字号阶梯 xs13/sm15/base17 且任意小字号同步上一档；描边图签选中态、2px 进度线、朱红编号眉题、hover 只点亮。README 面向陌生用户重写并写明 Komari/Lite 通用，新增 docs/preview.svg 虚构示意。LICENSE 未改动。
+- 验证：bun run lint、bun run build 通过，zip blueprint-build-de4da79.zip 3.48MB（761 条目，顶层 komari-theme.json+preview.png+preview-blueprint.png+dist/）；Playwright mock 夹具 12 条非截图断言全过（四配色对比度、页脚、移动端概览、mini 卡、Ping 顺序），mock 预览在 preview-local/。截图基线因设计变化已过期，未更新 PNG（视觉回归工作流仅手动触发）。
+- 交接：推送 main 且 komari-theme.json 版本变化即触发 release-on-version-bump 自动打 tag 发 Release；preview-local/ 不要提交。
+
 - 状态：done，v0.1.25 手机概览卡片字号微调（2026-11-04）。
 - 里程碑：M4 UI/UX。根据手机截图提高“总量”“离线”说明与下行速率字号和对比度，扩大手机卡片高度；保留主值与单位同行、两列排列。桌面断点不变。
 - 验证：`vue-tsc --build`、相关源码 ESLint、Vite build 通过；Chrome 在 390px 和 320px 检查排版与文字无溢出，人工复核 390px 截图。发布后确认 GitHub Release。

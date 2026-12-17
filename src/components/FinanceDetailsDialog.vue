@@ -375,16 +375,16 @@ function formatTraffic(tib: number): string {
                   <td class="whitespace-nowrap px-3 py-2.5 text-right">
                     <template v-for="(part, pi) in splitPrice(formatPriceWithCycle(row.node.price, row.node.billing_cycle, row.node.currency))" :key="pi">
                       <span v-if="pi === 0" class="font-medium">{{ stripCurrency(part, row.node.currency) }}</span>
-                      <span v-else class="text-[10px] text-muted-foreground">{{ part }}</span>
+                      <span v-else class="text-[11px] text-muted-foreground">{{ part }}</span>
                     </template>
-                    <span class="ml-1 rounded-sm bg-muted/60 px-1 py-0.5 text-[9px] font-medium text-muted-foreground">{{ row.node.currency }}</span>
+                    <span class="ml-1 rounded-sm bg-muted/60 px-1 py-0.5 text-[10px] font-medium text-muted-foreground">{{ row.node.currency }}</span>
                   </td>
                   <td class="whitespace-nowrap px-3 py-2.5 text-right">
                     <template v-if="splitExpiry(row.expiryLabel)[0] !== null">
                       <span
                         :class="(splitExpiry(row.expiryLabel)[0] as number) <= 30 ? 'font-semibold tabular-nums text-[var(--status-warn)]' : 'font-medium tabular-nums'"
                       >{{ splitExpiry(row.expiryLabel)[0] }}</span>
-                      <span class="text-[10px] text-muted-foreground"> 天</span>
+                      <span class="text-[11px] text-muted-foreground"> 天</span>
                     </template>
                     <span v-else>{{ row.expiryLabel }}</span>
                   </td>
@@ -496,7 +496,7 @@ function formatTraffic(tib: number): string {
               <div class="mt-1 font-semibold tabular-nums">
                 {{ formatTraffic(selectedEstimate.trafficTiB) }}
               </div>
-              <div class="mt-1 text-[11px] text-muted-foreground">
+              <div class="mt-1 text-[12px] text-muted-foreground">
                 {{ trafficModeLabels[meteredSettings.trafficMode] }}
               </div>
             </div>
@@ -515,7 +515,7 @@ function formatTraffic(tib: number): string {
               <div class="mt-1 font-semibold tabular-nums">
                 {{ formatPricingAmount(selectedEstimate.timeCost) }} / {{ formatPricingAmount(selectedEstimate.oneTimeCost) }}
               </div>
-              <div class="mt-1 text-[11px] text-muted-foreground">
+              <div class="mt-1 text-[12px] text-muted-foreground">
                 手工 {{ formatHours(selectedEstimate.runtimeHours) }}
               </div>
             </div>
@@ -526,7 +526,7 @@ function formatTraffic(tib: number): string {
               <div class="mt-1 text-lg font-semibold tabular-nums">
                 {{ formatOptionalDisplayAmount(totalMeteredCNY) }}
               </div>
-              <div class="mt-1 text-[11px] text-muted-foreground">
+              <div class="mt-1 text-[12px] text-muted-foreground">
                 源币种小计 {{ formatPricingAmount(selectedEstimate.totalCost) }}
               </div>
             </div>

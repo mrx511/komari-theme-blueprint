@@ -473,34 +473,34 @@ onMounted(() => {
                   <Icon :icon="row.log.uuid ? 'tabler:user-shield' : 'tabler:user-question'" width="14" height="14" class="shrink-0 text-muted-foreground" />
                   <span>{{ row.log.uuid ? '已登录用户' : row.visitor ? '匿名访客' : '-' }}</span>
                 </div>
-                <div v-if="row.log.uuid" class="mt-1 truncate font-mono text-[10px] text-muted-foreground" :title="row.log.uuid">
+                <div v-if="row.log.uuid" class="mt-1 truncate font-mono text-[11px] text-muted-foreground" :title="row.log.uuid">
                   {{ shortId(row.log.uuid) }}
                 </div>
-                <div v-if="row.sessionId" class="mt-1 truncate font-mono text-[10px] text-muted-foreground" :title="row.sessionId">
+                <div v-if="row.sessionId" class="mt-1 truncate font-mono text-[11px] text-muted-foreground" :title="row.sessionId">
                   session {{ shortId(row.sessionId) }}
                 </div>
               </td>
               <td class="px-2 py-3">
-                <Badge v-if="row.visitor && row.eventMeta" variant="outline" class="max-w-full gap-1 rounded-md border-info/40 text-[11px] text-info">
+                <Badge v-if="row.visitor && row.eventMeta" variant="outline" class="max-w-full gap-1 rounded-md border-info/40 text-[12px] text-info">
                   <Icon :icon="row.eventMeta.icon" width="13" height="13" class="shrink-0" />
                   <span class="truncate">{{ row.eventMeta.label }}</span>
                 </Badge>
-                <Badge v-else variant="outline" class="max-w-full rounded-md text-[11px]" :class="logLevelClass(row.log.msg_type)">
+                <Badge v-else variant="outline" class="max-w-full rounded-md text-[12px]" :class="logLevelClass(row.log.msg_type)">
                   <span class="truncate">{{ normalizeLogLevel(row.log.msg_type) }}</span>
                 </Badge>
-                <div v-if="row.visitor" class="mt-1 truncate font-mono text-[10px] text-muted-foreground" :title="row.visitor.event">
+                <div v-if="row.visitor" class="mt-1 truncate font-mono text-[11px] text-muted-foreground" :title="row.visitor.event">
                   {{ row.visitor.event }}
                 </div>
               </td>
               <td class="px-2 py-3 text-xs">
                 <template v-if="row.visitor">
-                  <div class="break-all font-mono text-[11px]">
+                  <div class="break-all font-mono text-[12px]">
                     {{ row.visitor.path || '-' }}
                   </div>
                   <div v-if="row.visitor.target" class="mt-1 break-all text-muted-foreground">
                     目标：{{ row.visitor.target }}
                   </div>
-                  <div v-if="row.visitor.route" class="mt-1 text-[10px] text-muted-foreground">
+                  <div v-if="row.visitor.route" class="mt-1 text-[11px] text-muted-foreground">
                     路由：{{ row.visitor.route }}
                   </div>
                 </template>
@@ -512,13 +512,13 @@ onMounted(() => {
                     <Icon icon="tabler:device-desktop" width="14" height="14" class="shrink-0 text-muted-foreground" />
                     <span class="truncate">{{ row.userAgentSummary }}</span>
                   </div>
-                  <div v-if="row.fingerprintId" class="mt-1 truncate font-mono text-[10px] text-muted-foreground" :title="row.fingerprintId">
+                  <div v-if="row.fingerprintId" class="mt-1 truncate font-mono text-[11px] text-muted-foreground" :title="row.fingerprintId">
                     fp {{ shortId(row.fingerprintId) }}
                   </div>
-                  <div v-if="row.webRtcFingerprintId" class="mt-1 truncate font-mono text-[10px] text-muted-foreground" :title="row.webRtcFingerprintId">
+                  <div v-if="row.webRtcFingerprintId" class="mt-1 truncate font-mono text-[11px] text-muted-foreground" :title="row.webRtcFingerprintId">
                     webrtc {{ shortId(row.webRtcFingerprintId) }}
                   </div>
-                  <div class="mt-1 max-h-20 overflow-hidden whitespace-pre-wrap break-all text-[10px] leading-4 text-muted-foreground" :title="row.detailText">
+                  <div class="mt-1 max-h-20 overflow-hidden whitespace-pre-wrap break-all text-[11px] leading-4 text-muted-foreground" :title="row.detailText">
                     {{ row.detailText }}
                   </div>
                 </template>

@@ -135,7 +135,7 @@ watch(() => props.nodes.map(node => node.uuid), (uuids) => {
         v-for="node in filteredNodes" :key="node.uuid"
         type="button"
         class="inline-flex h-7 items-center gap-1.5 rounded-md bg-background/45 px-2 text-xs text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground"
-        :class="isSelected(node.uuid) && 'bg-background text-selection shadow-sm'"
+        :class="isSelected(node.uuid) && 'bp-selected'"
         :aria-pressed="isSelected(node.uuid)"
         @click="toggleNode(node.uuid)"
       >
@@ -165,9 +165,9 @@ watch(() => props.nodes.map(node => node.uuid), (uuids) => {
             <div class="break-words text-xs tabular-nums" :title="metric.value(node)">
               {{ metric.value(node) }}
             </div>
-            <div v-if="metric.percentage?.(node) != null" class="mt-1.5 h-1 overflow-hidden rounded-full bg-slate-500/10">
+            <div v-if="metric.percentage?.(node) != null" class="mt-2 h-[2px] bg-[var(--track)]">
               <div
-                class="h-full rounded-full bg-selection/70"
+                class="h-full bg-selection/80"
                 :style="{ width: `${clampPercentage(metric.percentage?.(node) ?? 0)}%` }"
               />
             </div>

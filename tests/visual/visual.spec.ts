@@ -106,8 +106,9 @@ for (const [palette, lightInk, darkInk] of [
           const style = getComputedStyle(element)
           return { color: style.backgroundColor, image: style.backgroundImage }
         })
-        expect(background.color).toBe('rgb(255, 255, 255)')
-        expect(background.image).not.toContain('radial-gradient')
+        // 暖白纸面：纸色不是纯白，带柔光径向渐变与双层网格
+        expect(background.color).not.toBe('rgb(255, 255, 255)')
+        expect(background.image).toContain('radial-gradient')
         expect(background.image).toContain('repeating-linear-gradient')
       }
       const contrastRatio = (left: string, right: string) => {
@@ -124,15 +125,11 @@ for (const [palette, lightInk, darkInk] of [
       expect(contrastRatio(colors.muted, colors.card)).toBeGreaterThanOrEqual(7)
       if (!dark) {
         expect(contrastRatio(colors.secondary, colors.card)).toBeLessThan(1.1)
-        const panelColors = await page.locator('.node-card [class~="bg-slate-500/5"]').first().evaluate((element) => {
-          const probe = document.createElement('span')
-          probe.style.backgroundColor = 'var(--secondary)'
-          document.body.appendChild(probe)
-          const expected = getComputedStyle(probe).backgroundColor
-          probe.remove()
-          return { actual: getComputedStyle(element).backgroundColor, expected }
-        })
-        expect(panelColors.actual).toBe(panelColors.expected)
+        const panelColor = await page.locator('.node-card [class~="bg-slate-500/5"]').first().evaluate(element => getComputedStyle(element).backgroundColor)
+        // 卡片内小面板是极淡墨色晕染（低透明度），不是整块色块
+        const alpha = Number(panelColor.split(',').at(-1)?.replace(')', '') ?? 1)
+        expect(panelColor).toContain('rgba')
+        expect(alpha).toBeLessThan(0.12)
       }
     })
   }
@@ -149,11 +146,13 @@ test('nodes tool view renders card grid', async ({ page }) => {
   await expect(page).toHaveScreenshot('nodes-card-desktop.png', { fullPage: false })
 })
 
-test('footer credits the fork and links to its repository', async ({ page }) => {
+test('footer credits Blueprint by mrx511 and links to its repository', async ({ page }) => {
   await installKomariFixture(page)
   await openStablePage(page)
   const credit = page.locator('footer a[href="https://github.com/mrx511/komari-theme-blueprint"]')
-  await expect(credit).toHaveText('Blueprint Plus')
+  await expect(credit).toHaveText('mrx511')
+  await expect(page.locator('footer')).toContainText('Blueprint · 工程图纸 by')
+  await expect(page.locator('footer')).not.toContainText('Blueprint Plus')
 })
 
 test('mobile overview cards keep values and units together in two columns', async ({ page }) => {

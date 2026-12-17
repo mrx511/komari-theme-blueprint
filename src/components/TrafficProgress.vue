@@ -65,7 +65,7 @@ const progressHeight = computed(() => {
 
 <template>
   <div class="traffic-progress">
-    <div v-if="isDualColorMode" class="traffic-progress__rail bg-muted" :style="{ height: progressHeight }">
+    <div v-if="isDualColorMode" class="traffic-progress__rail" :style="{ height: progressHeight }">
       <div class="traffic-progress__fill bg-green-600" :style="{ width: `${uploadPercentage}%` }" />
       <div
         class="traffic-progress__fill traffic-progress__fill--last bg-blue-600"
@@ -73,7 +73,7 @@ const progressHeight = computed(() => {
       />
     </div>
 
-    <div v-else class="traffic-progress__rail bg-muted" :style="{ height: progressHeight }">
+    <div v-else class="traffic-progress__rail" :style="{ height: progressHeight }">
       <div
         class="traffic-progress__fill traffic-progress__fill--last bg-green-600"
         :style="{ width: `${totalPercentage}%` }"
@@ -101,8 +101,8 @@ const progressHeight = computed(() => {
   position: relative;
   display: flex;
   overflow: hidden;
-  height: 8px;
-  border-radius: 5px;
+  height: 3px;
+  background: var(--track);
   transition: background-color 0.3s;
 }
 
@@ -115,20 +115,27 @@ const progressHeight = computed(() => {
     background-color 0.3s;
 }
 
-.traffic-progress__fill--last {
-  border-top-right-radius: 5px;
-  border-bottom-right-radius: 5px;
+.traffic-progress__fill--last::after {
+  /* 量尺端点竖刻度 */
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 2px;
+  height: 8px;
+  transform: translateY(-50%);
+  background: inherit;
 }
 
 .traffic-progress__indicator {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
-  color: hsl(var(--foreground) / 0.8);
+  font-size: 13px;
+  color: var(--foreground);
 }
 
 .traffic-progress__indicator-detail {
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
 }
 </style>

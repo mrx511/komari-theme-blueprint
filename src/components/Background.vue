@@ -176,83 +176,62 @@ onUnmounted(() => {
   overflow: hidden;
 }
 
+/* 暖白纸面：纸面渐变 + 顶部柔光 + 更淡更细的 12px/60px 双层网格。
+   四套配色共用同一套结构，只换纸色与墨色令牌。 */
 .default-background {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background-color: var(--background);
   background-image:
-    radial-gradient(120% 90% at 50% 0%, transparent 55%, var(--secondary) 100%),
-    repeating-linear-gradient(
-      0deg,
-      rgb(var(--grid-ink) / 0.033) 0,
-      rgb(var(--grid-ink) / 0.028) 1px,
-      transparent 1px,
-      transparent 12px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgb(var(--grid-ink) / 0.033) 0,
-      rgb(var(--grid-ink) / 0.028) 1px,
-      transparent 1px,
-      transparent 12px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgb(var(--grid-ink) / 0.06) 0,
-      rgb(var(--grid-ink) / 0.055) 1px,
-      transparent 1px,
-      transparent 60px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgb(var(--grid-ink) / 0.06) 0,
-      rgb(var(--grid-ink) / 0.055) 1px,
-      transparent 1px,
-      transparent 60px
-    );
+    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.85), transparent 60%),
+    radial-gradient(90% 60% at 85% 0%, var(--paper-glow), transparent 55%),
+    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.026) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.026) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.052) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.052) 0 1px, transparent 1px 60px),
+    linear-gradient(180deg, var(--paper-top) 0%, var(--background) 340px, var(--paper-deep) 100%);
 }
 
+/* 深色：晒图蓝沉到深海——深蓝纵深渐变 + 两团克制的光晕，网格仍是图纸的骨架 */
 .dark .default-background {
   background-image:
-    radial-gradient(120% 90% at 50% 0%, transparent 55%, var(--secondary) 100%),
-    repeating-linear-gradient(
-      0deg,
-      rgb(var(--grid-ink) / 0.033) 0,
-      rgb(var(--grid-ink) / 0.028) 1px,
-      transparent 1px,
-      transparent 12px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgb(var(--grid-ink) / 0.033) 0,
-      rgb(var(--grid-ink) / 0.028) 1px,
-      transparent 1px,
-      transparent 12px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgb(var(--grid-ink) / 0.054) 0,
-      rgb(var(--grid-ink) / 0.05) 1px,
-      transparent 1px,
-      transparent 60px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgb(var(--grid-ink) / 0.054) 0,
-      rgb(var(--grid-ink) / 0.05) 1px,
-      transparent 1px,
-      transparent 60px
-    );
+    radial-gradient(110% 65% at 72% -12%, var(--paper-glow), transparent 60%),
+    radial-gradient(80% 55% at 8% 0%, rgb(var(--grid-ink) / 0.1), transparent 52%),
+    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.03) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.03) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.055) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.055) 0 1px, transparent 1px 60px),
+    linear-gradient(180deg, var(--paper-top) 0%, var(--background) 42%, var(--paper-deep) 100%);
 }
 
-/* 新增配色的浅色模式采用白色纸面，只用主题色绘制网格。 */
-:root:is(.palette-emerald, .palette-violet, .palette-amber):not(.dark) .default-background {
+/* 深色坐标点：60px 粗格交点上的规则小点 + 少数星点，静态不闪烁 */
+.dark .default-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image:
-    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.045) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.045) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(0deg, rgb(var(--grid-ink) / 0.085) 0 1px, transparent 1px 60px),
-    repeating-linear-gradient(90deg, rgb(var(--grid-ink) / 0.085) 0 1px, transparent 1px 60px);
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.7), transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 9%, rgb(var(--grid-ink) / 0.8), transparent 100%),
+    radial-gradient(1px 1px at 34% 42%, rgb(255 255 255 / 0.45), transparent 100%),
+    radial-gradient(1px 1px at 62% 28%, rgb(255 255 255 / 0.55), transparent 100%),
+    radial-gradient(1px 1px at 91% 36%, rgb(255 255 255 / 0.5), transparent 100%),
+    radial-gradient(1px 1px at 47% 74%, rgb(255 255 255 / 0.4), transparent 100%),
+    radial-gradient(1.5px 1.5px at 84% 82%, rgb(255 255 255 / 0.5), transparent 100%),
+    radial-gradient(1px 1px at 24% 88%, rgb(255 255 255 / 0.45), transparent 100%),
+    radial-gradient(circle, rgb(var(--grid-ink) / 0.28) 1px, transparent 1.6px);
+  background-size:
+    720px 720px,
+    960px 960px,
+    640px 640px,
+    840px 840px,
+    1080px 1080px,
+    680px 680px,
+    920px 920px,
+    600px 600px,
+    120px 120px;
+  opacity: 0.65;
 }
 
 @media (max-width: 768px) {

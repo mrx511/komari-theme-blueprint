@@ -10,36 +10,36 @@
 
 /* ===== blueprint 主题 · 白图（light）设计令牌 ===== */
 :root {
-  --background: #f6f8fb;
+  --background: #f7f5ef;
   --foreground: #1d4e89;
-  --card: #f6f8fb;
+  --card: #ffffff;
   --card-foreground: #1d4e89;
-  --popover: #f6f8fb;
+  --popover: #ffffff;
   --popover-foreground: #1d4e89;
   --primary: #1d4e89;
-  --primary-foreground: #f6f8fb;
+  --primary-foreground: #fdfbf5;
   --secondary: #eef2f7;
   --secondary-foreground: #1d4e89;
   --muted: #eef2f7;
-  --muted-foreground: #41608c;
+  --muted-foreground: #2f4f7a;
   --accent: #eef2f7;
   --accent-foreground: #1d4e89;
   --destructive: #c62f2f;
-  --destructive-foreground: #f6f8fb;
+  --destructive-foreground: #fdfbf5;
   --warning: #a86e00;
-  --warning-foreground: #f6f8fb;
+  --warning-foreground: #fdfbf5;
   --success: #157a55;
-  --success-foreground: #f6f8fb;
+  --success-foreground: #fdfbf5;
   --info: #1d4e89;
-  --info-foreground: #f6f8fb;
+  --info-foreground: #fdfbf5;
   --selection: #1d4e89;
   --signal-1: #157a55;
   --signal-2: #2f9e6b;
   --signal-3: #7ba05b;
   --signal-4: #a86e00;
   --signal-5: #c62f2f;
-  --border: rgb(29 78 137 / 0.28);
-  --input: rgb(29 78 137 / 0.28);
+  --border: rgb(29 78 137 / 0.2);
+  --input: rgb(29 78 137 / 0.27);
   --ring: rgb(29 78 137 / 0.55);
   --chart-1: #1d4e89;
   --chart-2: #2f9e6b;
@@ -47,7 +47,25 @@
   --chart-4: #c62f2f;
   --chart-5: #7a6bb5;
   --radius: 0.125rem;
-  --font-sans: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-sans:
+    'JetBrains Mono', ui-monospace, Menlo, Consolas, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace;
+  /* 新版纸面层次：暖白纸 + 柔光，卡片靠分层柔影与内高光浮起，描边退居辅助 */
+  --paper-top: #fdfbf5;
+  --paper-deep: #f1eee4;
+  --paper-glow: rgb(100 160 255 / 0.13);
+  --vermillion: #b83a2e;
+  --accent-2: #2f7fd0;
+  --card-surface: rgb(255 255 255 / 0.9);
+  --card-surface-hover: #ffffff;
+  --card-shadow:
+    0 1px 2px rgb(var(--grid-ink) / 0.05), 0 4px 14px -4px rgb(var(--grid-ink) / 0.1),
+    0 14px 34px -18px rgb(var(--grid-ink) / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --card-shadow-hover:
+    0 2px 4px rgb(var(--grid-ink) / 0.06), 0 10px 24px -8px rgb(var(--grid-ink) / 0.16),
+    0 22px 44px -20px rgb(var(--grid-ink) / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.95);
+  --control-surface: rgb(255 255 255 / 0.72);
+  --selected-bg: rgb(var(--grid-ink) / 0.07);
+  --track: rgb(var(--grid-ink) / 0.13);
   --grid-ink: 29 78 137;
   /* 地球外圈大气层发光：亮色极淡，暗色荧光青蓝 */
   --globe-glow: rgb(100 160 255 / 0.18);
@@ -66,50 +84,83 @@
 
 /* ===== blueprint 主题 · 晒图蓝（dark）设计令牌 ===== */
 .dark {
-  --background: #143d72;
+  --background: #071c3e;
   --foreground: #e9f2ff;
-  --card: #143d72;
+  --card: #0d2c56;
   --card-foreground: #e9f2ff;
-  --popover: #143d72;
+  --popover: #0d2c56;
   --popover-foreground: #e9f2ff;
   --primary: #e9f2ff;
-  --primary-foreground: #143d72;
-  --secondary: #0f3160;
+  --primary-foreground: #071c3e;
+  --secondary: #102f59;
   --secondary-foreground: #e9f2ff;
-  --muted: #0f3160;
-  --muted-foreground: rgb(233 242 255 / 0.66);
-  --accent: #0f3160;
+  --muted: #102f59;
+  --muted-foreground: #c3d6f2;
+  --accent: #102f59;
   --accent-foreground: #e9f2ff;
   --destructive: #ff8f86;
-  --destructive-foreground: #143d72;
+  --destructive-foreground: #071c3e;
   --warning: #ffb000;
-  --warning-foreground: #143d72;
+  --warning-foreground: #071c3e;
   --success: #5fd6a5;
-  --success-foreground: #143d72;
+  --success-foreground: #071c3e;
   --info: #e9f2ff;
-  --info-foreground: #143d72;
+  --info-foreground: #071c3e;
   --selection: #e9f2ff;
   --signal-1: #5fd6a5;
   --signal-2: #8fe0c0;
   --signal-3: #d6e08f;
   --signal-4: #ffb000;
   --signal-5: #ff8f86;
-  --border: rgb(233 242 255 / 0.22);
-  --input: rgb(233 242 255 / 0.22);
-  --ring: rgb(233 242 255 / 0.48);
+  --border: rgb(140 200 255 / 0.18);
+  --input: rgb(140 200 255 / 0.25);
+  --ring: rgb(160 205 255 / 0.55);
   --chart-1: #8fb7f5;
   --chart-2: #5fd6a5;
   --chart-3: #ffb000;
   --chart-4: #ff8f86;
   --chart-5: #b8a8f0;
-  --grid-ink: 233 242 255;
-  --globe-glow: rgb(0 240 255 / 0.45);
+  --grid-ink: 160 205 255;
+  --globe-glow: rgb(0 200 255 / 0.38);
+  /* 深海层次（克制版）：深蓝渐变打底，卡片半透深蓝 + 一线内高光，辉光只在 hover 出现 */
+  --paper-top: #0a2650;
+  --paper-deep: #030d20;
+  --paper-glow: rgb(38 110 200 / 0.34);
+  --vermillion: #ff8f86;
+  --accent-2: #5eb8e8;
+  --card-surface: rgb(10 32 66 / 0.72);
+  --card-surface-hover: rgb(14 42 84 / 0.85);
+  --card-shadow:
+    inset 0 1px 0 rgb(160 215 255 / 0.08), 0 10px 30px -14px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(90 170 255 / 0.04);
+  --card-shadow-hover:
+    inset 0 1px 0 rgb(160 215 255 / 0.13), 0 16px 38px -14px rgb(0 0 0 / 0.7), 0 0 24px -8px rgb(0 200 255 / 0.35);
+  --control-surface: rgb(8 28 60 / 0.66);
+  --selected-bg: rgb(56 140 220 / 0.16);
+  --track: rgb(140 200 255 / 0.16);
   /* 线状图纸地球（line-grid）配色 · 晒图蓝 */
   --globe-rim: rgb(233 242 255 / 0.28);
   --globe-grid: rgb(233 242 255 / 0.18);
   --globe-coast: rgb(233 242 255 / 0.75);
   --globe-point: #e9f2ff;
   --globe-text: #e9f2ff;
+}
+
+/* 字号阶梯整体上调一档（xs 12→13 / sm 14→15 / base 16→17），图纸也要好读 */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5625rem;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 1.9375rem;
+  --text-3xl--line-height: 1.2;
 }
 
 @theme inline {
@@ -188,44 +239,44 @@
 
 /* iOS 15.4-16.3 can run the app but lacks Tailwind v4's modern color stack. */
 html.legacy-webkit {
-  --background: #f6f8fb;
+  --background: #f7f5ef;
   --foreground: #1d4e89;
-  --card: #f6f8fb;
+  --card: #ffffff;
   --card-foreground: #1d4e89;
-  --popover: #f6f8fb;
+  --popover: #ffffff;
   --popover-foreground: #1d4e89;
   --primary: #1d4e89;
-  --primary-foreground: #f6f8fb;
+  --primary-foreground: #fdfbf5;
   --secondary: #eef2f7;
   --secondary-foreground: #1d4e89;
   --muted: #eef2f7;
-  --muted-foreground: #41608c;
+  --muted-foreground: #2f4f7a;
   --accent: #eef2f7;
   --accent-foreground: #1d4e89;
   --destructive: #c62f2f;
-  --destructive-foreground: #f6f8fb;
+  --destructive-foreground: #fdfbf5;
   --border: #c2cfdd;
   --input: #c2cfdd;
   --ring: #7d97b8;
 }
 
 html.legacy-webkit.dark {
-  --background: #143d72;
+  --background: #071c3e;
   --foreground: #e9f2ff;
-  --card: #143d72;
+  --card: #0d2c56;
   --card-foreground: #e9f2ff;
-  --popover: #143d72;
+  --popover: #0d2c56;
   --popover-foreground: #e9f2ff;
   --primary: #e9f2ff;
-  --primary-foreground: #143d72;
-  --secondary: #0f3160;
+  --primary-foreground: #071c3e;
+  --secondary: #102f59;
   --secondary-foreground: #e9f2ff;
-  --muted: #0f3160;
-  --muted-foreground: #a7bcd8;
-  --accent: #0f3160;
+  --muted: #102f59;
+  --muted-foreground: #c3d6f2;
+  --accent: #102f59;
   --accent-foreground: #e9f2ff;
   --destructive: #ff8f86;
-  --destructive-foreground: #143d72;
+  --destructive-foreground: #071c3e;
   --border: #3a5f92;
   --input: #3a5f92;
   --ring: #7ba0d4;
@@ -233,63 +284,102 @@ html.legacy-webkit.dark {
 
 /* 配色与浅色/深色模式独立；默认 blueprint 使用上面的原始设计令牌。 */
 html.palette-emerald {
-  --palette-paper: #ffffff;
+  --palette-paper: #f6f5ee;
   --palette-card: #ffffff;
   --palette-ink: #125239;
   --palette-secondary: #f3faf5;
-  --palette-muted: #355d49;
+  --palette-muted: #274c39;
   --palette-grid-ink: 18 82 57;
   --palette-glow: rgb(43 180 119 / 0.2);
+  --paper-top: #fcfbf4;
+  --paper-deep: #eeece0;
+  --paper-glow: rgb(43 180 119 / 0.12);
+  --accent-2: #1d9e6c;
 }
 
 html.palette-emerald.dark {
-  --palette-paper: #0d2f28;
+  --palette-paper: #0a2822;
   --palette-card: #163c32;
   --palette-ink: #eafff3;
   --palette-secondary: #1c4a3d;
-  --palette-muted: #bfdcc9;
-  --palette-grid-ink: 234 255 243;
+  --palette-muted: #d3ecd9;
+  --palette-grid-ink: 150 240 200;
   --palette-glow: rgb(82 236 168 / 0.38);
+  --paper-top: #0e362d;
+  --paper-deep: #04150f;
+  --paper-glow: rgb(30 130 95 / 0.32);
+  --accent-2: #2dd4bf;
+  --card-surface: rgb(14 46 38 / 0.74);
+  --card-surface-hover: rgb(20 60 50 / 0.86);
+  --control-surface: rgb(10 38 31 / 0.68);
+  --selected-bg: rgb(60 190 140 / 0.15);
+  --track: rgb(150 240 200 / 0.16);
 }
 
 html.palette-violet {
-  --palette-paper: #ffffff;
+  --palette-paper: #f8f5f0;
   --palette-card: #ffffff;
   --palette-ink: #4d3173;
   --palette-secondary: #f8f5fc;
-  --palette-muted: #59466d;
+  --palette-muted: #48375c;
   --palette-grid-ink: 77 49 115;
   --palette-glow: rgb(160 112 220 / 0.19);
+  --paper-top: #fdfbf7;
+  --paper-deep: #f0eae2;
+  --paper-glow: rgb(160 112 220 / 0.12);
+  --accent-2: #8a5fc0;
 }
 
 html.palette-violet.dark {
-  --palette-paper: #241b39;
+  --palette-paper: #1e1631;
   --palette-card: #34284f;
   --palette-ink: #f7efff;
   --palette-secondary: #41335f;
-  --palette-muted: #d3c2e6;
-  --palette-grid-ink: 247 239 255;
+  --palette-muted: #e2d3f2;
+  --palette-grid-ink: 205 175 255;
   --palette-glow: rgb(194 151 255 / 0.35);
+  --paper-top: #2a2044;
+  --paper-deep: #0f0a1e;
+  --paper-glow: rgb(110 80 190 / 0.32);
+  --accent-2: #c4a1ff;
+  --card-surface: rgb(36 26 62 / 0.74);
+  --card-surface-hover: rgb(48 36 80 / 0.86);
+  --control-surface: rgb(30 22 52 / 0.68);
+  --selected-bg: rgb(160 120 240 / 0.16);
+  --track: rgb(205 175 255 / 0.17);
 }
 
 html.palette-amber {
-  --palette-paper: #ffffff;
+  --palette-paper: #faf6ec;
   --palette-card: #ffffff;
   --palette-ink: #683d0c;
   --palette-secondary: #fff9f1;
-  --palette-muted: #654b30;
+  --palette-muted: #543d25;
   --palette-grid-ink: 104 61 12;
   --palette-glow: rgb(232 155 48 / 0.19);
+  --paper-top: #fffdf6;
+  --paper-deep: #f3ecdc;
+  --paper-glow: rgb(232 155 48 / 0.13);
+  --accent-2: #c07f1d;
 }
 
 html.palette-amber.dark {
-  --palette-paper: #302315;
+  --palette-paper: #281c10;
   --palette-card: #46311c;
   --palette-ink: #fff3df;
   --palette-secondary: #563d25;
-  --palette-muted: #ebcfaa;
-  --palette-grid-ink: 255 243 223;
+  --palette-muted: #f5e0bd;
+  --palette-grid-ink: 255 205 140;
   --palette-glow: rgb(255 184 81 / 0.36);
+  --paper-top: #382813;
+  --paper-deep: #140d05;
+  --paper-glow: rgb(180 120 40 / 0.3);
+  --accent-2: #ffc46b;
+  --card-surface: rgb(56 38 18 / 0.74);
+  --card-surface-hover: rgb(72 50 24 / 0.86);
+  --control-surface: rgb(46 32 15 / 0.68);
+  --selected-bg: rgb(240 175 80 / 0.15);
+  --track: rgb(255 205 140 / 0.17);
 }
 
 html:is(.palette-emerald, .palette-violet, .palette-amber) {
@@ -310,8 +400,8 @@ html:is(.palette-emerald, .palette-violet, .palette-amber) {
   --info: var(--palette-ink);
   --info-foreground: var(--palette-paper);
   --selection: var(--palette-ink);
-  --border: rgb(var(--palette-grid-ink) / 0.4);
-  --input: rgb(var(--palette-grid-ink) / 0.4);
+  --border: rgb(var(--palette-grid-ink) / 0.2);
+  --input: rgb(var(--palette-grid-ink) / 0.27);
   --ring: rgb(var(--palette-grid-ink) / 0.55);
   --chart-1: var(--palette-ink);
   --grid-ink: var(--palette-grid-ink);
@@ -324,8 +414,8 @@ html:is(.palette-emerald, .palette-violet, .palette-amber) {
 }
 
 html:is(.palette-emerald, .palette-violet, .palette-amber).dark {
-  --border: rgb(var(--palette-grid-ink) / 0.32);
-  --input: rgb(var(--palette-grid-ink) / 0.32);
+  --border: rgb(var(--palette-grid-ink) / 0.18);
+  --input: rgb(var(--palette-grid-ink) / 0.25);
   --ring: rgb(var(--palette-grid-ink) / 0.48);
   --globe-rim: rgb(var(--palette-grid-ink) / 0.36);
   --globe-grid: rgb(var(--palette-grid-ink) / 0.28);
@@ -428,39 +518,34 @@ html.legacy-webkit [data-slot='card'] {
   }
 }
 
-/* ===== blueprint 纸样卡片（替代毛玻璃 backdrop-filter） ===== */
+/* ===== blueprint 纸卡：暖白纸面上的分层柔影 + 内高光，描边退居辅助 =====
+   hover 只点亮（边线加深、影子抬起），不位移、不放大，避免监控页晃动。 */
 
 .node-card,
 .bg-card,
 [data-slot='card'] {
-  background-color: var(--card) !important;
+  background-color: var(--card-surface) !important;
   border: 1px solid var(--border) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
+  box-shadow: var(--card-shadow) !important;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
 }
 
-.node-card:hover,
-.bg-card:hover,
-[data-slot='card']:hover {
-  background-color: var(--secondary) !important;
+@media (hover: hover) {
+  .node-card:hover,
+  .bg-card:hover,
+  [data-slot='card']:hover {
+    background-color: var(--card-surface-hover) !important;
+    border-color: rgb(var(--grid-ink) / 0.42) !important;
+    box-shadow: var(--card-shadow-hover) !important;
+  }
 }
 
-.dark .node-card,
-.dark .bg-card,
-.dark [data-slot='card'] {
-  background-color: var(--card) !important;
-  border: 1px solid var(--border) !important;
-  box-shadow: none !important;
-}
-
-.dark .node-card:hover,
-.dark .bg-card:hover,
-.dark [data-slot='card']:hover {
-  background-color: var(--secondary) !important;
-}
-
-/* ===== Header ===== */
+/* ===== Header：图纸双线图框下沿 ===== */
 
 header {
   background-color: var(--card) !important;
@@ -469,22 +554,88 @@ header {
   border-bottom: 1px solid var(--border) !important;
 }
 
-/* ===== 顶部统计栏 / 控制条 ===== */
+/* ===== 顶部统计栏 / 控制条：半透纸面，不再整块色块 ===== */
 
 .bg-background {
-  background-color: var(--secondary) !important;
+  background-color: var(--control-surface) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* ===== 小组件背景 ===== */
-
-.bg-slate-500\/5 {
-  background-color: var(--secondary) !important;
+/* 旧的半透底色用法（控制条、工具面板、图表卡）统一落到半透纸面，
+   容器再加一线描边与柔影；按钮 hover 只点亮。 */
+.bg-background\/50,
+.bg-background\/60,
+.bg-background\/80 {
+  background-color: var(--control-surface);
 }
 
-.dark .bg-slate-500\/5 {
-  background-color: var(--secondary) !important;
+div.bg-background\/50,
+div.bg-background\/60 {
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+button.bg-background\/50:hover,
+button.bg-background\/60:hover {
+  background-color: rgb(var(--grid-ink) / 0.09);
+}
+
+/* ===== 小组件底：极淡墨色晕染，替代生硬色块 ===== */
+
+.bg-slate-500\/5 {
+  background-color: rgb(var(--grid-ink) / 0.045) !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--grid-ink) / 0.06);
+}
+
+/* ===== 描边图签选中态：细描边 + 内框 + 一点底晕，替代实心色块 ===== */
+
+.bp-selected,
+[data-slot='tabs-trigger'][data-state='active'],
+[data-slot='tabs-trigger'][data-active] {
+  background-color: var(--selected-bg) !important;
+  color: var(--foreground) !important;
+  border-color: rgb(var(--grid-ink) / 0.65) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--grid-ink) / 0.45),
+    inset 0 -2px 0 var(--vermillion);
+  font-weight: 700;
+}
+
+[data-slot='tabs-trigger'] {
+  border: 1px solid transparent;
+  color: var(--muted-foreground);
+}
+
+/* ===== 编号眉题：朱红只用在编号与短刻度上 ===== */
+
+.bp-eyebrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.bp-eyebrow .bp-eyebrow-no {
+  color: var(--vermillion);
+  letter-spacing: 0.12em;
+}
+
+.bp-eyebrow::after {
+  content: '';
+  width: 18px;
+  border-bottom: 1px solid rgb(var(--grid-ink) / 0.35);
+  transform: translateY(-3px);
+}
+
+/* 大数字：等宽、紧字距，图纸读数感 */
+.bp-figure {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 /* ===== blueprint 主题 · 彻底移除毛玻璃 backdrop-filter ===== */
@@ -497,9 +648,12 @@ header {
 
 /* ===== Header 例外：恢复半透明毛玻璃（桌面 + 移动；-webkit- 兼容 iOS） ===== */
 .glass-header {
-  background-color: color-mix(in srgb, var(--card) 20%, transparent) !important;
+  background-color: color-mix(in srgb, var(--paper-top) 74%, transparent) !important;
   backdrop-filter: blur(16px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  box-shadow:
+    inset 0 -1px 0 rgb(var(--grid-ink) / 0.3),
+    inset 0 -5px 0 -4px rgb(var(--grid-ink) / 0.14);
 }
 
 /* 线状地球标签 hover 联动高亮（纯视觉） */
@@ -525,7 +679,7 @@ header {
 }
 
 html.legacy-webkit .glass-header {
-  background-color: color-mix(in srgb, var(--card) 88%, white) !important;
+  background-color: var(--paper-top) !important;
 }
 
 /* 键盘焦点可见环（无障碍） */

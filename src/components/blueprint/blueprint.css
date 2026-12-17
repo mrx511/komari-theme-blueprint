@@ -1,38 +1,26 @@
 /* src/components/blueprint/blueprint.css — 蓝图视图设计令牌与基础样式 */
+/* 图纸直接吃全局令牌：四套配色与明暗自动跟随，不再写死蓝图蓝 */
 .bp-root {
-  /* 白图(默认,light 主题) */
-  --bp-paper: #f6f8fb;
-  --bp-paper-deep: #eef2f7;
-  --bp-ink: #1d4e89;
-  --bp-faint: rgba(29, 78, 137, 0.55);
-  --bp-ghost: rgba(29, 78, 137, 0.28);
-  --bp-grid: rgba(29, 78, 137, 0.033);
-  --bp-grid-major: rgba(29, 78, 137, 0.06);
-  --bp-warn: #a86e00;
-  --bp-alert: #c62f2f;
-  --bp-frame: var(--bp-ink);
-  background-color: var(--bp-paper);
+  --bp-paper: var(--card);
+  --bp-paper-deep: var(--secondary);
+  --bp-ink: var(--foreground);
+  --bp-faint: var(--muted-foreground);
+  --bp-ghost: rgb(var(--grid-ink) / 0.24);
+  --bp-grid: rgb(var(--grid-ink) / 0.026);
+  --bp-grid-major: rgb(var(--grid-ink) / 0.052);
+  --bp-warn: var(--warning);
+  --bp-alert: var(--vermillion);
+  --bp-frame: rgb(var(--grid-ink) / 0.72);
+  background-color: var(--card-surface);
   background-image:
-    radial-gradient(120% 90% at 50% 0%, transparent 55%, var(--bp-paper-deep) 100%),
-    repeating-linear-gradient(0deg, var(--bp-grid) 0, var(--bp-grid) 1px, transparent 1px, transparent 12px),
-    repeating-linear-gradient(90deg, var(--bp-grid) 0, var(--bp-grid) 1px, transparent 1px, transparent 12px),
-    repeating-linear-gradient(
-      0deg,
-      var(--bp-grid-major) 0,
-      var(--bp-grid-major) 1px,
-      transparent 1px,
-      transparent 60px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      var(--bp-grid-major) 0,
-      var(--bp-grid-major) 1px,
-      transparent 1px,
-      transparent 60px
-    );
+    radial-gradient(120% 70% at 50% -10%, var(--paper-glow), transparent 58%),
+    repeating-linear-gradient(0deg, var(--bp-grid) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, var(--bp-grid) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(0deg, var(--bp-grid-major) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, var(--bp-grid-major) 0 1px, transparent 1px 60px);
   color: var(--bp-ink);
-  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  font-size: 13px;
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, 'PingFang SC', 'Microsoft YaHei', monospace;
+  font-size: 14px;
   line-height: 1.55;
   border: 1.5px solid var(--bp-frame);
   outline: 2.5px solid var(--bp-frame);
@@ -40,24 +28,17 @@
   margin: 9px;
   padding: 26px 28px 22px;
   position: relative;
+  box-shadow: var(--card-shadow);
 }
 .dark .bp-root {
-  /* 晒图蓝(dark 主题) */
-  --bp-paper: #143d72;
-  --bp-paper-deep: #0f3160;
-  --bp-ink: #e9f2ff;
-  --bp-faint: rgba(233, 242, 255, 0.48);
-  --bp-ghost: rgba(233, 242, 255, 0.22);
-  --bp-grid: rgba(233, 242, 255, 0.033);
-  --bp-grid-major: rgba(233, 242, 255, 0.054);
-  --bp-warn: #ffb000;
-  --bp-alert: #ff8f86;
+  --bp-ghost: rgb(var(--grid-ink) / 0.22);
+  --bp-frame: rgb(var(--grid-ink) / 0.62);
 }
 
 /* ---- 图框网格参考字母 ---- */
 .bp-root .bp-ref {
   position: absolute;
-  font-size: 9px;
+  font-size: 10px;
   color: var(--bp-faint);
   letter-spacing: 0.1em;
 }
@@ -88,21 +69,21 @@
   text-transform: uppercase;
 }
 .bp-root h1 {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: 0.14em;
   margin: 0;
   line-height: 1.2;
 }
 .bp-root h2 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.16em;
   margin: 0;
 }
 .bp-root .bp-sub {
   color: var(--bp-faint);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
@@ -112,12 +93,14 @@
 
 /* ---- 头部 ---- */
 .bp-root header {
+  /* 图纸内的标题区不是站点顶栏，别吃全局 header 的纸卡底 */
+  background-color: transparent !important;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
   flex-wrap: wrap;
-  border-bottom: 1.5px solid var(--bp-frame);
+  border-bottom: 1.5px solid var(--bp-frame) !important;
   padding-bottom: 14px;
 }
 .bp-root .bp-head-l .bp-sub {
@@ -125,7 +108,7 @@
 }
 .bp-root .bp-head-r {
   text-align: right;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--bp-faint);
   letter-spacing: 0.06em;
 }
@@ -174,7 +157,7 @@
   display: inline-block;
   border: 1.5px solid var(--bp-alert);
   color: var(--bp-alert);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   padding: 1px 7px;
@@ -202,8 +185,9 @@
 }
 .bp-root .bp-sect .bp-no {
   font-family: Oswald;
-  font-size: 12px;
-  color: var(--bp-faint);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vermillion);
   letter-spacing: 0.2em;
 }
 .bp-root .bp-sect .bp-rule {
@@ -218,13 +202,13 @@
 .bp-root table.bp-sched {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 13px;
   min-width: 760px;
 }
 .bp-root table.bp-sched th {
   font-family: Oswald;
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--bp-faint);
@@ -235,7 +219,7 @@
 }
 /* 设备表斑马纹（隔行淡底色，图纸表格观感） */
 .bp-root table.bp-sched tbody tr:nth-child(even) td {
-  background: color-mix(in srgb, var(--bp-ghost) 35%, transparent);
+  background: rgb(var(--grid-ink) / 0.035);
 }
 
 .bp-root table.bp-sched td {
@@ -262,20 +246,20 @@
   cursor: pointer;
 }
 .bp-root table.bp-sched tbody tr.bp-link:hover td {
-  background: rgba(29, 78, 137, 0.06);
+  background: rgb(var(--grid-ink) / 0.06);
 }
 .bp-root table.bp-sched tbody tr.bp-focus td {
-  background: rgba(29, 78, 137, 0.12);
+  background: rgb(var(--grid-ink) / 0.12);
 }
 .dark .bp-root table.bp-sched tbody tr.bp-link:hover td {
-  background: rgba(233, 242, 255, 0.06);
+  background: rgb(var(--grid-ink) / 0.08);
 }
 .dark .bp-root table.bp-sched tbody tr.bp-focus td {
-  background: rgba(233, 242, 255, 0.12);
+  background: rgb(var(--grid-ink) / 0.15);
 }
 .bp-root table.bp-sched tr.bp-gsec td {
   font-family: Oswald, sans-serif;
-  font-size: 10.5px;
+  font-size: 11.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--bp-faint);
@@ -286,6 +270,10 @@
 /* ---- 节点明细图(手风琴) ---- */
 .bp-root .bp-detail {
   border: 1.5px solid var(--bp-frame);
+  box-shadow: var(--card-shadow);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
   padding: 0;
   margin-top: 16px;
   position: relative;
@@ -311,16 +299,16 @@
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   flex: none;
 }
 .bp-root .bp-detail .bp-dhead h2 {
-  font-size: 14px;
+  font-size: 15px;
 }
 .bp-root .bp-detail .bp-dhead .bp-meta {
   margin-left: auto;
   color: var(--bp-faint);
-  font-size: 10.5px;
+  font-size: 11.5px;
   letter-spacing: 0.1em;
 }
 .bp-root .bp-detail .bp-dhead .bp-stamp {
@@ -363,7 +351,7 @@
   gap: 0;
   margin-top: 12px;
   border: 1px solid var(--bp-ghost);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--bp-faint);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -406,7 +394,7 @@
 }
 .bp-root .bp-ctitle {
   font-family: Oswald;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--bp-faint);
@@ -423,7 +411,7 @@
 .bp-root .bp-nplate {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 12px;
 }
 .bp-root .bp-nplate td {
   border: 1px solid var(--bp-ghost);
@@ -433,7 +421,7 @@
   color: var(--bp-faint);
   width: 5.5em;
   font-family: Oswald, sans-serif;
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -444,7 +432,7 @@
   gap: 5px 20px;
   border: 1px solid var(--bp-ghost);
   padding: 6px 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--bp-faint);
 }
 .bp-root .bp-params b {
@@ -460,7 +448,7 @@
   gap: 14px;
   color: var(--bp-faint);
   letter-spacing: 0.14em;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 /* ---- 页脚:修订记录 + 标题栏 ---- */
@@ -474,14 +462,14 @@
 .bp-root .bp-tblock {
   width: 100%;
   border-collapse: collapse;
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 .bp-root .bp-rev caption,
 .bp-root .bp-tblock caption {
   caption-side: top;
   text-align: left;
   font-family: Oswald;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--bp-faint);
@@ -499,7 +487,7 @@
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 9.5px;
+  font-size: 10.5px;
 }
 .bp-root .bp-tblock {
   border: 1.5px solid var(--bp-ink);
@@ -511,7 +499,7 @@
 }
 .bp-root .bp-tblock td.bp-k {
   color: var(--bp-faint);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   width: 34%;
@@ -525,7 +513,7 @@
 .bp-root footer .bp-fine {
   margin-top: 14px;
   color: var(--bp-faint);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   display: flex;
   justify-content: space-between;
@@ -536,7 +524,7 @@
 /* ---- 响应式 ---- */
 @media (max-width: 720px) {
   .bp-root {
-    font-size: 12.5px;
+    font-size: 13.5px;
     padding: 18px 14px 16px;
     margin: 7px;
     outline-offset: 4px;
@@ -545,7 +533,7 @@
     display: none;
   }
   .bp-root h1 {
-    font-size: 19px;
+    font-size: 20px;
   }
   .bp-root header {
     align-items: flex-start;
@@ -555,5 +543,11 @@
   }
   .bp-root .bp-foot {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: hover) {
+  .bp-root .bp-detail:hover {
+    box-shadow: var(--card-shadow-hover);
   }
 }

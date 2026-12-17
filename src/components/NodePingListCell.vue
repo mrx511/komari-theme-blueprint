@@ -33,7 +33,7 @@ const {
   >
     <div class="group/panel relative items-center gap-1 opacity-80 hover:opacity-100">
       <div
-        class="grid h-1 cursor-auto items-end gap-[1px] transition-all hover:h-2.5"
+        class="grid h-1.5 cursor-auto items-end gap-[1px]"
         :style="{ gridTemplateColumns: `repeat(${latencyRenderBars.length}, minmax(0, 1fr))` }"
       >
         <span
@@ -43,13 +43,13 @@ const {
           :aria-label="bar.tooltip"
           class="h-full w-full"
         >
-          <span class="block h-full w-full rounded-[1px] transition-all group-hover:opacity-50 hover:scale-y-160 hover:opacity-100" :class="bar.className" />
+          <span class="block h-full w-full rounded-[1px] transition-opacity group-hover:opacity-50 hover:opacity-100" :class="bar.className" />
         </span>
       </div>
     </div>
     <div class="group/panel relative items-center gap-1 opacity-80 hover:opacity-100">
       <div
-        class="grid h-1 cursor-auto items-end gap-[1px] transition-all hover:h-2.5"
+        class="grid h-1.5 cursor-auto items-end gap-[1px]"
         :style="{ gridTemplateColumns: `repeat(${lossRenderBars.length}, minmax(0, 1fr))` }"
       >
         <span
@@ -59,7 +59,7 @@ const {
           :aria-label="bar.tooltip"
           class="h-full w-full"
         >
-          <span class="block h-full w-full rounded-[1px] transition-all group-hover:opacity-50 hover:scale-y-160 hover:opacity-100" :class="bar.className" />
+          <span class="block h-full w-full rounded-[1px] transition-opacity group-hover:opacity-50 hover:opacity-100" :class="bar.className" />
         </span>
       </div>
     </div>

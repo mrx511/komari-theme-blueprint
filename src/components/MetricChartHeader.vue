@@ -36,7 +36,7 @@ const toneClass = computed(() => ({
         <div class="truncate text-sm font-semibold sm:text-base">
           {{ title }}
         </div>
-        <div v-if="subtitle" class="truncate text-[10px] leading-4 text-muted-foreground" :title="subtitle">
+        <div v-if="subtitle" class="truncate text-[11px] leading-4 text-muted-foreground" :title="subtitle">
           {{ subtitle }}
         </div>
       </div>

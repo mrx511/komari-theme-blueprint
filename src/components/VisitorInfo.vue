@@ -302,7 +302,7 @@ function formatDate(): string {
       class="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 w-[440px] max-w-[calc(100vw-1.5rem)] md:bottom-4
              bg-white/55 dark:bg-black/50 backdrop-blur-md
              border border-white/40 dark:border-white/10
-             shadow-lg text-[12px] md:text-[13px] select-none transition-all duration-300"
+             shadow-lg text-[13px] md:text-[14px] select-none transition-all duration-300"
       :class="detailOpen ? 'rounded-2xl px-4 py-3' : 'rounded-full px-3 py-1.5 md:px-4'"
       role="button"
       :tabindex="detailOpen ? -1 : 0"
@@ -358,7 +358,7 @@ function formatDate(): string {
           </div>
         </div>
         <div class="flex items-center justify-between gap-3 border-t border-black/6 pt-2 dark:border-white/10">
-          <span class="truncate text-[11px] text-muted-foreground">{{ visitorStatusText }}</span>
+          <span class="truncate text-[12px] text-muted-foreground">{{ visitorStatusText }}</span>
           <button
             type="button"
             class="inline-flex size-5 shrink-0 items-center justify-center rounded-full

@@ -293,13 +293,13 @@ function hasRegion(region: string | null | undefined): boolean {
     <template #default>
       <div class="flex flex-col relative" :class="nodeCardContentClass">
         <!-- 在线天数固定展示，价格独立展示，避免不同主机卡片高度不一致 -->
-        <div class="relative z-20 flex items-center gap-1.5 -mt-1 h-[19px] overflow-hidden">
-          <span class="shrink-0 text-[11px] px-2 py-0.5 rounded-full bg-slate-500/10 text-muted-foreground leading-tight">
+        <div class="relative z-20 flex items-center gap-1.5 -mt-1 h-[22px] overflow-hidden">
+          <span class="shrink-0 text-[12px] px-2 py-0.5 rounded-sm border border-border bg-[var(--selected-bg)] text-muted-foreground leading-tight">
             {{ uptimeDaysText }}
           </span>
           <span
             v-if="priceText"
-            class="min-w-0 truncate text-[11px] px-2 py-0.5 rounded-full bg-slate-500/10 text-muted-foreground leading-tight"
+            class="min-w-0 truncate text-[12px] px-2 py-0.5 rounded-sm border border-border bg-[var(--selected-bg)] text-muted-foreground leading-tight"
           >
             {{ priceText }}
           </span>
@@ -328,7 +328,7 @@ function hasRegion(region: string | null | undefined): boolean {
               <ProgressThin :percentage="memPercentage" :status="memStatus" :height="4" />
             </div>
 
-            <div class="col-span-2 text-[11px] text-muted-foreground truncate">
+            <div class="col-span-2 text-[12px] text-muted-foreground truncate">
               {{ formatBytes(props.node.ram ?? 0) }} / {{ formatBytes(props.node.mem_total ?? 0) }}
             </div>
           </div>
@@ -344,7 +344,7 @@ function hasRegion(region: string | null | undefined): boolean {
               </span>
             </div>
             <ProgressThin :percentage="trafficUsedPercentage" :status="trafficStatus" :height="4" />
-            <div class="text-[11px] truncate" :class="trafficUsedPercentage >= 95 ? 'text-destructive' : 'text-muted-foreground'">
+            <div class="text-[12px] truncate" :class="trafficUsedPercentage >= 95 ? 'text-destructive' : 'text-muted-foreground'">
               {{ formatBytes(trafficUsed) }}
               <template v-if="hasTrafficLimit(props.node)">
                 / {{ formatBytes(props.node.traffic_limit) }}
@@ -367,7 +367,7 @@ function hasRegion(region: string | null | undefined): boolean {
               <span class="tabular-nums font-medium">{{ (props.node.cpu ?? 0).toFixed(1) }}%</span>
             </div>
             <ProgressThin :percentage="props.node.cpu ?? 0" :status="cpuStatus" :height="4" />
-            <div class="text-[11px] text-muted-foreground truncate">
+            <div class="text-[12px] text-muted-foreground truncate">
               {{ (props.node.load ?? 0).toFixed(2) }}, {{ (props.node.load5 ?? 0).toFixed(2) }}, {{ (props.node.load15 ?? 0).toFixed(2) }}
             </div>
           </div>
@@ -382,7 +382,7 @@ function hasRegion(region: string | null | undefined): boolean {
               <span class="tabular-nums font-medium">{{ memPercentage.toFixed(1) }}%</span>
             </div>
             <ProgressThin :percentage="memPercentage" :status="memStatus" :height="4" />
-            <div class="text-[11px] text-muted-foreground truncate">
+            <div class="text-[12px] text-muted-foreground truncate">
               {{ formatBytes(props.node.ram ?? 0) }} / {{ formatBytes(props.node.mem_total ?? 0) }}
             </div>
           </div>
@@ -397,7 +397,7 @@ function hasRegion(region: string | null | undefined): boolean {
               <span class="tabular-nums font-medium">{{ diskPercentage.toFixed(1) }}%</span>
             </div>
             <ProgressThin :percentage="diskPercentage" :status="diskStatus" :height="4" />
-            <div class="text-[11px] text-muted-foreground truncate">
+            <div class="text-[12px] text-muted-foreground truncate">
               {{ formatBytes(props.node.disk ?? 0) }} / {{ formatBytes(props.node.disk_total ?? 0) }}
             </div>
           </div>
@@ -414,7 +414,7 @@ function hasRegion(region: string | null | undefined): boolean {
               </span>
             </div>
             <ProgressThin :percentage="trafficUsedPercentage" :status="trafficStatus" :height="4" />
-            <div class="text-[11px] truncate" :class="trafficUsedPercentage >= 95 ? 'text-destructive' : 'text-muted-foreground'">
+            <div class="text-[12px] truncate" :class="trafficUsedPercentage >= 95 ? 'text-destructive' : 'text-muted-foreground'">
               {{ formatBytes(trafficUsed) }}
               <template v-if="hasTrafficLimit(props.node)">
                 / {{ formatBytes(props.node.traffic_limit) }}
@@ -430,11 +430,11 @@ function hasRegion(region: string | null | undefined): boolean {
         <div class="grid gap-1.5" :class="nodeCardMetricGridClass">
           <!-- 实时网速 -->
           <div class="flex flex-col gap-0.5 rounded-lg bg-slate-500/5 min-w-0 overflow-hidden" :class="nodeCardMetricBoxClass">
-            <div class="text-[11px] text-success flex items-center gap-1">
+            <div class="text-[12px] text-success flex items-center gap-1">
               <Icon icon="tabler:chevron-up" width="11" height="11" />
               <span class="truncate min-w-0 overflow-hidden">{{ formatBytesPerSecond(props.node.net_out ?? 0) }}</span>
             </div>
-            <div class="text-[11px] text-blue-600 flex items-center gap-1">
+            <div class="text-[12px] text-blue-600 flex items-center gap-1">
               <Icon icon="tabler:chevron-down" width="11" height="11" />
               <span class="truncate min-w-0 overflow-hidden">{{ formatBytesPerSecond(props.node.net_in ?? 0) }}</span>
             </div>
@@ -442,11 +442,11 @@ function hasRegion(region: string | null | undefined): boolean {
 
           <!-- 总流量 -->
           <div class="flex flex-col gap-0.5 rounded-lg bg-slate-500/5 min-w-0 overflow-hidden" :class="nodeCardMetricBoxClass">
-            <div class="text-[11px] text-muted-foreground flex items-center gap-1">
+            <div class="text-[12px] text-muted-foreground flex items-center gap-1">
               <Icon icon="tabler:upload" width="11" height="11" />
               <span class="truncate min-w-0 overflow-hidden">{{ formatBytes(props.node.net_total_up ?? 0) }}</span>
             </div>
-            <div class="text-[11px] text-muted-foreground flex items-center gap-1">
+            <div class="text-[12px] text-muted-foreground flex items-center gap-1">
               <Icon icon="tabler:download" width="11" height="11" />
               <span class="truncate min-w-0 overflow-hidden">{{ formatBytes(props.node.net_total_down ?? 0) }}</span>
             </div>
@@ -457,7 +457,7 @@ function hasRegion(region: string | null | undefined): boolean {
             <template v-if="remainingInfoTags.length">
               <div
                 v-for="(item, i) in remainingInfoTags" :key="i"
-                class="text-[11px] flex items-center gap-0.5"
+                class="text-[12px] flex items-center gap-0.5"
                 :class="item.className ?? 'text-muted-foreground'"
               >
                 <Icon :icon="item.icon" width="11" height="11" class="shrink-0" />
@@ -470,10 +470,10 @@ function hasRegion(region: string | null | undefined): boolean {
               </div>
             </template>
             <template v-else>
-              <div class="text-[11px] text-muted-foreground truncate">
+              <div class="text-[12px] text-muted-foreground truncate">
                 {{ (props.node.load ?? 0).toFixed(2) }}
               </div>
-              <div class="text-[11px] text-muted-foreground truncate">
+              <div class="text-[12px] text-muted-foreground truncate">
                 {{ (props.node.load5 ?? 0).toFixed(2) }} / {{ (props.node.load15 ?? 0).toFixed(2) }}
               </div>
             </template>
@@ -482,7 +482,7 @@ function hasRegion(region: string | null | undefined): boolean {
 
         <!-- 每项 Ping 任务左右并列显示延迟与丢包 -->
         <div v-if="taskLatencyItems.length" class="flex flex-col gap-1.5 rounded-lg bg-slate-500/5 p-2">
-          <span v-if="!props.node.online" class="text-[10px] font-medium text-destructive" :title="lastReportLabel">
+          <span v-if="!props.node.online" class="text-[11px] font-medium text-destructive" :title="lastReportLabel">
             离线 · {{ lastReportLabel }}
           </span>
           <button
@@ -495,10 +495,10 @@ function hasRegion(region: string | null | undefined): boolean {
             :aria-label="`${props.node.name} ${task.name}最近延迟 ${task.display}，近1小时丢包 ${task.lossDisplay}`"
             @click.stop="emit('pingClick')"
           >
-            <span class="min-w-0 truncate text-[11px] font-medium leading-none">{{ task.name }}</span>
+            <span class="min-w-0 truncate text-[12px] font-medium leading-none">{{ task.name }}</span>
             <span class="grid w-full grid-cols-2 gap-1.5">
               <span class="flex min-w-0 flex-col gap-1 rounded-md bg-slate-500/5 p-1.5">
-                <span class="flex min-w-0 items-center justify-between gap-1 text-[10px] leading-none">
+                <span class="flex min-w-0 items-center justify-between gap-1 text-[11px] leading-none">
                   <span class="text-muted-foreground">最近延迟</span>
                   <span class="truncate tabular-nums font-semibold" :class="task.status === 'loss' || task.status === 'offline' ? 'text-destructive' : task.status === 'no-data' ? 'text-muted-foreground' : 'text-success'">{{ task.display }}</span>
                 </span>
@@ -507,7 +507,7 @@ function hasRegion(region: string | null | undefined): boolean {
                 </span>
               </span>
               <span class="flex min-w-0 flex-col gap-1 rounded-md bg-slate-500/5 p-1.5">
-                <span class="flex min-w-0 items-center justify-between gap-1 text-[10px] leading-none">
+                <span class="flex min-w-0 items-center justify-between gap-1 text-[11px] leading-none">
                   <span class="text-muted-foreground">1小时丢包</span>
                   <span class="truncate tabular-nums font-semibold" :class="task.lossDisplay === '—' ? 'text-muted-foreground' : 'text-warning'">{{ task.lossDisplay }}</span>
                 </span>
@@ -524,7 +524,7 @@ function hasRegion(region: string | null | undefined): boolean {
           <Badge
             v-for="(tag, i) in customTags" :key="i"
             variant="outline"
-            class="!text-[11px] rounded-full text-muted-foreground border-muted-foreground/15 px-2 py-0"
+            class="!text-[12px] rounded-full text-muted-foreground border-muted-foreground/15 px-2 py-0"
           >
             {{ tag }}
           </Badge>
@@ -538,7 +538,7 @@ function hasRegion(region: string | null | undefined): boolean {
           <div class="text-sm font-semibold text-destructive">
             离线
           </div>
-          <div class="text-[11px] text-muted-foreground mt-1">
+          <div class="text-[12px] text-muted-foreground mt-1">
             {{ lastReportLabel }}
           </div>
         </div>

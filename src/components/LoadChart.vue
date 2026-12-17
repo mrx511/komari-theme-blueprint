@@ -1619,7 +1619,7 @@ onMounted(() => {
             应用
           </Button>
         </div>
-        <div v-if="customRangeError" class="text-[11px] text-[var(--status-load)]">
+        <div v-if="customRangeError" class="text-[12px] text-[var(--status-load)]">
           {{ customRangeError }}
         </div>
       </div>

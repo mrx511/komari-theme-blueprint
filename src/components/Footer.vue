@@ -25,7 +25,7 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
 
 <template>
   <footer class="w-full max-w-[1280px] mx-auto p-4">
-    <div class="flex w-full flex-row justify-between gap-4 text-xs text-muted-foreground">
+    <div class="flex w-full flex-row justify-between gap-4 border-t border-border pt-3 text-xs text-muted-foreground">
       <div class="flex gap-1 items-center">
         Powered by
         <DataTooltip
@@ -42,7 +42,7 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
         </DataTooltip>
       </div>
       <div class="flex flex-wrap gap-1 items-center justify-end text-right">
-        Theme by
+        Blueprint · 工程图纸 by
         <DataTooltip
           as="span"
           placement="top"
@@ -52,7 +52,7 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
             href="https://github.com/mrx511/komari-theme-blueprint" target="_blank" rel="noopener noreferrer"
             class="transition-opacity hover:opacity-80"
           >
-            <span class="font-medium text-foreground">Blueprint Plus</span>
+            <span class="font-semibold text-foreground">mrx511</span>
           </a>
         </DataTooltip>
       </div>

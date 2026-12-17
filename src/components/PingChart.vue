@@ -897,10 +897,10 @@ onBeforeUnmount(() => {
             应用
           </Button>
         </div>
-        <div v-if="customRangeError" class="text-[11px] text-[var(--status-load)]">
+        <div v-if="customRangeError" class="text-[12px] text-[var(--status-load)]">
           {{ customRangeError }}
         </div>
-        <div v-else-if="legacyCustomRangeFallback" class="text-[11px] text-muted-foreground">
+        <div v-else-if="legacyCustomRangeFallback" class="text-[12px] text-muted-foreground">
           旧接口按可用保留时长回溯，再裁剪到所选区间
         </div>
       </div>
@@ -1071,7 +1071,7 @@ onBeforeUnmount(() => {
             <div v-if="reportHover" class="mt-2 text-xs tabular-nums" role="status">
               {{ reportHoverText }}
             </div>
-            <div class="mt-1 flex justify-between text-[10px] text-muted-foreground">
+            <div class="mt-1 flex justify-between text-[11px] text-muted-foreground">
               <span>{{ formatReportTime(reportWindow.start) }}</span>
               <span>{{ formatReportTime(reportWindow.end) }}</span>
             </div>
@@ -1083,7 +1083,7 @@ onBeforeUnmount(() => {
             <div v-else class="mt-2 text-muted-foreground">
               已覆盖的状态记录中未发现持续上报空档。
             </div>
-            <div class="mt-1 text-[10px] text-muted-foreground">
+            <div class="mt-1 text-[11px] text-muted-foreground">
               红色为最后记录至恢复记录之间的可能中断范围，灰色为历史未覆盖；聚合采样无法确定精确掉线时刻。移动鼠标或点按时间轴查看时间。
             </div>
           </template>

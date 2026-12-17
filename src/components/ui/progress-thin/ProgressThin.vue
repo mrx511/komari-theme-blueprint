@@ -18,8 +18,9 @@ const props = withDefaults(defineProps<Props>(), {
 
 const clamped = computed(() => Math.max(0, Math.min(100, Number(props.percentage) || 0)))
 
+/* 极细进度线：容器留出端点刻度的高度，线本身恒定 2px，不随 height 变粗 */
 const heightStyle = computed(() => ({
-  height: typeof props.height === 'number' ? `${props.height}px` : props.height,
+  height: typeof props.height === 'number' ? `${Math.max(props.height, 7)}px` : props.height,
 }))
 
 const statusClass = computed(() => {
@@ -34,14 +35,18 @@ const statusClass = computed(() => {
 </script>
 
 <template>
-  <div
-    :class="cn('relative w-full overflow-hidden rounded-full bg-muted', props.class)"
-    :style="heightStyle"
-  >
+  <div :class="cn('relative w-full', props.class)" :style="heightStyle">
+    <div class="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 bg-[var(--track)]" />
     <div
-      class="h-full rounded-full transition-[width] duration-300 ease-out"
+      class="absolute left-0 top-1/2 h-[2px] -translate-y-1/2 transition-[width] duration-300 ease-out"
       :class="statusClass"
       :style="{ width: `${clamped}%` }"
-    />
+    >
+      <span
+        v-if="clamped > 0"
+        class="absolute right-0 top-1/2 h-[7px] w-[2px] -translate-y-1/2"
+        :class="statusClass"
+      />
+    </div>
   </div>
 </template>

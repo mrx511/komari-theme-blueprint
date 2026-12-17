@@ -518,7 +518,7 @@ async function copyText(value: string): Promise<void> {
         <div v-if="customTags.length" class="flex flex-wrap gap-1">
           <Badge
             v-for="(tag, i) in customTags" :key="i" variant="outline"
-            class="!text-[11px] rounded text-muted-foreground border-muted-foreground/15 px-1.5 py-0"
+            class="!text-[12px] rounded text-muted-foreground border-muted-foreground/15 px-1.5 py-0"
           >
             {{ tag }}
           </Badge>
@@ -599,19 +599,22 @@ async function copyText(value: string): Promise<void> {
       <!-- 价格指标卡片（平铺 grid） -->
       <div v-if="!appStore.nodeDetailSectionTabsEnabled || activeDetailSection === 'overview'" class="px-4 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
         <CardX
-          v-for="item in metricCards" :key="item.key" hoverable size="small"
+          v-for="(item, index) in metricCards" :key="item.key" hoverable size="small"
           class="group h-full bg-card border-border hover:bg-secondary transition-all rounded-xl"
           content-class="h-full !p-3"
         >
           <div :title="item.tooltip" class="flex h-full min-h-10 md:min-h-18 flex-col justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-medium tracking-wider text-muted-foreground">{{ item.label }}</span>
-              <Icon :icon="item.icon" :width="20" :height="20" class="text-muted-foreground/25 transition-colors group-hover:text-muted-foreground" />
+              <span class="flex min-w-0 items-baseline gap-1.5">
+                <span class="shrink-0 text-[11px] font-bold tracking-[0.12em] text-[var(--vermillion)]">{{ String(index + 1).padStart(2, '0') }}</span>
+                <span class="truncate text-xs font-semibold tracking-[0.14em] text-muted-foreground">{{ item.label }}</span>
+              </span>
+              <Icon :icon="item.icon" :width="20" :height="20" class="text-muted-foreground/60 transition-colors group-hover:text-muted-foreground" />
             </div>
             <div class="min-w-0 space-y-1">
               <div class="flex min-w-0 items-baseline gap-1 truncate font-semibold leading-none" :class="item.valueClass">
-                <span class="truncate text-base sm:text-2xl">{{ item.value }}</span>
-                <span v-if="item.unit" class="shrink-0 text-[11px] font-medium text-muted-foreground sm:text-xs">{{ item.unit }}</span>
+                <span class="bp-figure truncate text-lg sm:text-2xl">{{ item.value }}</span>
+                <span v-if="item.unit" class="shrink-0 text-[12px] font-medium text-muted-foreground sm:text-xs">{{ item.unit }}</span>
               </div>
             </div>
           </div>
@@ -636,7 +639,7 @@ async function copyText(value: string): Promise<void> {
                   :href="cpuBenchmarkUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-slate-500/8 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-slate-500/12 hover:text-foreground"
+                  class="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-slate-500/8 px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:bg-slate-500/12 hover:text-foreground"
                   title="在 PassMark 查看该 CPU 的公开 CPU Mark 跑分与排行"
                 >
                   <Icon icon="tabler:chart-bar" :width="13" :height="13" />
@@ -651,14 +654,14 @@ async function copyText(value: string): Promise<void> {
                 :title="`参考公开天梯与型号代际的本地近似分级，不代表当前 ${data.cpu_cores} vCPU 的实测性能。${cpuBenchmarkRating.description}`"
               >
                 <span class="shrink-0 text-xs font-bold" :class="cpuBenchmarkTierTextClass">{{ cpuBenchmarkRating.tier }}</span>
-                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-500/10">
+                <div class="h-[2px] flex-1 bg-[var(--track)]">
                   <div
-                    class="h-full rounded-full transition-all duration-700"
+                    class="h-full transition-all duration-700"
                     :class="cpuBenchmarkTierBarClass"
                     :style="{ width: `${cpuBenchmarkTierPercent}%` }"
                   />
                 </div>
-                <span class="shrink-0 text-[11px] text-muted-foreground">{{ cpuBenchmarkRating.label }}</span>
+                <span class="shrink-0 text-[12px] text-muted-foreground">{{ cpuBenchmarkRating.label }}</span>
               </div>
             </div>
 
@@ -754,17 +757,17 @@ async function copyText(value: string): Promise<void> {
                   <span class="text-xs sm:text-sm">总流量</span>
                   <Badge
                     v-for="proto in ipSupport" :key="proto" variant="outline"
-                    class="!text-[10px] rounded text-emerald-600 border-emerald-600/25 px-1 py-0 leading-none"
+                    class="!text-[11px] rounded text-emerald-600 border-emerald-600/25 px-1 py-0 leading-none"
                   >
                     {{ proto }}
                   </Badge>
                   <div class="flex-1" />
-                  <span class="hidden sm:block text-[11px] font-medium text-foreground/70">
+                  <span class="hidden sm:block text-[12px] font-medium text-muted-foreground">
                     {{ formatBytes(data?.net_total_up ?? 0) }} / {{ formatBytes(data?.net_total_down ?? 0) }}
                   </span>
                 </div>
                 <span class="text-xs sm:text-sm break-all">{{ trafficUsageText }}</span>
-                <span v-if="hasPeak" class="text-[10px] text-muted-foreground/80 flex items-center gap-2 leading-none">
+                <span v-if="hasPeak" class="text-[11px] text-muted-foreground flex items-center gap-2 leading-none">
                   <span>近一天峰值</span>
                   <span class="text-[var(--status-ok)] flex items-center gap-0.5">
                     <Icon icon="tabler:chevron-up" width="10" height="10" />{{ formatBytesPerSecond(peakNetOut) }}

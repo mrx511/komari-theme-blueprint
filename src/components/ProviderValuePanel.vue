@@ -197,7 +197,7 @@ function sortMark(key: SortKey): string {
         <div class="mt-1 text-2xl font-bold">
           {{ totalComparableNodes }}
         </div>
-        <div class="mt-1 text-[11px] text-muted-foreground">
+        <div class="mt-1 text-[12px] text-muted-foreground">
           已排除免费 / 白嫖中节点
         </div>
       </CardX>
@@ -208,7 +208,7 @@ function sortMark(key: SortKey): string {
         <div class="mt-1 text-2xl font-bold">
           {{ providerCount }}
         </div>
-        <div class="mt-1 text-[11px] text-muted-foreground">
+        <div class="mt-1 text-[12px] text-muted-foreground">
           表格按每台机器单独排行
         </div>
       </CardX>
@@ -219,7 +219,7 @@ function sortMark(key: SortKey): string {
         <div class="mt-1 text-2xl font-bold">
           {{ formatMoneyCNY(totalMonthlyCost) }}
         </div>
-        <div class="mt-1 text-[11px] text-muted-foreground">
+        <div class="mt-1 text-[12px] text-muted-foreground">
           使用现有 financeHelper 汇率缓存
         </div>
       </CardX>
@@ -237,7 +237,7 @@ function sortMark(key: SortKey): string {
               {{ row.provider }} · {{ formatRankValue(row, sortKey) }}
             </div>
           </div>
-          <Badge v-if="row.trafficBytes <= 0" variant="outline" class="rounded-md text-[11px] text-[var(--status-load)] border-orange-500/30">
+          <Badge v-if="row.trafficBytes <= 0" variant="outline" class="rounded-md text-[12px] text-[var(--status-load)] border-orange-500/30">
             无流量配额
           </Badge>
         </div>
@@ -291,7 +291,7 @@ function sortMark(key: SortKey): string {
                 {{ row.node.name }}
               </div>
               <div class="mt-1 flex flex-wrap gap-1">
-                <Badge v-if="row.trafficBytes <= 0" variant="outline" class="rounded-md text-[11px] text-[var(--status-load)] border-orange-500/30">
+                <Badge v-if="row.trafficBytes <= 0" variant="outline" class="rounded-md text-[12px] text-[var(--status-load)] border-orange-500/30">
                   无流量配额
                 </Badge>
               </div>
@@ -303,7 +303,7 @@ function sortMark(key: SortKey): string {
               <div class="font-medium text-foreground">
                 {{ row.cpuCores }} {{ row.cpuCoreLabel }}
               </div>
-              <div v-if="row.logicalCpuCores > 0 && row.logicalCpuCores !== row.cpuCores" class="text-[11px]">
+              <div v-if="row.logicalCpuCores > 0 && row.logicalCpuCores !== row.cpuCores" class="text-[12px]">
                 {{ row.logicalCpuCores }} 逻辑核
               </div>
               <div class="max-w-[15rem] truncate" :title="row.cpuName">
