@@ -1480,20 +1480,20 @@ onMounted(async () => {
     order: 2;
     margin-top: 8px;
   }
-  /* v1.0.9 真机反馈再收一档：数字比 v1.0.8 小两成（430 约 86px、390 约 78px），
-     650 仍立得住；省下的纵向空间让指标带进首屏 */
+  /* v1.0.10：用户说手机首屏「和 DStatus 差不多就行」，尺寸直接对齐 DStatus v1.0.4
+     实测档位——巨型数字 74px 固定（430/390 同档，不再随屏宽浮动）、总数 34px */
   .obs-big {
-    font-size: clamp(70px, 20vw, 86px);
+    font-size: 74px;
     font-weight: 650;
   }
   .obs-big-total {
-    font-size: clamp(30px, 8.4vw, 36px);
+    font-size: 34px;
   }
   .obs-status {
     order: 3;
     margin-top: 6px;
-    font-size: 16.5px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 650;
     line-height: 1.4;
   }
   /* 主状态一行雄厚读完；日期时间弱化为小字第二行，不再跟主状态抢分量 */
@@ -1512,28 +1512,32 @@ onMounted(async () => {
     color: var(--muted-foreground);
     white-space: nowrap;
   }
-  /* 地球仍有存在感，但比 v1.0.8 收一成半：容器出血到屏宽，cobe 手机 scale 1.12
-     与深墨点阵不变，430 宽球径约 297px、390 约 276px，标签避让边界不变 */
+  /* v1.0.10 地球对齐 DStatus：DStatus 容器 256px、球径约 232px；这边 cobe 手机
+     scale 1.12 让球径 = 容器高 × 0.896，容器 259px 正好球径 232px（430/390 同档，
+     容器仍出血到屏宽给标签留横向余量）。v1.0.7 被说地球又小又淡，病根是淡+
+     标签扎堆+芯片三行+重复卡，那些在 v1.0.8 都修了——深墨点阵、85°E 视角、
+     标签避让、两行图例、用量卡去重全保留，只把尺寸收回 DStatus 档。
+     轨道圈同 DStatus 的 270/310px。 */
   .obs-globe-wrap {
     order: 4;
-    height: min(332px, 79vw);
+    height: 259px;
     margin: 2px -16px 0;
   }
   .obs-orbits i:nth-child(1) {
-    width: min(312px, 76vw);
+    width: 270px;
   }
   .obs-orbits i:nth-child(2),
   .obs-orbits i:nth-child(3) {
-    width: min(340px, 83vw);
+    width: 310px;
   }
   .obs-orbits i:nth-child(4) {
-    height: min(340px, 83vw);
+    height: 310px;
   }
   /* 芯片当地球图例：REGIONS 标签收起免得占行，内边距/旗帜微收、字号不降，
      7 个地区在 390/430 都整齐两行（4+3） */
   .obs-regions {
     order: 5;
-    margin-top: 8px !important;
+    margin-top: 10px !important;
     gap: 6px;
   }
   .obs-regions-label {
