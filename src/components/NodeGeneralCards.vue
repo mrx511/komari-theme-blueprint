@@ -1478,20 +1478,21 @@ onMounted(async () => {
   }
   .obs-big-row {
     order: 2;
-    margin-top: 14px;
+    margin-top: 8px;
   }
-  /* 巨型数字回到 DStatus 量级：390 宽约 98px，650 立得住，不靠改小塞内容 */
+  /* v1.0.9 真机反馈再收一档：数字比 v1.0.8 小两成（430 约 86px、390 约 78px），
+     650 仍立得住；省下的纵向空间让指标带进首屏 */
   .obs-big {
-    font-size: clamp(88px, 25vw, 106px);
+    font-size: clamp(70px, 20vw, 86px);
     font-weight: 650;
   }
   .obs-big-total {
-    font-size: clamp(38px, 10.5vw, 44px);
+    font-size: clamp(30px, 8.4vw, 36px);
   }
   .obs-status {
     order: 3;
-    margin-top: 10px;
-    font-size: 17.5px;
+    margin-top: 6px;
+    font-size: 16.5px;
     font-weight: 700;
     line-height: 1.4;
   }
@@ -1511,28 +1512,28 @@ onMounted(async () => {
     color: var(--muted-foreground);
     white-space: nowrap;
   }
-  /* 地球恢复存在感：容器出血到屏宽、高度按视口走，cobe 手机 scale 1.12，
-     390 宽球径约 320px 且四周仍留得下地区标签（避让边界在组件里同步收紧） */
+  /* 地球仍有存在感，但比 v1.0.8 收一成半：容器出血到屏宽，cobe 手机 scale 1.12
+     与深墨点阵不变，430 宽球径约 297px、390 约 276px，标签避让边界不变 */
   .obs-globe-wrap {
     order: 4;
-    height: min(390px, 93vw);
-    margin: 6px -16px 0;
+    height: min(332px, 79vw);
+    margin: 2px -16px 0;
   }
   .obs-orbits i:nth-child(1) {
-    width: min(364px, 89vw);
+    width: min(312px, 76vw);
   }
   .obs-orbits i:nth-child(2),
   .obs-orbits i:nth-child(3) {
-    width: min(398px, 97vw);
+    width: min(340px, 83vw);
   }
   .obs-orbits i:nth-child(4) {
-    height: min(398px, 97vw);
+    height: min(340px, 83vw);
   }
   /* 芯片当地球图例：REGIONS 标签收起免得占行，内边距/旗帜微收、字号不降，
      7 个地区在 390/430 都整齐两行（4+3） */
   .obs-regions {
     order: 5;
-    margin-top: 10px !important;
+    margin-top: 8px !important;
     gap: 6px;
   }
   .obs-regions-label {
@@ -1551,7 +1552,7 @@ onMounted(async () => {
   /* 指标带：内边距收紧，配额副行收拢成「已用% / 累计 ↓↑」两行，
      不再三行竖排撑高格子、让价值格空一半 */
   .obs-band {
-    margin-top: 18px;
+    margin-top: 14px;
   }
   .obs-cell {
     padding-top: 12px;
