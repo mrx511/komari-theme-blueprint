@@ -1,4 +1,4 @@
-# v3 Auth Flow
+# Datum Auth Flow
 
 ## Source of truth
 

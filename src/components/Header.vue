@@ -125,7 +125,7 @@ const sitename = computed(() => {
                 size="icon-sm"
                 :aria-label="button.title"
                 :aria-pressed="button.pressed"
-                :class="button.pressed && 'bp-selected'"
+                :class="button.pressed && 'dw-selected'"
                 @click="handleButtonClick(button.action)"
               >
                 <Icon :icon="button.icon" :width="18" :height="18" />

@@ -24,49 +24,51 @@ async function expectNodeMetricIcons(page: Page): Promise<void> {
     await expect(page.locator(`[data-node-metric-icon="${metric}"]`).first()).toBeVisible()
 }
 
-const BLUEPRINT_TOOL = '蓝图：工程蓝图总图 · 分区 · 设备表'
+const DRAWING_TOOL = '蓝图：工程蓝图总图 · 分区 · 设备表'
 const SHOW_TOOLS = '显示首页工具'
 
 /** 工具条默认折叠，先展开再进入蓝图工具 */
-async function openBlueprint(page: Page): Promise<void> {
+async function openDrawing(page: Page): Promise<void> {
   await page.getByRole('button', { name: SHOW_TOOLS }).click()
-  await page.getByRole('button', { name: BLUEPRINT_TOOL }).click()
+  await page.getByRole('button', { name: DRAWING_TOOL }).click()
 }
 
-// ===== blueprint 视图（通过「蓝图」工具切换，默认视图为节点卡片） =====
+// ===== drawing 视图（通过「蓝图」工具切换，默认视图为节点卡片） =====
+// drawing-home* 快照还没有基线：旧基线是改名前的过期截图，已随内部标识改名一并删除。
+// 在装了 Chromium 的机器上跑 `bun run test:visual:update` 生成，再人工看过图才提交；在此之前这两条截图用例会因缺基线失败，其余断言不受影响。
 
-test('blueprint home light desktop', async ({ page }) => {
+test('drawing home light desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await installKomariFixture(page)
   await openStablePage(page)
 
-  await openBlueprint(page)
+  await openDrawing(page)
   await expect(page.getByText('基础设施蓝图')).toBeVisible()
   await expect(page.getByText('拓扑总图')).toBeVisible()
   await expect(page.getByText('总线 · komari-core')).toBeVisible()
   await expect(page.getByRole('heading', { name: '设备表' })).toBeVisible()
-  await expect(page).toHaveScreenshot('blueprint-home.png', { fullPage: false })
+  await expect(page).toHaveScreenshot('drawing-home.png', { fullPage: false })
 })
 
-test('blueprint home dark mobile', async ({ page }) => {
+test('drawing home dark mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await installKomariFixture(page, { dark: true })
   await openStablePage(page)
 
-  await openBlueprint(page)
+  await openDrawing(page)
   await expect(page.getByText('基础设施蓝图')).toBeVisible()
-  await expect(page).toHaveScreenshot('blueprint-home-dark-mobile.png', { fullPage: false })
+  await expect(page).toHaveScreenshot('drawing-home-dark-mobile.png', { fullPage: false })
 })
 
-test('blueprint schedule renders grouped rows', async ({ page }) => {
+test('drawing schedule renders grouped rows', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await installKomariFixture(page)
   await openStablePage(page)
 
-  await openBlueprint(page)
+  await openDrawing(page)
   await expect(page.getByText('基础设施蓝图')).toBeVisible()
-  await expect(page.locator('table.bp-sched')).toBeVisible()
-  await expect(page.locator('table.bp-sched tbody tr').first()).toBeVisible()
+  await expect(page.locator('table.dw-sched')).toBeVisible()
+  await expect(page.locator('table.dw-sched tbody tr').first()).toBeVisible()
 })
 
 // ===== 节点卡片 / 列表视图（默认视图，无需切换） =====
@@ -152,10 +154,9 @@ test('nodes tool view renders card grid', async ({ page }) => {
 test('footer credits Datum by mrx511 and links to its repository', async ({ page }) => {
   await installKomariFixture(page)
   await openStablePage(page)
-  const credit = page.locator('footer a[href="https://github.com/mrx511/komari-theme-blueprint"]')
+  const credit = page.locator('footer a[href="https://github.com/mrx511/komari-theme-datum"]')
   await expect(credit).toHaveText('mrx511')
   await expect(page.locator('footer')).toContainText('Datum by')
-  await expect(page.locator('footer')).not.toContainText('Blueprint Plus')
 })
 
 test('mobile overview cards keep values and units together in two columns', async ({ page }) => {

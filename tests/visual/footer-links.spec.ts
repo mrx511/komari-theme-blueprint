@@ -7,7 +7,7 @@ const LINKS = [
   { name: 'ExchangeRateAPI', sel: 'a[href="https://www.exchangerate-api.com"]' },
   { name: 'Frankfurter', sel: 'a[href="https://frankfurter.dev/"]' },
   { name: 'KomariMonitor', sel: 'footer a[href="https://github.com/komari-monitor/komari"]' },
-  { name: 'mrx511', sel: 'footer a[href="https://github.com/mrx511/komari-theme-blueprint"]' },
+  { name: 'mrx511', sel: 'footer a[href="https://github.com/mrx511/komari-theme-datum"]' },
 ]
 
 for (const vp of [{ w: 1500, h: 950 }, { w: 430, h: 932 }, { w: 390, h: 844 }]) {

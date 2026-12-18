@@ -21,7 +21,7 @@ Key release facts:
 - Do not add a top-level `version` to [package.json](package.json).
 - `bun run build` must preserve zip packaging from [vite.config.ts](vite.config.ts).
 - Build output must include `dist/` and `datum-build-<short-sha>.zip`.
-- Zip layout must stay: `komari-theme.json`, `preview.png`, `dist/`.
+- Zip layout must stay: `komari-theme.json`, `preview.png`, `preview-datum.png`, `dist/`. Both previews are the same PNG, decoded at build time from the base64 image embedded in [docs/preview.svg](docs/preview.svg); no binary preview PNG is committed.
 
 ## Commands
 
@@ -71,7 +71,7 @@ Do not store secrets, tokens, private passwords, or private server credentials i
 - Do not parse raw `theme_settings` in components; normalize in [src/stores/app.ts](src/stores/app.ts).
 - Do not add ad-hoc caches for provider metadata, history records, or request deduplication.
 - Keep `nodeCardSize` default as `compact`; `mini` is optional and must not replace compact behavior.
-- Do not rename [komari-theme.json](komari-theme.json), [docs/preview.png](docs/preview.png), or the zip naming pattern.
+- Do not rename [komari-theme.json](komari-theme.json) or [docs/preview.svg](docs/preview.svg), do not swap its embedded PNG for a JPEG or an external link, and do not change the zip naming pattern.
 - Runtime image filenames under [public/images/](public/images/) are code contracts; check helpers before renaming.
 
 For detailed explanations and development paths, use [AIAGENTREADME.md](AIAGENTREADME.md).

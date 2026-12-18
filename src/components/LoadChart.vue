@@ -186,7 +186,7 @@ const availableViews = computed(() => {
 const selectedView = ref<string>('实时')
 
 const chartPaused = ref(false)
-provide('bpChartPaused', chartPaused)
+provide('datumChartPaused', chartPaused)
 const customStartInput = ref('')
 const customEndInput = ref('')
 const selectedHours = computed(() => {

@@ -2,7 +2,7 @@ import type { LonLat } from '@/data/world-outlines'
 
 /**
  * 线状图纸地球的核心投影与几何纯函数（正交投影，无第三方依赖）。
- * 与 blueprint/svg.ts 的零依赖风格一致；组件只负责 UI 与交互。
+ * 与 drawing/svg.ts 的零依赖风格一致；组件只负责 UI 与交互。
  */
 
 export interface GlobePoint {

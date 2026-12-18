@@ -135,7 +135,7 @@ watch(() => props.nodes.map(node => node.uuid), (uuids) => {
         v-for="node in filteredNodes" :key="node.uuid"
         type="button"
         class="inline-flex h-7 items-center gap-1.5 rounded-md bg-background/45 px-2 text-xs text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground"
-        :class="isSelected(node.uuid) && 'bp-selected'"
+        :class="isSelected(node.uuid) && 'dw-selected'"
         :aria-pressed="isSelected(node.uuid)"
         @click="toggleNode(node.uuid)"
       >

@@ -33,9 +33,9 @@ This repository builds a Komari theme package, not a generic deployed web app.
 Release contract:
 
 - `bun run build` must output `dist/` and `datum-build-<short-sha>.zip`.
-- Zip layout must stay: `komari-theme.json`, `preview.png`, `dist/`.
-- Packaged `preview.png` comes from [docs/preview.png](docs/preview.png).
-- Do not rename [komari-theme.json](komari-theme.json), [docs/preview.png](docs/preview.png), or the zip pattern.
+- Zip layout must stay: `komari-theme.json`, `preview.png`, `preview-datum.png` (the name `komari-theme.json`'s `preview` points at), `dist/`.
+- Both packaged previews are the same PNG, decoded at build time from the base64 image embedded in [docs/preview.svg](docs/preview.svg) (the repo is maintained through a text-only GitHub connector, so no binary PNG is committed). `vite.config.ts` fails the build if that embedded PNG is missing or invalid.
+- Do not rename [komari-theme.json](komari-theme.json) or [docs/preview.svg](docs/preview.svg), do not swap its embedded PNG for a JPEG or an external link, and do not change the zip pattern.
 
 ## Commands
 

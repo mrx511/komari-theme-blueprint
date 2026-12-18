@@ -6,13 +6,13 @@
 
 **Datum by [mrx511](https://github.com/mrx511)** —— Datum 是工程制图里的「基准」，也是这套主题看服务器的方式。给 [Komari Monitor](https://github.com/komari-monitor/komari) 与 [Lite](https://github.com/nuomiiiii/Lite) 的主题。拓扑总图、分区图、设备表、图签修订，节点状态一眼读完。
 
-![Version](https://img.shields.io/github/v/release/mrx511/komari-theme-blueprint?style=for-the-badge&label=release&color=1d4e89)
+![Version](https://img.shields.io/github/v/release/mrx511/komari-theme-datum?style=for-the-badge&label=release&color=1d4e89)
 ![Vue](https://img.shields.io/badge/Vue-3-42b883?style=for-the-badge&logo=vue.js)
 ![Vite](https://img.shields.io/badge/Vite-7-646cff?style=for-the-badge&logo=vite)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-38bdf8?style=for-the-badge&logo=tailwindcss)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
 
-**[📥 下载 Release](https://github.com/mrx511/komari-theme-blueprint/releases)** ·
+**[📥 下载 Release](https://github.com/mrx511/komari-theme-datum/releases)** ·
 **[🚀 安装](#-安装komari--lite-通用)** ·
 **[⚙️ 主题设置](#️-主题设置)** ·
 **[❓ 常见问题](#-常见问题)**
@@ -21,10 +21,10 @@
 
 > **🧭 同一系列，两个平台**
 >
-> | 你的探针          | 用这个仓库                                                                                      |
-> | :---------------- | :---------------------------------------------------------------------------------------------- |
-> | **Komari / Lite** | 👉 你现在看的 [mrx511/komari-theme-blueprint](https://github.com/mrx511/komari-theme-blueprint) |
-> | **DStatus**       | 👉 [mrx511/dstatus-theme-datum](https://github.com/mrx511/dstatus-theme-datum)                  |
+> | 你的探针          | 用这个仓库                                                                              |
+> | :---------------- | :-------------------------------------------------------------------------------------- |
+> | **Komari / Lite** | 👉 你现在看的 [mrx511/komari-theme-datum](https://github.com/mrx511/komari-theme-datum) |
+> | **DStatus**       | 👉 [mrx511/dstatus-theme-datum](https://github.com/mrx511/dstatus-theme-datum)          |
 >
 > 两版共用同一套设计语言：近白纸面、双层网格、描边图签、深墨点阵地球。换平台不用换审美。
 
@@ -38,7 +38,7 @@
 
 <sub>首页 · 桌面浅色（暖金，默认配色）。深墨点阵地球上的国旗标签写明地区、节点数和状态，下面是指标横带与 compact 节点卡片。</sub>
 
-<img src="docs/preview-blueprint.svg" width="100%" alt="Datum 蓝图视图（晒图蓝配色）：拓扑总图与分区图" />
+<img src="docs/preview-drawing.svg" width="100%" alt="Datum 蓝图视图（晒图蓝配色）：拓扑总图与分区图" />
 
 <sub>蓝图视图 · 晒图蓝配色。拓扑总图按地区聚合分区符号，下钻是分区图和设备表。</sub>
 
@@ -128,35 +128,38 @@
 
 ## 📦 安装（Komari / Lite 通用）
 
-Komari 和 Lite（Komari 分支）用的是同一套主题包格式，这个仓库的 Release 在两边都能直接装，不用区分版本。主题包里就是三样东西：
+Komari 和 Lite（Komari 分支）用的是同一套主题包格式，这个仓库的 Release 在两边都能直接装，不用区分版本。主题包里就这几样东西：
 
 ```text
 komari-theme.json
 preview.png
+preview-datum.png
 dist/
 ```
+
+两张预览图是同一张截图——后台固定认 `preview.png`，清单里的 `preview` 字段指向 `preview-datum.png`，所以打包时两个名字各放一份。仓库里不单独存 PNG，截图以 base64 内嵌在 `docs/preview.svg`（上面第一张预览图）里，`bun run build` 打包时把它解出来塞进 zip，README 看到的和装进后台的永远是同一张。
 
 ### 方式一：仓库 URL 导入（推荐，以后能一键更新）
 
 在后台的主题管理里选择从 GitHub 仓库导入，填入：
 
 ```text
-https://github.com/mrx511/komari-theme-blueprint
+https://github.com/mrx511/komari-theme-datum
 ```
 
 后台会拉取最新 Release。以后有新版，在主题管理里点更新即可，不用再下载文件。
 
 ### 方式二：手动上传 zip
 
-1. 打开 [Releases](https://github.com/mrx511/komari-theme-blueprint/releases)，下载最新的 `datum-build-*.zip`
-2. 登录后台，进入主题管理，上传这个 zip（主题包约 3.5 MB，远低于后台 20 MB 的上传上限）
+1. 打开 [Releases](https://github.com/mrx511/komari-theme-datum/releases)，下载最新的 `datum-build-*.zip`
+2. 登录后台，进入主题管理，上传这个 zip（主题包约 5.5 MB，远低于后台 20 MB 的上传上限）
 3. 启用 **Datum · 工程图纸**，再到主题设置里调外观和布局
 
 > 请上传 Release 附件里的主题 zip，不要上传 GitHub 自动生成的源码压缩包（Source code），那个装不上。
 
 ## 🔄 更新
 
-> **v1.0.0 更名提示**：Datum 原名 Blueprint，功能和样式都没变。主题标识（`short`）随更名改成了 `datum`，所以手动上传新版 zip 时，后台可能会把 Datum 当作一个新主题装进来——装完在主题管理里重新启用「Datum · 工程图纸」，并扫一眼主题设置，确认日夜模式、配色和卡片尺寸还是你原来的选择（新主题会先用默认值）。仓库之后也会改名为 `komari-theme-datum`，改名后 GitHub 会自动重定向，上面给的当前仓库 URL 和你后台里已填的导入地址都不用改。
+> **v1.0.0 升级提示**：这一版的主题标识（`short`）改成了 `datum`，所以手动上传新版 zip 时，后台可能会把 Datum 当作一个新主题装进来——装完在主题管理里重新启用「Datum · 工程图纸」，并扫一眼主题设置，确认日夜模式、配色和卡片尺寸还是你原来的选择（新主题会先用默认值）。
 
 - **仓库导入装的**：后台主题管理里直接点更新。
 - **手动上传装的**：下载新版 zip 再上传一次，覆盖安装即可。主题设置保存在后台，不会被覆盖掉。
@@ -192,7 +195,7 @@ https://github.com/mrx511/komari-theme-blueprint
 能。Lite 沿用 Komari 的主题包格式，仓库 URL 导入和手动上传 zip 两种方式都一样。
 
 **上传后后台找不到主题，或者提示包不对？**
-先确认传的是 Release 附件的 `datum-build-*.zip`，不是源码包，也不要自己解压再重新压缩——顶层必须是 `komari-theme.json`、`preview.png` 和 `dist/`。
+先确认传的是 Release 附件的 `datum-build-*.zip`，不是源码包，也不要自己解压再重新压缩——顶层必须是 `komari-theme.json`、`preview.png`、`preview-datum.png` 和 `dist/`。
 
 **仓库 URL 导入失败？**
 多半是服务器连不上 GitHub。改用手动上传 zip 就好，功能完全一样，只是更新时要再传一次。
@@ -210,7 +213,7 @@ https://github.com/mrx511/komari-theme-blueprint
 主题设置 07 类里打开自定义背景，亮 / 暗各填一个地址。持久本地文件放到 `data/theme/user-assets/` 后写 `local:文件名`。
 
 **升级会丢设置吗？**
-常规升级不会，设置存在后台，主题包只带代码和默认 schema。唯一的例外是 v1.0.0 这次更名：主题标识变了，后台可能把 Datum 当作新主题并先用默认值，重新启用后把日夜模式、配色和卡片尺寸确认一遍即可。
+常规升级不会，设置存在后台，主题包只带代码和默认 schema。唯一的例外是 v1.0.0：这一版的主题标识改成了 `datum`，后台可能把 Datum 当作新主题并先用默认值，重新启用后把日夜模式、配色和卡片尺寸确认一遍即可。
 
 ---
 
@@ -331,11 +334,11 @@ bun run test:visual
 <details>
 <summary><strong>v1.0.0 · Datum 正式版</strong></summary>
 
-- 主题正式更名为 Datum（基准）· 工程图纸：后台主题名、页脚、README、预览图与主题包文件名（`datum-build-*.zip`）全部同步
+- Datum（基准）· 工程图纸正式版：后台主题名、页脚、README、预览图与主题包文件名（`datum-build-*.zip`）全部统一
 - 主题标识 `short` 改为 `datum`，所以手动升级时后台可能把 Datum 当作新主题，装完记得重新启用并检查主题设置
 - 地球配色跟随主题：雷达扫描弧不再写死青蓝，线状地球新增随配色变化的球面渐变，点阵地球球底也按配色着色，四套配色明暗都看得出色相
 - 宽屏空间利用：容器上限 1280→1560px，驾驶舱在宽屏加高，地球明显变大、两侧留白收窄，平板和手机布局不变
-- DStatus 版同步更名，互链已更新为 [mrx511/dstatus-theme-datum](https://github.com/mrx511/dstatus-theme-datum)
+- DStatus 版同步发布，互链为 [mrx511/dstatus-theme-datum](https://github.com/mrx511/dstatus-theme-datum)
 
 </details>
 

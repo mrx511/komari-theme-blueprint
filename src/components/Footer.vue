@@ -50,7 +50,7 @@ const formattedServerVersion = computed(() => serverVersion.value?.version ?? ''
           :content="`v${buildVersion}\n${buildGitHash}`"
         >
           <a
-            href="https://github.com/mrx511/komari-theme-blueprint" target="_blank" rel="noopener noreferrer"
+            href="https://github.com/mrx511/komari-theme-datum" target="_blank" rel="noopener noreferrer"
             class="-mx-1.5 inline-flex min-h-11 items-center px-1.5 transition-opacity hover:opacity-80"
           >
             <span class="font-semibold text-foreground">mrx511</span>

@@ -4,7 +4,7 @@
  * 数据移植自 Komari-line-grid（MIT License）：
  *   https://github.com/DeterminantMatrix/Komari-line-grid
  * 上游：selkk-lab/mmwx-theme-line-grid（MIT License，版权归上游保留）
- * 本项目在 MIT 许可下使用，README 致谢已注明来源。
+ * 本项目在 MIT 许可下使用。
  */
 
 export type LonLat = [number, number]

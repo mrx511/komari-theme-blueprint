@@ -130,7 +130,7 @@ const chartOption = computed(() => ({
   })),
 }))
 /** 图表暂停（父层 provide）：暂停时冻结 Option，图表停留在当前画面 */
-const chartPaused = inject<Ref<boolean>>('bpChartPaused', ref(false))
+const chartPaused = inject<Ref<boolean>>('datumChartPaused', ref(false))
 const frozenOption = ref<object | null>(null)
 watch(chartOption, (opt) => {
   if (!chartPaused.value)

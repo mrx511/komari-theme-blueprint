@@ -1023,7 +1023,7 @@ onMounted(async () => {
                   </span>
                 </div>
                 <div v-if="!card.pairedValues" class="hidden min-w-0 items-baseline gap-1 md:flex">
-                  <span data-general-card-value class="bp-figure min-w-0 max-w-full truncate text-3xl font-[650] leading-none tracking-[-0.02em]">
+                  <span data-general-card-value class="dw-figure min-w-0 max-w-full truncate text-3xl font-[650] leading-none tracking-[-0.02em]">
                     {{ card.value }}
                   </span>
                   <span v-if="card.unit" data-general-card-unit :class="unitClass">

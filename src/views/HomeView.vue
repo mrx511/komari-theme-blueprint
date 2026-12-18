@@ -32,8 +32,8 @@ interface QuickControlOption {
   icon: string
 }
 
-type HomeToolKey = 'nodes' | 'nodeCompare' | 'providerValue' | 'snapshotExport' | 'auditLog' | 'blueprint'
-type PrivateHomeToolKey = Exclude<HomeToolKey, 'nodes' | 'nodeCompare' | 'blueprint'>
+type HomeToolKey = 'nodes' | 'nodeCompare' | 'providerValue' | 'snapshotExport' | 'auditLog' | 'drawing'
+type PrivateHomeToolKey = Exclude<HomeToolKey, 'nodes' | 'nodeCompare' | 'drawing'>
 
 interface HomeToolOption {
   key: HomeToolKey
@@ -52,7 +52,7 @@ const NodeComparePanel = defineAsyncComponent(() => import('@/components/NodeCom
 const PingMonitorDialog = defineAsyncComponent(() => import('@/components/PingMonitorDialog.vue'))
 const ProviderValuePanel = defineAsyncComponent(() => import('@/components/ProviderValuePanel.vue'))
 const SnapshotExportPanel = defineAsyncComponent(() => import('@/components/SnapshotExportPanel.vue'))
-const BlueprintPanel = defineAsyncComponent(() => import('@/components/blueprint/BlueprintPanel.vue'))
+const DrawingPanel = defineAsyncComponent(() => import('@/components/drawing/DrawingPanel.vue'))
 
 const nodeItemStaggerMs = UI_CONFIG.motion.staggerMs
 const nodeItemStaggerLimit = UI_CONFIG.motion.staggerLimit
@@ -118,7 +118,7 @@ const homeTools = computed<HomeToolOption[]>(() => {
   const tools: HomeToolOption[] = [
     { key: 'nodes', label: '节点', icon: 'tabler:layout-grid', description: '节点卡片与列表视图' },
     { key: 'nodeCompare', label: '对比', icon: 'tabler:columns-3', description: '最多四台节点实时横向对比' },
-    { key: 'blueprint', label: '蓝图', icon: 'tabler:map-2', description: '工程蓝图总图 · 分区 · 设备表' },
+    { key: 'drawing', label: '蓝图', icon: 'tabler:map-2', description: '工程蓝图总图 · 分区 · 设备表' },
   ]
   if (!appStore.privateFeaturesAllowed)
     return tools
@@ -355,7 +355,7 @@ async function toggleHomeTool(key: HomeToolKey) {
     return
   }
 
-  const permission = (key === 'nodes' || key === 'nodeCompare' || key === 'blueprint') ? null : homeToolPermissionMap[key]
+  const permission = (key === 'nodes' || key === 'nodeCompare' || key === 'drawing') ? null : homeToolPermissionMap[key]
   if (permission) {
     const granted = await appStore.requireLoginPermission(permission, { force: true })
     if (!granted) {
@@ -471,7 +471,7 @@ const nodeCardGridClass = computed(() => {
                     v-for="control in quickControls" :key="control.key"
                     type="button"
                     class="inline-flex h-6.5 flex-none shrink-0 items-center gap-1 rounded-sm px-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
-                    :class="activeQuickControl === control.key ? 'bp-selected' : 'border border-transparent'"
+                    :class="activeQuickControl === control.key ? 'dw-selected' : 'border border-transparent'"
                     :aria-pressed="activeQuickControl === control.key"
                     :aria-label="`切换到${control.label}节点，${quickControlCounts[control.key] ?? 0} 台`"
                     @click="setQuickControl(control.key)"
@@ -491,7 +491,7 @@ const nodeCardGridClass = computed(() => {
                   v-for="tool in homeTools" :key="tool.key"
                   variant="ghost" size="icon"
                   class="size-7 rounded-sm text-muted-foreground shadow-none hover:bg-background/60"
-                  :class="[activeHomeTool === tool.key ? 'bp-selected' : '']"
+                  :class="[activeHomeTool === tool.key ? 'dw-selected' : '']"
                   :aria-label="`${tool.label}：${tool.description}`"
                   :aria-pressed="activeHomeTool === tool.key"
                   :title="tool.description"
@@ -504,7 +504,7 @@ const nodeCardGridClass = computed(() => {
               <Button
                 variant="outline" size="icon" aria-label="卡片视图"
                 class="w-8 h-8 border-none bg-background/50 backdrop-blur-xs shadow-none hover:bg-background/60 rounded-md"
-                :class="[appStore.nodeViewMode === 'card' ? 'bp-selected' : '']"
+                :class="[appStore.nodeViewMode === 'card' ? 'dw-selected' : '']"
                 @click="setNodeViewMode('card')"
               >
                 <Icon icon="tabler:layout-grid" :width="14" :height="14" />
@@ -512,7 +512,7 @@ const nodeCardGridClass = computed(() => {
               <Button
                 variant="outline" size="icon" aria-label="列表视图"
                 class="w-8 h-8 border-none bg-background/50 backdrop-blur-xs shadow-none hover:bg-background/60 rounded-md"
-                :class="[appStore.nodeViewMode === 'list' ? 'bp-selected' : '']"
+                :class="[appStore.nodeViewMode === 'list' ? 'dw-selected' : '']"
                 @click="setNodeViewMode('list')"
               >
                 <Icon icon="tabler:table" :width="14" :height="14" />
@@ -545,14 +545,14 @@ const nodeCardGridClass = computed(() => {
           </div>
           <TabsContent v-for="g in groups" :key="g.name" :value="g.name" class="pointer-events-auto">
             <div v-if="activeHomeTool !== 'nodes'" class="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1 py-1">
-              <span class="bp-eyebrow"><span class="bp-eyebrow-no">DWG</span>{{ activeToolTitle }}</span>
+              <span class="dw-eyebrow"><span class="dw-eyebrow-no">DWG</span>{{ activeToolTitle }}</span>
               <span class="text-sm text-muted-foreground">当前分组：{{ g.tab }}（{{ groupNodeList.length }} 台）</span>
             </div>
             <NodeComparePanel v-if="activeHomeTool === 'nodeCompare'" :nodes="groupNodeList" />
             <ProviderValuePanel v-else-if="activeHomeTool === 'providerValue'" :nodes="groupNodeList" />
             <SnapshotExportPanel v-else-if="activeHomeTool === 'snapshotExport'" :nodes="groupNodeList" />
             <AuditLogPanel v-else-if="activeHomeTool === 'auditLog'" />
-            <BlueprintPanel v-else-if="activeHomeTool === 'blueprint'" :nodes="groupNodeList" />
+            <DrawingPanel v-else-if="activeHomeTool === 'drawing'" :nodes="groupNodeList" />
             <TransitionGroup
               v-else-if="nodeList.length !== 0 && appStore.nodeViewMode === 'card'"
               :appear="enableNodeCardTransition"

@@ -613,7 +613,7 @@ async function copyText(value: string): Promise<void> {
             </div>
             <div class="min-w-0 space-y-1">
               <div class="flex min-w-0 items-baseline gap-1 truncate font-semibold leading-none" :class="item.valueClass">
-                <span class="bp-figure truncate text-lg sm:text-2xl">{{ item.value }}</span>
+                <span class="dw-figure truncate text-lg sm:text-2xl">{{ item.value }}</span>
                 <span v-if="item.unit" class="shrink-0 text-[12px] font-medium text-muted-foreground sm:text-xs">{{ item.unit }}</span>
               </div>
             </div>

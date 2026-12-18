@@ -25,8 +25,8 @@
 - 版本唯一来源：[komari-theme.json](komari-theme.json) 的 `version`。
 - 不要在 [package.json](package.json) 重新添加顶层 `version`。
 - 打包产物：`datum-build-<short-sha>.zip`。
-- zip 内固定包含：`komari-theme.json`、`preview.png`、`dist/`。
-- `preview.png` 来自 [docs/preview.png](docs/preview.png)，打包时重命名。
+- zip 内固定包含：`komari-theme.json`、`preview.png`、`preview-datum.png`、`dist/`。
+- 两张预览图是同一张 PNG：仓库里只以 base64 内嵌在 [docs/preview.svg](docs/preview.svg) 存一份（GitHub 连接器只能推送 UTF-8 文本，不提交二进制 PNG），`vite.config.ts` 打包时解出来，以 `preview.png` 和清单 `preview` 指向的 `preview-datum.png` 两个名字打进 zip；内嵌图缺失或不是 PNG 时构建直接失败。
 
 ## 2. 技术栈
 
@@ -99,6 +99,7 @@ zip 固定结构：
 ```text
 komari-theme.json
 preview.png
+preview-datum.png
 dist/
 ```
 
@@ -115,7 +116,7 @@ Vite 注入的全局常量：
 - 改 release workflow 或 bump 版本后，不要只信本地 build，要检查 GitHub Actions 和 Release assets。
 - 如果已发布构建坏了，应该 bump patch version 后发布新 Release，不要静默依赖旧失败 tag。
 
-## 6. v3 总架构
+## 6. 总架构
 
 新代码遵循：
 
@@ -146,8 +147,6 @@ Vue Component
 - [docs/DataFlow.md](docs/DataFlow.md)
 - [docs/Auth.md](docs/Auth.md)
 - [docs/Cache.md](docs/Cache.md)
-- [docs/Migration-v3.md](docs/Migration-v3.md)
-- [docs/Milestones-v3.md](docs/Milestones-v3.md)
 
 ## 7. App shell 与路由
 
@@ -400,7 +399,7 @@ HomeView tool button
 
 ## 13. 里程碑边界
 
-详见 [docs/Milestones-v3.md](docs/Milestones-v3.md)。开发时不要混淆：
+开发时不要混淆：
 
 - M2：性能优化，不改变用户交互。
 - M3：安全权限，不做 UI 花活。
